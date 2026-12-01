@@ -89,17 +89,6 @@
   },
   {
     "id": 9,
-    "titre": "Pride Ticino",
-    "date": "2026-06-06",
-    "heure": "15:00",
-    "lieu": "Piazza della Riforma",
-    "ville": "Lugano",
-    "region": "Tessin",
-    "type": "marche",
-    "accesPmr": true
-  },
-  {
-    "id": 10,
     "titre": "Zurich Pride",
     "date": "2026-06-20",
     "heure": "",
@@ -110,18 +99,7 @@
     "accesPmr": false
   },
   {
-    "id": 11,
-    "titre": "Marche des fiertés",
-    "date": "2026-06-20",
-    "heure": "13:00",
-    "lieu": "Parc des Bastions",
-    "ville": "Genève",
-    "region": "Suisse romande",
-    "type": "marche",
-    "accesPmr": true
-  },
-  {
-    "id": 12,
+    "id": 10,
     "titre": "Pride Boat",
     "date": "2026-06-26",
     "heure": "19:30",
@@ -132,7 +110,7 @@
     "accesPmr": false
   },
   {
-    "id": 13,
+    "id": 11,
     "titre": "Basel tickt bunt!",
     "date": "2026-06-27",
     "heure": "11:00",
@@ -143,7 +121,7 @@
     "accesPmr": true
   },
   {
-    "id": 14,
+    "id": 12,
     "titre": "CSD Baselland",
     "date": "2026-06-27",
     "heure": "13:00",
@@ -154,7 +132,7 @@
     "accesPmr": true
   },
   {
-    "id": 15,
+    "id": 13,
     "titre": "Lausanne Pride – Pride Romande",
     "date": "2026-06-27",
     "heure": "14:00",
@@ -165,7 +143,7 @@
     "accesPmr": false
   },
   {
-    "id": 16,
+    "id": 14,
     "titre": "Rassemblement Stonewall",
     "date": "2026-06-28",
     "heure": "17:00",
@@ -176,7 +154,7 @@
     "accesPmr": false
   },
   {
-    "id": 17,
+    "id": 15,
     "titre": "Marche des fiertés",
     "date": "2026-07-04",
     "heure": "14:30",
@@ -187,7 +165,7 @@
     "accesPmr": true
   },
   {
-    "id": 18,
+    "id": 16,
     "titre": "CSD Zurich",
     "date": "2026-07-04",
     "heure": "16:00",
@@ -198,7 +176,7 @@
     "accesPmr": false
   },
   {
-    "id": 19,
+    "id": 17,
     "titre": "Pride de la Riviera",
     "date": "2026-07-11",
     "heure": "14:00",
@@ -209,7 +187,7 @@
     "accesPmr": true
   },
   {
-    "id": 20,
+    "id": 18,
     "titre": "CSD Winti",
     "date": "2026-07-11",
     "heure": "17:00",
@@ -220,7 +198,7 @@
     "accesPmr": false
   },
   {
-    "id": 21,
+    "id": 19,
     "titre": "BernPride",
     "date": "2026-07-25",
     "heure": "",
@@ -231,7 +209,7 @@
     "accesPmr": false
   },
   {
-    "id": 22,
+    "id": 20,
     "titre": "Pride Thoune",
     "date": "2026-07-25",
     "heure": "14:00",
@@ -242,7 +220,7 @@
     "accesPmr": false
   },
   {
-    "id": 23,
+    "id": 21,
     "titre": "St. Gallen Pride",
     "date": "2026-08-08",
     "heure": "14:00",
@@ -253,7 +231,7 @@
     "accesPmr": true
   },
   {
-    "id": 24,
+    "id": 22,
     "titre": "Pride Lucerne",
     "date": "2026-08-15",
     "heure": "13:30",
@@ -264,7 +242,7 @@
     "accesPmr": false
   },
   {
-    "id": 25,
+    "id": 23,
     "titre": "Pride du Jura",
     "date": "2026-08-22",
     "heure": "15:00",
@@ -275,7 +253,7 @@
     "accesPmr": false
   },
   {
-    "id": 26,
+    "id": 24,
     "titre": "Khur Pride",
     "date": "2026-08-29",
     "heure": "",
@@ -286,7 +264,7 @@
     "accesPmr": false
   },
   {
-    "id": 27,
+    "id": 25,
     "titre": "Fribourg Pride",
     "date": "2026-08-29",
     "heure": "14:00",
@@ -297,7 +275,7 @@
     "accesPmr": false
   },
   {
-    "id": 28,
+    "id": 26,
     "titre": "Pride Aargau",
     "date": "2026-09-05",
     "heure": "",
@@ -308,7 +286,7 @@
     "accesPmr": false
   },
   {
-    "id": 29,
+    "id": 27,
     "titre": "Marcia dell'orgoglio",
     "date": "2026-09-19",
     "heure": "14:30",
@@ -319,7 +297,7 @@
     "accesPmr": false
   },
   {
-    "id": 30,
+    "id": 28,
     "titre": "Rassemblement du Coming Out Day",
     "date": "2026-10-11",
     "heure": "18:00",
@@ -330,7 +308,7 @@
     "accesPmr": true
   },
   {
-    "id": 31,
+    "id": 29,
     "titre": "Rassemblement pour la Journée du souvenir trans",
     "date": "2026-11-20",
     "heure": "18:00",
@@ -341,7 +319,7 @@
     "accesPmr": true
   },
   {
-    "id": 32,
+    "id": 30,
     "titre": "Rassemblement pour la Journée du souvenir trans",
     "date": "2026-11-20",
     "heure": "18:30",
@@ -352,7 +330,18 @@
     "accesPmr": true
   },
   {
-    "id": 33,
+    "id": 31,
+    "titre": "Arosa Gay Ski Week",
+    "date": "2027-01-16",
+    "heure": "",
+    "lieu": "Station d'Arosa (semaine du 16 au 23 janvier)",
+    "ville": "Arosa",
+    "region": "Suisse alémanique",
+    "type": "fête",
+    "accesPmr": false
+  },
+  {
+    "id": 32,
     "titre": "Mini.Pride Lichtensteig",
     "date": "2027-04-24",
     "heure": "",
@@ -363,7 +352,7 @@
     "accesPmr": false
   },
   {
-    "id": 34,
+    "id": 33,
     "titre": "Gay Pride de Lugano",
     "date": "2027-05-29",
     "heure": "",
@@ -374,29 +363,29 @@
     "accesPmr": false
   },
   {
-    "id": 35,
+    "id": 34,
     "titre": "Zurich Pride",
     "date": "2027-06-12",
     "heure": "",
-    "lieu": "Centre-ville (festival au Kasernenareal les 11 et 12 juin)",
+    "lieu": "Kasernenareal et Zeughaushof (festival les 11 et 12 juin)",
     "ville": "Zurich",
     "region": "Suisse alémanique",
     "type": "marche",
     "accesPmr": false
   },
   {
-    "id": 36,
+    "id": 35,
     "titre": "Geneva Pride – Pride Romande (30 ans)",
     "date": "2027-07-10",
     "heure": "",
-    "lieu": "Lieu à confirmer (semaine de la Pride du 5 au 11 juillet)",
+    "lieu": "Parc des Bastions (semaine de la Pride du 5 au 11 juillet)",
     "ville": "Genève",
     "region": "Suisse romande",
     "type": "marche",
     "accesPmr": false
   },
   {
-    "id": 37,
+    "id": 36,
     "titre": "BernPride",
     "date": "2027-07-31",
     "heure": "",
@@ -407,7 +396,7 @@
     "accesPmr": false
   },
   {
-    "id": 38,
+    "id": 37,
     "titre": "St. Gallen Pride",
     "date": "2027-09-04",
     "heure": "",
