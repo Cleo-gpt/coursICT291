@@ -13,6 +13,42 @@ function adresse(chemin) {
   return new URL(chemin, RACINE).href;
 }
 
+// ---------- Charger un fichier de données (avec ou sans serveur) ----------
+// Avec un serveur (MAMP, http://…) : fetch, comme en s11/1-phare-charge-ses-fiches.
+// Sans serveur (double-clic, file://…) : le navigateur bloque fetch, mais pas <script>.
+// On charge alors hors-ligne/data.json.js, une copie qui range le texte dans
+// window.PRISME_HORS_LIGNE["data.json"]. Copies refaites par serveur/hors-ligne.mjs.
+function chargerTexte(chemin) {
+  if (location.protocol !== "file:") {
+    return fetch(adresse(chemin)).then(function (reponse) {
+      if (!reponse.ok) {
+        throw new Error("Fichier introuvable : " + chemin + " (code " + reponse.status + ")");
+      }
+      return reponse.text();
+    });
+  }
+  return new Promise(function (resoudre, rejeter) {
+    const copies = window.PRISME_HORS_LIGNE || {};
+    if (copies[chemin] !== undefined) {
+      resoudre(copies[chemin]); // déjà chargée par une autre partie de la page
+      return;
+    }
+    const script = document.createElement("script");
+    script.src = adresse("hors-ligne/" + chemin.split("/").pop() + ".js");
+    script.addEventListener("load", function () {
+      resoudre(window.PRISME_HORS_LIGNE[chemin]);
+    });
+    script.addEventListener("error", function () {
+      rejeter(new Error("Copie hors ligne introuvable : " + script.src));
+    });
+    document.head.append(script);
+  });
+}
+
+function chargerJson(chemin) {
+  return chargerTexte(chemin).then(JSON.parse);
+}
+
 // ---------- Comptes : serveur PHP + MySQL (dossier api/) ----------
 // Le site doit être ouvert par MAMP (http://localhost:8888), pas en double-cliquant le fichier.
 const API = adresse("api/compte.php");
@@ -1123,13 +1159,7 @@ if (listePays && zoneCarteMonde) {
   const zoneEtatPays = document.getElementById("etat-pays");
   zoneEtatPays.textContent = "Chargement des pays…";
 
-  fetch(adresse("pays.json"))
-    .then(function (reponse) {
-      if (!reponse.ok) {
-        throw new Error("Fichier introuvable : code " + reponse.status);
-      }
-      return reponse.json();
-    })
+  chargerJson("pays.json")
     .then(function (donnees) {
       zoneEtatPays.textContent = "";
       if (donnees.length === 0) {
@@ -1149,13 +1179,7 @@ if (listePays && zoneCarteMonde) {
       afficherCompte(); // met à jour les étoiles des pays favoris
 
       // Puis la carte, qui a besoin des niveaux de pays.json
-      return fetch(adresse("images/carte-monde.svg"))
-        .then(function (reponse) {
-          if (!reponse.ok) {
-            throw new Error("Carte introuvable : code " + reponse.status);
-          }
-          return reponse.text();
-        })
+      return chargerTexte("images/carte-monde.svg")
         .then(function (texte) {
           // Le fichier SVG est lu comme un document, puis ajouté à la page (sans innerHTML)
           const documentSvg = new DOMParser().parseFromString(texte, "image/svg+xml");
@@ -1423,13 +1447,7 @@ let dejaDefile = false;
 if (conteneur && zoneEtat) {
   zoneEtat.textContent = "Chargement des manifestations…";
 
-  fetch(adresse("data.json"))
-    .then(function (reponse) {
-      if (!reponse.ok) {
-        throw new Error("Fichier introuvable : code " + reponse.status);
-      }
-      return reponse.json();
-    })
+  chargerJson("data.json")
     .then(function (donnees) {
       zoneEtat.textContent = "";
       tousLesLieux = donnees;
@@ -1450,13 +1468,7 @@ if (conteneur && zoneEtat) {
     });
 } else if (document.getElementById("liste-agenda")) {
   // Mon espace : sans data.json, l'agenda montre seulement les identifiants.
-  fetch(adresse("data.json"))
-    .then(function (reponse) {
-      if (!reponse.ok) {
-        throw new Error("Fichier introuvable : code " + reponse.status);
-      }
-      return reponse.json();
-    })
+  chargerJson("data.json")
     .then(function (donnees) {
       indexerManifs(donnees);
       afficherAgenda();
