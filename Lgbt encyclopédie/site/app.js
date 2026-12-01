@@ -1882,6 +1882,30 @@ if (formulaire) {
   });
 }
 
+// ---------- Sortie rapide (bouton en bas de chaque page) ----------
+// Pour quitter Prisme d'un coup si quelqu'un regarde l'écran :
+// 1. déconnexion (le jeton de session est effacé, le serveur est prévenu sans attendre la réponse) ;
+// 2. location.replace : la page Prisme est remplacée dans l'historique,
+//    le bouton « Retour » du navigateur ne ramène donc pas sur le site.
+const SITE_NEUTRE = "https://www.meteosuisse.admin.ch/";
+
+function sortieRapide() {
+  if (etat.session && !SANS_SERVEUR) {
+    fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "deconnexion", jeton: etat.session }),
+      keepalive: true // la demande part même si la page se ferme
+    }).catch(function () {});
+  }
+  oublierSession();
+  location.replace(SITE_NEUTRE);
+}
+
+document.querySelectorAll(".sortie-rapide").forEach(function (bouton) {
+  bouton.addEventListener("click", sortieRapide);
+});
+
 // ---------- Démarrage ----------
 
 // TEMPORAIRE (voir apiSansServeur) : bouton de connexion sans mot de passe, seulement en file://
