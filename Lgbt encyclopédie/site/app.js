@@ -1590,13 +1590,31 @@ function creerCarteAccueil(manif) {
 // Vu dans : s11/1-phare-charge-ses-fiches (même fonction, adaptée aux cartes de Prisme)
 // Montre une carte par manif de la liste qu'on lui donne.
 // Elle efface d'abord les cartes déjà affichées.
+// Accueil : seulement les prochaines manifs (pas celles déjà passées), la suite est sur manifs.html
+const MANIFS_ACCUEIL = 6;
+
 function afficherLieux(liste) {
   conteneur.textContent = "";
   const accueil = conteneur.classList.contains("cartes-grille"); // index.html
   const connecte = etat.session !== null && etat.profil !== null;
 
+  if (accueil) {
+    const aujourdhui = new Date().toISOString().slice(0, 10); // "2026-12-01", comme dans data.json
+    const aVenir = liste.filter(function (manif) { return manif.date >= aujourdhui; });
+    for (const manif of aVenir.slice(0, MANIFS_ACCUEIL)) {
+      conteneur.append(creerCarteAccueil(manif));
+    }
+    const lienTout = document.getElementById("lien-toutes-manifs");
+    if (lienTout) {
+      const reste = aVenir.length - MANIFS_ACCUEIL;
+      lienTout.hidden = reste <= 0;
+      lienTout.textContent = "Voir les " + aVenir.length + " manifs à venir";
+    }
+    return;
+  }
+
   for (const manif of liste) {
-    conteneur.append(accueil ? creerCarteAccueil(manif) : creerCarteManif(manif, connecte));
+    conteneur.append(creerCarteManif(manif, connecte));
   }
 
   if (zoneNombre) {
@@ -1679,7 +1697,7 @@ function appliquerFiltres() {
 
   afficherLieux(resultats);
   if (zoneAucunResultat) {
-    zoneAucunResultat.hidden = resultats.length > 0;
+    zoneAucunResultat.hidden = conteneur.children.length > 0; // l'accueil cache les manifs passées
   }
 }
 
