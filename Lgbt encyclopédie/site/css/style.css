@@ -1191,22 +1191,24 @@ h3 { font-size: 1.1rem; line-height: 1.25; }
   margin-bottom: var(--space-2);
 }
 
-/* Carte du monde (images/carte-monde.svg, chargée par app.js) */
+/* Carte du monde (images/carte-monde.svg, chargée par app.js)
+   Style : terres d'un seul bloc sur fond blanc, lumineuses au centre et plus foncées vers les bords.
+   Chaque niveau a son dégradé (<radialGradient id="degrade-1"> ajouté par app.js). */
 .carte-monde {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 10;            /* même hauteur quelle que soit la zone choisie */
   border-radius: var(--radius-card);
-  background: #e6eef8;              /* océan */
+  background: transparent;          /* l'océan prend le fond du bloc */
 }
 
 .carte-monde path {
-  fill: #d6d0e0;                    /* pas encore renseigné */
-  stroke: #ffffff;
-  stroke-width: 0.5;
+  fill: url(#degrade-vide);         /* pas encore renseigné */
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 0.35;
   stroke-linejoin: round;
-  transition: fill 0.2s ease, opacity 0.3s ease;
+  transition: opacity 0.3s ease;
   vector-effect: non-scaling-stroke; /* même épaisseur de trait à tous les zooms */
 }
 
@@ -1215,10 +1217,24 @@ h3 { font-size: 1.1rem; line-height: 1.25; }
   opacity: 0.3;
 }
 
-.carte-monde path.niveau-1 { fill: var(--vert); }
-.carte-monde path.niveau-2 { fill: var(--jaune); }
-.carte-monde path.niveau-3 { fill: var(--orange); }
-.carte-monde path.niveau-4 { fill: var(--rouge); }
+.carte-monde path.niveau-1 { fill: url(#degrade-1); }
+.carte-monde path.niveau-2 { fill: url(#degrade-2); }
+.carte-monde path.niveau-3 { fill: url(#degrade-3); }
+.carte-monde path.niveau-4 { fill: url(#degrade-4); }
+
+/* Arrêts des dégradés : centre éclairci, bords assombris */
+.carte-monde stop[offset="0"] { stop-color: color-mix(in srgb, var(--teinte) 58%, #ffffff); }
+.carte-monde stop[offset="1"] { stop-color: color-mix(in srgb, var(--teinte) 62%, #1a1030); }
+.carte-monde .degrade-vide { --teinte: #c9c2d6; }
+.carte-monde .degrade-1 { --teinte: var(--vert); }
+.carte-monde .degrade-2 { --teinte: var(--jaune); }
+.carte-monde .degrade-3 { --teinte: var(--orange); }
+.carte-monde .degrade-4 { --teinte: var(--rouge); }
+
+/* Légende : mêmes dégradés que la carte */
+.legende .echantillon {
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(26, 16, 48, 0.2));
+}
 
 .carte-monde path[data-nom] {
   cursor: pointer;

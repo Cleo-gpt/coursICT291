@@ -986,6 +986,29 @@ function preparerCarte(carte) {
   carte.setAttribute("role", "group");
   carte.setAttribute("aria-label", "Carte du monde par niveau de vigilance. Chaque pays se choisit avec Tab puis Entrée.");
 
+  // Un dégradé par couleur, clair au centre du monde et plus foncé vers les bords.
+  // gradientUnits="userSpaceOnUse" : le dégradé couvre toute la carte (1000 × 500),
+  // pas chaque pays séparément, donc les pays voisins de même couleur se fondent.
+  // Les couleurs des arrêts sont dans style.css (.carte-monde .degrade-…).
+  const SVG = "http://www.w3.org/2000/svg";
+  const definitions = document.createElementNS(SVG, "defs");
+  for (const nom of ["vide", "1", "2", "3", "4"]) {
+    const degrade = document.createElementNS(SVG, "radialGradient");
+    degrade.id = "degrade-" + nom;
+    degrade.setAttribute("class", "degrade-" + nom);
+    degrade.setAttribute("gradientUnits", "userSpaceOnUse");
+    degrade.setAttribute("cx", "470");
+    degrade.setAttribute("cy", "230");
+    degrade.setAttribute("r", "560");
+    for (const position of ["0", "1"]) {
+      const arret = document.createElementNS(SVG, "stop");
+      arret.setAttribute("offset", position);
+      degrade.append(arret);
+    }
+    definitions.append(degrade);
+  }
+  carte.prepend(definitions);
+
   carte.querySelectorAll("path[data-nom]").forEach(function (forme) {
     const pays = paysParCode.get(forme.dataset.code);
     const titre = document.createElementNS("http://www.w3.org/2000/svg", "title");
