@@ -1930,7 +1930,14 @@ if (formulaire) {
 //    le bouton « Retour » du navigateur n'y ramène donc pas.
 const PAGE_SORTIE = adresse("index.html");
 
+// La bulle « À bientôt » ne peut pas s'afficher ici : la page change tout de suite.
+// On laisse donc un mot dans sessionStorage, et l'accueil l'affiche en arrivant (demarrer).
+const CLE_ANNONCE = "prisme-annonce";
+
 function sortieRapide() {
+  if (etat.session) {
+    ecrireStockage(sessionStorage, CLE_ANNONCE, "deconnexion");
+  }
   if (etat.session && !SANS_SERVEUR) {
     fetch(API, {
       method: "POST",
@@ -1985,6 +1992,13 @@ async function demarrer() {
   }
   afficherCompte();
   remplirProfil();
+
+  // Arrivée après la Sortie rapide : la bulle « À bientôt » s'affiche ici, une seule fois
+  const annonce = lireStockage(sessionStorage, CLE_ANNONCE);
+  if (annonce) {
+    ecrireStockage(sessionStorage, CLE_ANNONCE, null);
+    annoncer(annonce);
+  }
 }
 
 demarrer();
