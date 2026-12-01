@@ -110,10 +110,74 @@ function ecrireStockage(stockage, cle, valeur) {
 
 // ---------- Appel au serveur avec fetch ----------
 
+// ---------- TEMPORAIRE : compte de test quand le site est ouvert sans serveur (file://) ----------
+// Sans MAMP, api/compte.php ne tourne pas. Le bouton « Connexion de test » ouvre un faux compte :
+// favoris, pays, agenda et profil sont gardés dans ce navigateur (localStorage), rien n'est envoyé.
+// À retirer quand le site sera en ligne : ce bloc, l'appel dans api() et ajouterBoutonTest().
+const SANS_SERVEUR = location.protocol === "file:";
+const CLE_COMPTE_TEST = "prisme-compte-test";
+
+function compteTest() {
+  return lireStockage(localStorage, CLE_COMPTE_TEST) || {
+    profil: {
+      pseudo: "Compte test", email: "test@exemple.ch", avatar: "arc-en-ciel",
+      orientation: "", ville: "", region: "", alertes_region: false
+    },
+    favoris: [], pays: [], agenda: []
+  };
+}
+
+function apiSansServeur(action, corps) {
+  const compte = compteTest();
+  if (action === "moi" || action === "connexion-test") {
+    return Object.assign({ jeton: "compte-test" }, compte);
+  }
+  if (action === "deconnexion") {
+    return { ok: true };
+  }
+  if (action === "basculer") {
+    const liste = corps.table === "agenda" ? compte.agenda.map(function (ligne) { return ligne.manif; }) : compte[corps.table];
+    const actif = !liste.includes(corps.valeur);
+    if (corps.table === "agenda") {
+      compte.agenda = actif
+        ? compte.agenda.concat({ manif: corps.valeur, rappel: false })
+        : compte.agenda.filter(function (ligne) { return ligne.manif !== corps.valeur; });
+    } else {
+      compte[corps.table] = actif ? liste.concat(corps.valeur) : liste.filter(function (v) { return v !== corps.valeur; });
+    }
+    ecrireStockage(localStorage, CLE_COMPTE_TEST, compte);
+    return { actif: actif };
+  }
+  if (action === "rappel") {
+    compte.agenda.forEach(function (ligne) {
+      if (ligne.manif === corps.manif) {
+        ligne.rappel = Boolean(corps.rappel);
+      }
+    });
+    ecrireStockage(localStorage, CLE_COMPTE_TEST, compte);
+    return { ok: true };
+  }
+  if (action === "profil") {
+    for (const champ of ["pseudo", "avatar", "orientation", "ville", "region", "alertes_region"]) {
+      compte.profil[champ] = corps[champ];
+    }
+    ecrireStockage(localStorage, CLE_COMPTE_TEST, compte);
+    return Object.assign({ attente: false }, compte);
+  }
+  if (action === "supprimer_compte") {
+    ecrireStockage(localStorage, CLE_COMPTE_TEST, null);
+    return { message: "Compte test effacé de ce navigateur." };
+  }
+  throw new Error("Pas disponible sans serveur : utilise « Connexion de test », ou ouvre le site avec MAMP pour les vrais comptes.");
+}
+
 async function api(action, donnees = {}) {
   const corps = Object.assign({ action: action }, donnees);
   if (etat.session) {
     corps.jeton = etat.session;
+  }
+  if (SANS_SERVEUR) {
+    return apiSansServeur(action, corps);
   }
 
   let reponse;
@@ -1741,6 +1805,30 @@ if (formulaire) {
 }
 
 // ---------- Démarrage ----------
+
+// TEMPORAIRE (voir apiSansServeur) : bouton de connexion sans mot de passe, seulement en file://
+function ajouterBoutonTest() {
+  const vueConnexion = fenetre.querySelector('[data-vue="connexion"]');
+  const bloc = creerElement("div", "bloc-test");
+  bloc.append(creerElement("p", "petite-info", "Site ouvert sans serveur : les vrais comptes ne marchent pas. Le compte test garde tes choix dans ce navigateur."));
+  const bouton = creerElement("button", "btn-primaire", "Connexion de test");
+  bouton.type = "button";
+  bouton.addEventListener("click", async function () {
+    const resultat = await api("connexion-test");
+    etat.session = resultat.jeton;
+    ecrireStockage(sessionStorage, CLE_SESSION, etat.session);
+    appliquerDonnees(resultat);
+    fenetre.close();
+    afficherCompte();
+    remplirProfil();
+  });
+  bloc.append(bouton);
+  vueConnexion.querySelector("h2").after(bloc);
+}
+
+if (SANS_SERVEUR) {
+  ajouterBoutonTest();
+}
 
 async function demarrer() {
   etat.session = lireStockage(sessionStorage, CLE_SESSION);
