@@ -1403,7 +1403,7 @@ function afficherPrintDuJour() {
     const date = aujourdhui.toLocaleDateString("fr-CH", { weekday: "short", day: "numeric", month: "long" });
     zoneDate.textContent = "Print du jour · " + date.replace(".", "");
   }
-  const titre = PRINTS[cle] + " · " + Number(cle.slice(1)) + " juin";
+  const titre = PRINTS[cle]; // juste le nom : la date du jour est déjà en haut
 
   const lien = creerElement("a", "lien-print-jour");
   lien.href = adresse("pages/print.html#" + cle);
