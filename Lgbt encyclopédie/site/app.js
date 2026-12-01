@@ -357,6 +357,7 @@ document.querySelector("#formulaire-connexion").addEventListener("submit", funct
     fenetre.close();
     afficherCompte();
     remplirProfil();
+    annoncer("connexion");
   });
 });
 
@@ -414,6 +415,46 @@ async function basculer(table, valeur, ensemble) {
   afficherCompte();
 }
 
+// ---------- Petite bulle animée : connexion réussie, déconnexion ----------
+// Elle glisse sous l'en-tête, reste 3 secondes (la barre arc-en-ciel montre le temps), puis repart.
+// role="status" : un lecteur d'écran lit le message sans déplacer le focus.
+// Le mouvement est coupé si l'appareil demande moins d'animations (style.css, prefers-reduced-motion).
+let minuteurBulle = null;
+
+function annoncer(type) {
+  let bulle = document.getElementById("bulle-compte");
+  if (!bulle) {
+    bulle = creerElement("div", "bulle-compte");
+    bulle.id = "bulle-compte";
+    bulle.setAttribute("role", "status");
+    document.body.append(bulle);
+  }
+  const icone = creerElement("span", "bulle-icone");
+  icone.setAttribute("aria-hidden", "true");
+  let texte;
+  if (type === "connexion") {
+    const avatar = creerElement("span");
+    remplirAvatar(avatar, etat.profil.avatar, "mini");
+    icone.append(avatar);
+    texte = creerElement("p", "", "Bienvenue, ");
+    texte.append(creerElement("strong", "", "@" + etat.profil.pseudo), " !");
+  } else {
+    icone.textContent = "👋";
+    texte = creerElement("p", "", "À bientôt ! Tu es déconnecté·e.");
+  }
+  bulle.replaceChildren(icone, texte, creerElement("span", "bulle-temps"));
+  bulle.dataset.type = type;
+
+  // Retirer puis remettre la classe relance l'animation, même si la bulle était déjà là
+  bulle.classList.remove("visible", "depart");
+  void bulle.offsetWidth;
+  bulle.classList.add("visible");
+  clearTimeout(minuteurBulle);
+  minuteurBulle = setTimeout(function () {
+    bulle.classList.add("depart");
+  }, 3000);
+}
+
 async function deconnecter() {
   try {
     await api("deconnexion");
@@ -422,6 +463,7 @@ async function deconnecter() {
   }
   oublierSession();
   afficherCompte();
+  annoncer("deconnexion");
 }
 
 // Un seul écouteur pour tous les boutons de la page
@@ -1923,6 +1965,7 @@ function ajouterBoutonTest() {
     fenetre.close();
     afficherCompte();
     remplirProfil();
+    annoncer("connexion");
   });
   bloc.append(bouton);
   vueConnexion.querySelector("h2").after(bloc);
