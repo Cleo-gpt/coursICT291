@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Confidentialité — Prisme</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+  <div class="bande-arc-en-ciel" aria-hidden="true"></div>
+
+  <header class="header-site">
+    <a href="../index.html" class="logo">
+      <span class="logo-rond" aria-hidden="true"></span>Prisme
+    </a>
+    <nav class="nav-site" aria-label="Navigation principale">
+      <a href="../index.html" class="lien-nav">Calendrier</a>
+      <a href="prints.html" class="lien-nav">Prints</a>
+      <a href="dico.html" class="lien-nav">Dico</a>
+      <a href="manifs.html" class="lien-nav">Manifs</a>
+      <a href="voyager.html" class="lien-nav">Voyager</a>
+      <a href="ressources.html" class="lien-nav">Ressources</a>
+    </nav>
+    <div class="zone-compte">
+      <button type="button" class="lien-compte" id="bouton-compte" aria-haspopup="dialog">Se connecter</button>
+      <a href="ressources.html" class="lien-aide">Aide</a>
+    </div>
+  </header>
+  <!-- Compte Prisme : connexion, inscription, mot de passe oublié
+       Vu dans : s12/2-proposer-un-lieu (label for + id, zone d'erreur dans la page, submit dans app.js) -->
+  <dialog id="fenetre-connexion" class="fenetre" aria-label="Compte Prisme">
+    <section data-vue="connexion">
+      <h2>Se connecter</h2>
+      <p class="avertissement-session">Par sécurité, tu seras déconnecté·e automatiquement dès que tu fermeras l'onglet.</p>
+      <form id="formulaire-connexion" class="formulaire" novalidate>
+        <label for="connexion-email">Adresse e-mail</label>
+        <input type="email" id="connexion-email" class="champ" autocomplete="email" required>
+        <label for="connexion-mdp">Mot de passe</label>
+        <input type="password" id="connexion-mdp" class="champ" autocomplete="current-password" required>
+        <p class="alerte-erreur" data-erreur hidden></p>
+        <div class="rangee-boutons">
+          <button type="submit" class="btn-primaire">Se connecter</button>
+          <button type="button" class="btn-secondaire" data-fermer>Annuler</button>
+        </div>
+      </form>
+      <p class="liens-fenetre">
+        <button type="button" class="lien-bouton" data-vue-cible="inscription">Pas encore de compte ? Créer un compte</button>
+        <button type="button" class="lien-bouton" data-vue-cible="oubli">Mot de passe oublié ?</button>
+      </p>
+    </section>
+
+    <section data-vue="inscription" hidden>
+      <h2>Créer un compte</h2>
+      <p class="texte-discret">Gratuit. Tes favoris, tes pays et ton agenda te suivent sur tous tes appareils. Ton orientation et ta ville restent facultatives.</p>
+      <form id="formulaire-inscription" class="formulaire" novalidate>
+        <label for="inscription-pseudo">Pseudo (pas besoin de ton vrai nom)</label>
+        <input type="text" id="inscription-pseudo" class="champ" autocomplete="nickname" minlength="2" maxlength="30" required>
+        <label for="inscription-email">Adresse e-mail</label>
+        <input type="email" id="inscription-email" class="champ" autocomplete="email" required>
+        <label for="inscription-mdp">Mot de passe</label>
+        <input type="password" id="inscription-mdp" class="champ" autocomplete="new-password" minlength="8" required aria-describedby="aide-mdp">
+        <p id="aide-mdp" class="petite-info">8 caractères minimum.</p>
+        <p class="petite-info">Ce qu'on garde et comment l'effacer : <a href="confidentialite.html">confidentialité</a>.</p>
+        <p class="avertissement-session">Par sécurité, tu seras déconnecté·e automatiquement dès que tu fermeras l'onglet.</p>
+        <p class="alerte-erreur" data-erreur hidden></p>
+        <div class="rangee-boutons">
+          <button type="submit" class="btn-primaire">Créer mon compte</button>
+          <button type="button" class="btn-secondaire" data-fermer>Annuler</button>
+        </div>
+      </form>
+      <p class="liens-fenetre">
+        <button type="button" class="lien-bouton" data-vue-cible="connexion">J'ai déjà un compte</button>
+      </p>
+    </section>
+
+    <section data-vue="oubli" hidden>
+      <h2>Mot de passe oublié</h2>
+      <p class="texte-discret">Indique ton adresse : tu recevras un lien pour choisir un nouveau mot de passe.</p>
+      <form id="formulaire-oubli" class="formulaire" novalidate>
+        <label for="oubli-email">Adresse e-mail</label>
+        <input type="email" id="oubli-email" class="champ" autocomplete="email" required>
+        <p class="alerte-erreur" data-erreur hidden></p>
+        <div class="rangee-boutons">
+          <button type="submit" class="btn-primaire">Envoyer le lien</button>
+          <button type="button" class="btn-secondaire" data-vue-cible="connexion">Retour</button>
+        </div>
+      </form>
+    </section>
+
+    <section data-vue="message" hidden>
+      <h2 data-message-titre></h2>
+      <p class="texte-discret" data-message-texte></p>
+      <div class="rangee-boutons">
+        <button type="button" class="btn-primaire" data-fermer>Fermer</button>
+      </div>
+    </section>
+  </dialog>
+
+  <p class="bandeau-session" id="bandeau-session" hidden>
+    Connecté·e : <strong data-pseudo></strong> · Déconnexion automatique à la fermeture de l'onglet.
+    <button type="button" class="lien-bouton" data-deconnexion>Se déconnecter</button>
+  </p>
+
+  <main id="contenu" class="contenu-principal">
+    <div class="entete-page">
+      <div class="pile">
+        <h1>Confidentialité</h1>
+        <p class="chapeau">Ce que Prisme garde sur toi, pourquoi, combien de temps, et comment tout effacer.</p>
+      </div>
+    </div>
+
+    <!-- Page de confidentialité (nLPD suisse). Chaque phrase décrit ce que fait vraiment le code :
+         api/compte.php, serveur/schema.sql et app.js. À mettre à jour si l'un d'eux change. -->
+    <div class="page-texte">
+      <section class="carte-bloc" aria-labelledby="titre-bref">
+        <h2 id="titre-bref">En bref</h2>
+        <ul>
+          <li>Tu peux tout lire sur Prisme <strong>sans compte</strong>. Le site n'enregistre alors rien sur toi.</li>
+          <li>Pas de publicité, pas de statistiques de visite, pas de pistage. On ne vend et on ne partage aucune donnée.</li>
+          <li>Ton orientation et ta ville sont <strong>facultatives</strong>, et elles ne sont jamais montrées aux autres personnes.</li>
+          <li>Tu peux effacer ton compte et toutes ses données toi-même, à tout moment, depuis Mon espace.</li>
+        </ul>
+      </section>
+
+      <section class="carte-bloc" aria-labelledby="titre-sans-compte">
+        <h2 id="titre-sans-compte">Sans compte</h2>
+        <p>Prisme ne garde rien sur toi. Seules les cases que tu coches dans la checklist « Préparer sa manif » restent dans ton navigateur, sur ton appareil. Tu les effaces en vidant les données du site dans ton navigateur.</p>
+        <p>Deux services extérieurs peuvent voir ton adresse IP :</p>
+        <ul>
+          <li><strong>Google Fonts</strong> : la police Nunito est chargée depuis les serveurs de Google à chaque visite.</li>
+          <li><strong>Instagram</strong> : seulement si tu cliques sur un lien vers le compte de l'illustratrice ou vers un post. Tu passes alors sur Instagram, avec ses propres règles.</li>
+        </ul>
+        <p>L'hébergeur du site peut aussi garder des journaux techniques, avec l'adresse IP et les pages demandées, comme tous les hébergeurs.</p>
+      </section>
+
+      <section class="carte-bloc" aria-labelledby="titre-compte">
+        <h2 id="titre-compte">Avec un compte</h2>
+        <p>Le compte sert seulement à retrouver tes favoris, tes pays et ton agenda sur tous tes appareils. Voici tout ce qui est enregistré :</p>
+        <div class="tableau-defilant">
+          <table class="tableau-donnees">
+            <thead>
+              <tr><th scope="col">Donnée</th><th scope="col">Pourquoi</th><th scope="col">Obligatoire</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Adresse e-mail</td><td>Te connecter, confirmer ton compte, retrouver ton mot de passe</td><td>Oui</td></tr>
+              <tr><td>Mot de passe</td><td>Te connecter. Il est chiffré : personne ne peut le lire, même nous.</td><td>Oui</td></tr>
+              <tr><td>Pseudo et avatar</td><td>T'afficher dans le site. Pas besoin de ton vrai nom.</td><td>Oui</td></tr>
+              <tr><td>Orientation ou identité</td><td>Seulement pour toi, dans ton profil</td><td>Non</td></tr>
+              <tr><td>Ville</td><td>Seulement pour toi, dans ton profil</td><td>Non</td></tr>
+              <tr><td>Région et alertes</td><td>T'avertir des nouvelles manifs dans ta région, si tu l'as demandé</td><td>Non</td></tr>
+              <tr><td>Prints enregistrés, pays favoris, agenda</td><td>Les retrouver sur tous tes appareils</td><td>Non</td></tr>
+              <tr><td>Date de création du compte</td><td>Savoir depuis quand le compte existe</td><td>Automatique</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Pendant que tu es connecté·e, ton navigateur garde un jeton de session. Il disparaît dès que tu fermes l'onglet.</p>
+        <p>Pour changer ton orientation ou ta ville, il faut cliquer sur « Accepter » dans un e-mail. Si quelqu'un d'autre utilise ton compte, tu peux refuser : le changement est annulé et toutes les sessions sont fermées.</p>
+      </section>
+
+      <section class="carte-bloc" aria-labelledby="titre-emails">
+        <h2 id="titre-emails">Les e-mails</h2>
+        <p>Prisme t'écrit seulement pour ton compte : confirmer ton adresse, changer ton mot de passe ou valider une modification. Plus tard, il t'écrira aussi pour les rappels de ton agenda et les alertes de ta région, si tu les as activés.</p>
+        <p>Les e-mails sont <strong>neutres</strong> : ils ne disent ni ton orientation, ni le détail de ce qui change. Quelqu'un qui verrait ta boîte mail n'apprendrait rien de sensible.</p>
+        <p>À l'inscription et quand on demande un nouveau mot de passe, la réponse du site est la même, qu'un compte existe ou non avec cette adresse. Personne ne peut donc vérifier si une adresse a un compte sur Prisme.</p>
+      </section>
+
+      <section class="carte-bloc" aria-labelledby="titre-duree">
+        <h2 id="titre-duree">Combien de temps</h2>
+        <ul>
+          <li><strong>Ton compte</strong> : jusqu'à ce que tu l'effaces. Tout part en même temps : profil, favoris, pays, agenda, sessions et liens en cours.</li>
+          <li><strong>Une session</strong> : jusqu'à la fermeture de l'onglet, et 12 heures au maximum.</li>
+          <li><strong>Les liens et codes envoyés par e-mail</strong> : 15 minutes pour un code, 1 heure pour un nouveau mot de passe, 24 heures pour les confirmations.</li>
+          <li><strong>Les essais de connexion</strong> : 15 minutes. Ils servent à bloquer quelqu'un qui essaierait de deviner un mot de passe. L'adresse IP n'est pas gardée telle quelle, seulement sous une forme brouillée (hash).</li>
+        </ul>
+      </section>
+
+      <section class="carte-bloc" aria-labelledby="titre-droits">
+        <h2 id="titre-droits">Tes droits</h2>
+        <p>La loi suisse sur la protection des données (nLPD) te donne le droit de savoir ce qu'on garde sur toi, de le corriger et de le faire effacer.</p>
+        <ul>
+          <li><strong>Voir et corriger</strong> : tout est dans <a href="mon-espace.html">Mon espace</a>.</li>
+          <li><strong>Effacer</strong> : Mon espace → Sécurité du compte → « Supprimer mon compte ». C'est immédiat et définitif.</li>
+          <li><strong>Une question ou un problème</strong> : écris à <strong>[adresse de contact à compléter]</strong>.</li>
+          <li>Si tu n'obtiens pas de réponse, tu peux t'adresser au <a href="https://www.edoeb.admin.ch/fr">Préposé fédéral à la protection des données et à la transparence (PFPDT)</a>.</li>
+        </ul>
+      </section>
+
+      <section class="carte-bloc" aria-labelledby="titre-responsable">
+        <h2 id="titre-responsable">Qui s'occupe de tes données</h2>
+        <p>Prisme est un projet de cours. Responsable : <strong>[nom ou pseudo et lieu à compléter]</strong>. Les données sont stockées chez : <strong>[hébergeur et pays à compléter]</strong>.</p>
+        <p class="petite-info">Dernière mise à jour : 1er décembre 2026.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer-site">
+    <p><a href="confidentialite.html">Confidentialité</a> · Mentions · Contact · Illustrations : <a href="https://www.instagram.com/la_lanterne_de_yuna/">La lanterne de Yuna</a></p>
+    <button type="button" class="sortie-rapide">Sortie rapide</button>
+  </footer>
+
+  <!-- Barre d'onglets (mobile uniquement) -->
+  <nav class="barre-onglets" aria-label="Navigation mobile">
+    <ul>
+      <li><a href="../index.html"><span class="icone" aria-hidden="true"></span>Calendrier</a></li>
+      <li><a href="prints.html"><span class="icone" aria-hidden="true"></span>Prints</a></li>
+      <li><a href="dico.html"><span class="icone" aria-hidden="true"></span>Dico</a></li>
+      <li><a href="voyager.html"><span class="icone" aria-hidden="true"></span>Voyager</a></li>
+      <li><a href="mon-espace.html"><span class="icone" aria-hidden="true"></span>Moi</a></li>
+    </ul>
+  </nav>
+
+  <script src="../app.js"></script>
+</body>
+</html>
