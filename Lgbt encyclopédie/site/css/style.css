@@ -2415,3 +2415,31 @@ button {
   from { opacity: 0; }
   to   { opacity: 1; }
 }
+
+/* ---------- Langues (app.js, demarrerTraduction et ajouterMenuLangue) ---------- */
+/* Page cachée quelques millisecondes, le temps que la traduction arrive */
+html.traduction-en-cours body {
+  visibility: hidden;
+}
+
+.choix-langue {
+  min-height: 36px;
+  padding: 5px 10px;
+  border: 1px solid var(--color-header-muted);
+  border-radius: var(--radius-btn);
+  background: transparent;
+  color: var(--color-header-text);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.choix-langue option {
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+.choix-langue:focus-visible {
+  outline: 3px solid var(--color-focus-header);
+  outline-offset: 2px;
+}

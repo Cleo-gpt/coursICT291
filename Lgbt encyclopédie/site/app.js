@@ -49,6 +49,195 @@ function chargerJson(chemin) {
   return chargerTexte(chemin).then(JSON.parse);
 }
 
+// ---------- Langues : le site est écrit en français, traduit à l'affichage ----------
+// Les traductions sont dans langues/de.js, it.js… (une liste « texte français → traduction »),
+// fabriquées par serveur/traductions/generer.mjs à partir de serveur/traductions/interface.tsv.
+// Chaque texte de la page (et chaque texte ajouté ensuite par ce fichier) est cherché dans la liste :
+// trouvé → traduit, pas trouvé → il reste en français. Rien à changer dans les pages HTML.
+// Ajouter une langue : une colonne dans interface.tsv, relancer generer.mjs, puis une ligne ici.
+const LANGUES = {
+  fr: ["Français", "fr-CH"],
+  de: ["Deutsch", "de-CH"],
+  it: ["Italiano", "it-CH"],
+  en: ["English", "en-GB"]
+};
+const CLE_LANGUE = "prisme-langue";
+
+// Langue choisie dans le menu, sinon celle du navigateur si on l'a, sinon le français
+function choisirLangue() {
+  const enregistree = lireStockage(localStorage, CLE_LANGUE);
+  if (LANGUES[enregistree]) {
+    return enregistree;
+  }
+  for (const preferee of navigator.languages || []) {
+    const code = preferee.slice(0, 2).toLowerCase();
+    if (LANGUES[code]) {
+      return code;
+    }
+  }
+  return "fr";
+}
+
+const LANGUE = choisirLangue();
+const LOCALE = LANGUES[LANGUE][1]; // pour les dates : "de-CH" → « Di., 1. Dezember »
+let traductions = {}; // "Calendrier" → "Kalender"
+let modeles = [];     // textes avec une partie variable : "Voir les {n} manifs à venir"
+
+// "Voir les {n} manifs à venir" → /^Voir les (\d+) manifs à venir$/ et les noms ["n"]
+function preparerModeles() {
+  modeles = Object.keys(traductions).filter(function (cle) { return cle.includes("{"); }).map(function (cle) {
+    const noms = [];
+    const morceaux = cle.split(/\{(\w+)\}/);
+    let source = "";
+    morceaux.forEach(function (morceau, i) {
+      if (i % 2 === 1) {
+        noms.push(morceau);
+        source += morceau === "n" ? "(\\d+)" : "(.+?)";
+      } else {
+        source += morceau.replace(/[.*+?^$()|[\]\\]/g, "\\$&");
+      }
+    });
+    return { regex: new RegExp("^" + source + "$"), noms: noms, texte: traductions[cle], fixe: cle.replace(/\{\w+\}/g, "").length };
+  });
+  // Le modèle le plus précis d'abord (le plus de texte fixe)
+  modeles.sort(function (a, b) { return b.fixe - a.fixe; });
+}
+
+// Traduit un texte s'il est dans la liste ; garde les espaces autour (« Connecté·e : » + pseudo)
+function t(texte) {
+  if (LANGUE === "fr" || typeof texte !== "string") {
+    return texte;
+  }
+  const propre = texte.replace(/\s+/g, " ").trim();
+  if (propre === "") {
+    return texte;
+  }
+  let resultat = traductions[propre];
+  if (resultat === undefined) {
+    for (const modele of modeles) {
+      const trouve = propre.match(modele.regex);
+      if (trouve) {
+        resultat = modele.texte.replace(/\{(\w+)\}/g, function (tout, nom) {
+          return t(trouve[modele.noms.indexOf(nom) + 1]); // la partie variable peut aussi se traduire
+        });
+        break;
+      }
+    }
+  }
+  if (resultat === undefined) {
+    return texte;
+  }
+  return texte.match(/^\s*/)[0] + resultat + texte.match(/\s*$/)[0];
+}
+
+const ATTRIBUTS_TRADUITS = ["placeholder", "aria-label", "title", "alt"];
+
+function horsTraduction(element) {
+  return element.closest("script, style, [data-pas-traduire]") !== null;
+}
+
+// Traduit un morceau de page : ses textes et ses attributs lus par les lecteurs d'écran
+function traduireNoeud(racine) {
+  if (racine.nodeType === Node.TEXT_NODE) {
+    if (racine.parentElement && !horsTraduction(racine.parentElement)) {
+      const traduit = t(racine.nodeValue);
+      if (traduit !== racine.nodeValue) {
+        racine.nodeValue = traduit;
+      }
+    }
+    return;
+  }
+  if (racine.nodeType !== Node.ELEMENT_NODE || horsTraduction(racine)) {
+    return;
+  }
+  const parcours = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT);
+  const textes = [];
+  while (parcours.nextNode()) {
+    textes.push(parcours.currentNode);
+  }
+  textes.forEach(traduireNoeud);
+  for (const element of [racine, ...racine.querySelectorAll("*")]) {
+    if (horsTraduction(element)) {
+      continue;
+    }
+    for (const attribut of ATTRIBUTS_TRADUITS) {
+      const valeur = element.getAttribute(attribut);
+      if (valeur) {
+        const traduit = t(valeur);
+        if (traduit !== valeur) {
+          element.setAttribute(attribut, traduit);
+        }
+      }
+    }
+  }
+}
+
+function demarrerTraduction() {
+  document.documentElement.lang = LANGUE;
+  if (LANGUE === "fr") {
+    return;
+  }
+  // La page reste cachée le temps de charger la traduction : pas de français qui clignote
+  document.documentElement.classList.add("traduction-en-cours");
+  function montrer() {
+    document.documentElement.classList.remove("traduction-en-cours");
+  }
+  setTimeout(montrer, 1500); // au pire, la page s'affiche en français
+
+  const script = document.createElement("script");
+  script.src = adresse("langues/" + LANGUE + ".js"); // <script> marche aussi sans serveur (file://)
+  script.addEventListener("load", function () {
+    traductions = window.PRISME_TRADUCTIONS || {};
+    preparerModeles();
+    traduireNoeud(document.body);
+    document.title = t(document.title);
+    // Tout ce que app.js ajoute ou change ensuite (cartes, messages, bulle…) est traduit à son tour
+    new MutationObserver(function (changements) {
+      for (const changement of changements) {
+        if (changement.type === "attributes" || changement.type === "characterData") {
+          traduireNoeud(changement.type === "characterData" ? changement.target : changement.target);
+        } else {
+          changement.addedNodes.forEach(traduireNoeud);
+        }
+      }
+    }).observe(document.body, {
+      childList: true, subtree: true, characterData: true,
+      attributes: true, attributeFilter: ATTRIBUTS_TRADUITS
+    });
+    montrer();
+  });
+  script.addEventListener("error", montrer);
+  document.head.append(script);
+}
+
+// Menu de langue dans l'en-tête de chaque page (zone-compte, à côté de « Se connecter »)
+function ajouterMenuLangue() {
+  document.querySelectorAll(".zone-compte").forEach(function (zone) {
+    const menu = document.createElement("select");
+    menu.className = "choix-langue";
+    menu.setAttribute("data-pas-traduire", "");
+    menu.setAttribute("aria-label", t("Langue") === "Langue" ? "Langue · Sprache · Lingua · Language" : t("Langue"));
+    for (const [code, [nom]] of Object.entries(LANGUES)) {
+      const option = document.createElement("option");
+      option.value = code;
+      option.lang = code;
+      option.textContent = code.toUpperCase(); // court : tient dans l'en-tête sur téléphone
+      option.title = nom;
+      option.setAttribute("aria-label", nom);
+      option.selected = code === LANGUE;
+      menu.append(option);
+    }
+    menu.addEventListener("change", function () {
+      ecrireStockage(localStorage, CLE_LANGUE, menu.value);
+      location.reload(); // la page repart du français, puis se traduit dans la nouvelle langue
+    });
+    zone.prepend(menu);
+  });
+}
+
+demarrerTraduction();
+ajouterMenuLangue();
+
 // ---------- Comptes : serveur PHP + MySQL (dossier api/) ----------
 // Le site doit être ouvert par MAMP (http://localhost:8888), pas en double-cliquant le fichier.
 const API = adresse("api/compte.php");
@@ -709,7 +898,7 @@ if (formulaireProfil) {
       montrerErreur(formulaireProfil, "Ton pseudo doit faire entre 2 et 30 caractères.");
       return;
     }
-    if (!confirm("Enregistrer les modifications de ton profil ?")) {
+    if (!confirm(t("Enregistrer les modifications de ton profil ?"))) {
       return;
     }
     pendantEnvoi(formulaireProfil, async function () {
@@ -790,7 +979,7 @@ if (formulaireMdp) {
   });
 
   document.querySelector("#bouton-supprimer").addEventListener("click", async function () {
-    if (!confirm("Supprimer définitivement ton compte et toutes tes données ? Cette action est irréversible.")) {
+    if (!confirm(t("Supprimer définitivement ton compte et toutes tes données ? Cette action est irréversible."))) {
       return;
     }
     try {
@@ -959,7 +1148,7 @@ function brancherRecherche(idFormulaire, selecteurElements, aucun, options = {})
     for (const element of elements) {
       const surtitre = element.querySelector(".surtitre");
       const themeOk = themeActif === ""
-        || (options.garder ? options.garder(element, themeActif) : (surtitre && surtitre.textContent.trim() === themeActif));
+        || (options.garder ? options.garder(element, themeActif) : (surtitre && (surtitre.textContent.trim() === themeActif || surtitre.textContent.trim() === t(themeActif))));
       const texteOk = simplifier(options.texte ? options.texte(element) : element.textContent).includes(texte);
       element.hidden = !(themeOk && texteOk);
       if (!element.hidden) {
@@ -1436,7 +1625,7 @@ function afficherPrintDuJour() {
   // « Print du jour · mar 1 décembre » : la vraie date d'aujourd'hui
   const zoneDate = document.getElementById("date-print-jour");
   if (zoneDate) {
-    const date = aujourdhui.toLocaleDateString("fr-CH", { weekday: "short", day: "numeric", month: "long" });
+    const date = aujourdhui.toLocaleDateString(LOCALE, { weekday: "short", day: "numeric", month: "long" });
     zoneDate.textContent = "Print du jour · " + date.replace(".", "");
   }
   const titre = PRINTS[cle]; // juste le nom : la date du jour est déjà en haut
@@ -1474,9 +1663,17 @@ const zoneNombre = document.getElementById("nombre-manifs");
 // La pile de toutes les manifs. Elle est vide tant que data.json n'est pas arrivé.
 let tousLesLieux = [];
 
-const MOIS = ["janv.", "févr.", "mars", "avril", "mai", "juin",
-  "juil.", "août", "sept.", "oct.", "nov.", "déc."];
-const JOURS = ["di", "lu", "ma", "me", "je", "ve", "sa"];
+// En français, nos abréviations ; dans les autres langues, celles du navigateur (Intl)
+const MOIS = LANGUE === "fr"
+  ? ["janv.", "févr.", "mars", "avril", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
+  : Array.from({ length: 12 }, function (_, i) {
+    return new Intl.DateTimeFormat(LOCALE, { month: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2026, i, 15)));
+  });
+const JOURS = LANGUE === "fr"
+  ? ["di", "lu", "ma", "me", "je", "ve", "sa"]
+  : Array.from({ length: 7 }, function (_, i) { // le 1er mars 2026 est un dimanche
+    return new Intl.DateTimeFormat(LOCALE, { weekday: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2026, 2, 1 + i))).replace(".", "");
+  });
 
 // "Genève" → "geneve"
 function versIdentifiant(texte) {
@@ -1508,6 +1705,9 @@ function heureCourte(texte) {
     return "heure à confirmer";
   }
   const morceaux = texte.split(":");
+  if (LANGUE !== "fr") {
+    return texte; // "14:00" : l'écriture habituelle en allemand, italien et anglais
+  }
   return Number(morceaux[0]) + "h" + (morceaux[1] === "00" ? "" : morceaux[1]);
 }
 
@@ -1552,7 +1752,7 @@ function creerCarteManif(manif, connecte) {
   infos.className = "petite-info";
   infos.textContent = manif.proposee
     ? "Heure et lieu à confirmer · " + manif.ville
-    : (manif.heure ? manif.heure.replace(":", "h") : "Heure à confirmer") + " · " + manif.lieu + ", " + manif.ville;
+    : (manif.heure ? heureCourte(manif.heure) : "Heure à confirmer") + " · " + manif.lieu + ", " + manif.ville;
 
   const etiquettes = document.createElement("ul");
   etiquettes.className = "etiquettes";
