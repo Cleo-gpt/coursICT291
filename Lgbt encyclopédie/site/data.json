@@ -364,6 +364,17 @@
   },
   {
     "id": 34,
+    "titre": "Gay Pride de Lugano",
+    "date": "2027-05-29",
+    "heure": "",
+    "lieu": "Lieu à confirmer",
+    "ville": "Lugano",
+    "region": "Tessin",
+    "type": "marche",
+    "accesPmr": false
+  },
+  {
+    "id": 35,
     "titre": "Zurich Pride",
     "date": "2027-06-12",
     "heure": "",
@@ -374,7 +385,7 @@
     "accesPmr": false
   },
   {
-    "id": 35,
+    "id": 36,
     "titre": "Geneva Pride – Pride Romande (30 ans)",
     "date": "2027-07-10",
     "heure": "",
@@ -385,7 +396,7 @@
     "accesPmr": false
   },
   {
-    "id": 36,
+    "id": 37,
     "titre": "BernPride",
     "date": "2027-07-31",
     "heure": "",
@@ -396,7 +407,7 @@
     "accesPmr": false
   },
   {
-    "id": 37,
+    "id": 38,
     "titre": "St. Gallen Pride",
     "date": "2027-09-04",
     "heure": "",
