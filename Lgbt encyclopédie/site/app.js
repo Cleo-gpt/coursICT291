@@ -1228,11 +1228,20 @@ function identifiantAgenda(manif) {
 function lireDate(texte) {
   const morceaux = texte.split("-").map(Number); // [2026, 6, 13]
   const date = new Date(Date.UTC(morceaux[0], morceaux[1] - 1, morceaux[2]));
-  return { jour: morceaux[2], mois: morceaux[1], jourSemaine: JOURS[date.getUTCDay()] };
+  return { jour: morceaux[2], mois: morceaux[1], jourSemaine: JOURS[date.getUTCDay()], annee: morceaux[0] };
 }
 
-// "14:00" → "14h", "17:30" → "17h30"
+// " 2027" si la manif n'est pas de l'année en cours, sinon rien
+// (sans l'année, la Zurich Pride 2026 et celle de 2027 auraient l'air d'être la même)
+function anneeSiAutre(date) {
+  return date.annee === new Date().getFullYear() ? "" : " " + date.annee;
+}
+
+// "14:00" → "14h", "17:30" → "17h30", "" → "heure à confirmer" (pas encore annoncée)
 function heureCourte(texte) {
+  if (!texte) {
+    return "heure à confirmer";
+  }
   const morceaux = texte.split(":");
   return Number(morceaux[0]) + "h" + (morceaux[1] === "00" ? "" : morceaux[1]);
 }
@@ -1240,7 +1249,7 @@ function heureCourte(texte) {
 // "sa 13.06 · 14h · Lausanne" (liste de l'agenda dans Mon espace)
 function resumeManif(manif) {
   const date = lireDate(manif.date);
-  return date.jourSemaine + " " + manif.date.slice(8) + "." + manif.date.slice(5, 7)
+  return date.jourSemaine + " " + manif.date.slice(8) + "." + manif.date.slice(5, 7) + (anneeSiAutre(date) ? "." + date.annee : "")
     + " · " + heureCourte(manif.heure) + " · " + manif.ville;
 }
 
@@ -1265,7 +1274,7 @@ function creerCarteManif(manif, connecte) {
   const jour = document.createElement("strong");
   jour.textContent = date.jour;
   const mois = document.createElement("span");
-  mois.textContent = MOIS[date.mois - 1];
+  mois.textContent = MOIS[date.mois - 1] + anneeSiAutre(date);
   blocDate.append(jour, mois);
 
   const corps = document.createElement("div");
@@ -1278,7 +1287,7 @@ function creerCarteManif(manif, connecte) {
   infos.className = "petite-info";
   infos.textContent = manif.proposee
     ? "Heure et lieu à confirmer · " + manif.ville
-    : manif.heure.replace(":", "h") + " · " + manif.lieu + ", " + manif.ville;
+    : (manif.heure ? manif.heure.replace(":", "h") : "Heure à confirmer") + " · " + manif.lieu + ", " + manif.ville;
 
   const etiquettes = document.createElement("ul");
   etiquettes.className = "etiquettes";
@@ -1328,7 +1337,7 @@ function creerCarteAccueil(manif) {
   const quand = document.createElement("p");
   quand.className = "date";
   const jourSemaine = date.jourSemaine.charAt(0).toUpperCase() + date.jourSemaine.slice(1);
-  quand.textContent = jourSemaine + " " + date.jour + " " + MOIS[date.mois - 1] + " · " + heureCourte(manif.heure);
+  quand.textContent = jourSemaine + " " + date.jour + " " + MOIS[date.mois - 1] + anneeSiAutre(date) + " · " + heureCourte(manif.heure);
 
   const titre = document.createElement("h3");
   titre.textContent = manif.titre;

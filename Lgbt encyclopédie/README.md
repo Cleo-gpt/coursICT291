@@ -8,7 +8,7 @@ Lgbt encyclopédie/
 │   ├── index.html         L'accueil (point d'entrée du site)
 │   ├── pages/             Les autres pages : manifs, preparer-manif, dico, prints,
 │   │                      print, voyager, ressources, mon-espace, confirmer
-│   ├── data.json          Les 30 fiches de manifs (s10), lues par fetch (s11)
+│   ├── data.json          Les 37 fiches de manifs (s10), lues par fetch (s11)
 │   ├── pays.json          Les pays de Voyager et leur niveau (ILGA World, voir serveur/carte/)
 │   ├── etiquettes.md      Étiquettes de data.json (s10)
 │   ├── mes-cartes.md      Carte HTML ↔ étiquettes (s11)

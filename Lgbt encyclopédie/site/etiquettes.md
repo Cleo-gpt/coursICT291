@@ -21,8 +21,8 @@ Une ligne par étiquette. Chaque étiquette, sauf `id`, doit servir à afficher,
 Valeurs autorisées, écrites toujours de la même façon (sinon le filtre casse en semaine 12) :
 
 - `region` : "Suisse romande", "Suisse alémanique" ou "Tessin"
-- `type` : "marche" ou "rassemblement"
+- `type` : "marche", "rassemblement" ou "fête" (par exemple le Pride Boat)
 - `date` : année-mois-jour, pour que le tri par date marche
-- `heure` : heures:minutes sur 24 h
+- `heure` : heures:minutes sur 24 h, ou "" (vide) si l'heure n'est pas encore annoncée : la carte affiche « heure à confirmer »
 
 Étiquettes refusées : `latitude`/`longitude` (la carte n'est encore qu'une image d'attente), `organisateur` et `contact` (pas affichés, et ce pourraient être des données personnelles).
