@@ -1394,7 +1394,15 @@ function afficherPrintDuJour() {
   if (!figure) {
     return;
   }
-  const cle = choisirPrintDuJour(new Date());
+  const aujourdhui = new Date();
+  const cle = choisirPrintDuJour(aujourdhui);
+
+  // « Print du jour · mar 1 décembre » : la vraie date d'aujourd'hui
+  const zoneDate = document.getElementById("date-print-jour");
+  if (zoneDate) {
+    const date = aujourdhui.toLocaleDateString("fr-CH", { weekday: "short", day: "numeric", month: "long" });
+    zoneDate.textContent = "Print du jour · " + date.replace(".", "");
+  }
   const titre = PRINTS[cle] + " · " + Number(cle.slice(1)) + " juin";
 
   const lien = creerElement("a", "lien-print-jour");
