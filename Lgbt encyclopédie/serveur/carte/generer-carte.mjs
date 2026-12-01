@@ -61,6 +61,23 @@ function cadrage([ouest, sud, est, nord]) {
 }
 const attributsZones = Object.entries(ZONES).map(([zone, boite]) => ` data-vue-${zone}="${cadrage(boite)}"`).join("");
 
+// Nom du pays : placé au centre de sa plus grande partie (la France sans la Guyane,
+// les États-Unis sans l'Alaska). data-largeur et data-hauteur : la place disponible,
+// app.js n'affiche le nom que s'il tient dedans au zoom choisi.
+const noms = [];
+// Pays dont le centre tombe chez un voisin (forme en croissant) : position du nom à la main
+const POSITION_DU_NOM = { NO: [8.5, 61.5], CL: [-71.3, -29] };
+function etiquette(f, code, nom) {
+  const parties = f.geometry.type === "MultiPolygon"
+    ? f.geometry.coordinates.map(coordonnees => ({ type: "Polygon", coordinates: coordonnees }))
+    : [f.geometry];
+  const principale = parties.reduce((a, b) => (chemin.area(a) >= chemin.area(b) ? a : b));
+  const [x, y] = POSITION_DU_NOM[code] ? projection(POSITION_DU_NOM[code]) : chemin.centroid(principale);
+  const [[x0, y0], [x1, y1]] = chemin.bounds(principale);
+  const texte = nom.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" data-code="${code}" data-largeur="${(x1 - x0).toFixed(1)}" data-hauteur="${(y1 - y0).toFixed(1)}">${texte}</text>`;
+}
+
 const inconnus = [];
 const lignes = monde.features.map(f => {
   let code = f.id ? codeDepuisNumero(f.id) : undefined;
@@ -75,12 +92,14 @@ const lignes = monde.features.map(f => {
     }
   }
   const attributs = code ? ` id="pays-${code}" data-code="${code}"` : "";
+  noms.push(etiquette(f, code, nom));
   return `<path${attributs} data-nom="${nom.replace(/"/g, "&quot;")}" d="${chemin(f)}"/>`;
 });
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${L} ${H}" data-vue-monde="0 0 ${L} ${H}"${attributsZones} class="carte-monde">\n`
   + `<!-- Frontières : Natural Earth 1:110m (domaine public), via world-atlas. Projection Natural Earth centrée à 11° E. Crimée rattachée à l'Ukraine. -->\n`
-  + lignes.join("\n") + "\n</svg>\n";
+  + lignes.join("\n") + "\n"
+  + `<g class="noms-pays" aria-hidden="true">\n${noms.join("\n")}\n</g>\n</svg>\n`;
 fs.writeFileSync(SORTIE, svg);
 console.log(`carte-monde.svg : ${lignes.length} pays, ${svg.length} caractères.`);
 if (inconnus.length > 0) {

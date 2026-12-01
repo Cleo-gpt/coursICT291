@@ -1108,6 +1108,57 @@ function preparerCarte(carte) {
 let zoneActive = "monde";
 let animationZoom = null;
 
+// Noms des pays (<g class="noms-pays"> dans carte-monde.svg, un <text> par pays).
+// La carte grandit quand on zoome : on réduit la police d'autant pour garder environ 11 px à l'écran,
+// et on n'affiche que les noms qui tiennent dans leur pays (data-largeur, data-hauteur).
+const TAILLE_NOMS_ECRAN = 11; // en pixels
+
+function afficherNoms(carte, vue) {
+  const groupe = carte.querySelector(".noms-pays");
+  const cadre = carte.getBoundingClientRect();
+  if (!groupe || cadre.width === 0) {
+    return;
+  }
+  // La vue garde ses proportions : elle est limitée par la largeur ou par la hauteur du cadre
+  const pixelsParUnite = Math.min(cadre.width / vue[2], cadre.height / vue[3]);
+  const taille = TAILLE_NOMS_ECRAN / pixelsParUnite; // en unités de la carte
+  groupe.setAttribute("font-size", taille.toFixed(2));
+
+  // Les plus grands pays d'abord : un nom qui chevaucherait un nom déjà placé est caché
+  const places = [];
+  const tous = Array.from(groupe.querySelectorAll("text"));
+  tous.sort(function (a, b) {
+    return b.dataset.largeur * b.dataset.hauteur - a.dataset.largeur * a.dataset.hauteur;
+  });
+  for (const nom of tous) {
+    const forme = nom.dataset.code ? document.getElementById("pays-" + nom.dataset.code) : null;
+    const largeurTexte = 0.56 * taille * nom.textContent.length; // estimation, sans mesurer
+    const boite = {
+      x: Number(nom.getAttribute("x")) - largeurTexte / 2 - taille * 0.2,
+      y: Number(nom.getAttribute("y")) - taille * 0.7,
+      l: largeurTexte + taille * 0.4,
+      h: taille * 1.4
+    };
+    const tient = Number(nom.dataset.largeur) >= largeurTexte && Number(nom.dataset.hauteur) >= taille * 1.2;
+    const dansLaZone = forme === null || !forme.classList.contains("hors-zone");
+    const libre = places.every(function (autre) {
+      return boite.x + boite.l < autre.x || autre.x + autre.l < boite.x || boite.y + boite.h < autre.y || autre.y + autre.h < boite.y;
+    });
+    const visible = tient && dansLaZone && libre;
+    nom.classList.toggle("cache", !visible);
+    if (visible) {
+      places.push(boite);
+    }
+  }
+}
+
+addEventListener("resize", function () {
+  const carte = document.querySelector("svg.carte-monde");
+  if (carte) {
+    afficherNoms(carte, carte.getAttribute("viewBox").split(" ").map(Number));
+  }
+});
+
 function zoomerSur(zone, anime = true) {
   zoneActive = zone;
   const carte = document.querySelector("svg.carte-monde");
@@ -1128,6 +1179,7 @@ function zoomerSur(zone, anime = true) {
   const arrivee = (carte.getAttribute("data-vue-" + zone) || carte.getAttribute("data-vue-monde")).split(" ").map(Number);
   const depart = carte.getAttribute("viewBox").split(" ").map(Number);
   cancelAnimationFrame(animationZoom);
+  afficherNoms(carte, arrivee);
 
   // Moins de mouvement demandé, ou premier affichage : on saute directement à la zone
   if (!anime || matchMedia("(prefers-reduced-motion: reduce)").matches) {

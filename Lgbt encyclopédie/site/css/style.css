@@ -1244,6 +1244,24 @@ h3 { font-size: 1.1rem; line-height: 1.25; }
   outline: none;                    /* le contour-survol le remplace */
 }
 
+/* Noms des pays (taille et affichage réglés par app.js, afficherNoms) */
+.carte-monde .noms-pays text {
+  fill: #2a1d45;
+  font-family: "Nunito", sans-serif;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;             /* le clic passe au pays en dessous */
+  paint-order: stroke;              /* liseré clair derrière les lettres */
+  stroke: rgba(255, 255, 255, 0.75);
+  stroke-width: 0.25em;
+  stroke-linejoin: round;
+}
+
+.carte-monde .noms-pays text.cache {
+  display: none;
+}
+
 /* Contours dessinés par-dessus tous les pays (app.js) : jamais cachés par un voisin */
 .carte-monde .contour-survol,
 .carte-monde .contour-choisi {

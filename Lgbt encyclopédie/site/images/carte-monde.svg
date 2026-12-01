@@ -176,4 +176,182 @@
 <path id="pays-XK" data-code="XK" data-nom="Kosovo" d="M525.6,145.4L525.4,144.1L524.7,143.8L524.1,142.9L524.6,142.1L525.3,141.9L525.6,140.7L526.1,140.5L526.5,141L527,141.2L527.3,141.8L527.8,141.9L528.4,142.6L528.7,142.5L528.5,143.4L528.2,143.8L528.3,144L527.7,144.2L526.1,144.7L526,145.4Z"/>
 <path id="pays-TT" data-code="TT" data-nom="Trinité-et-Tobago" d="M284.9,252.6L286.7,252.2L287.3,252.3L287,254.9L284.5,255.3L284,255L284.9,254Z"/>
 <path id="pays-SS" data-code="SS" data-nom="Soudan du Sud" d="M558.4,277.6L555.8,275.3L555.1,273.8L553.5,274.5L552.1,274.3L551.3,274.9L550,274.5L548.1,271.6L547.7,270.6L545.4,269.2L544.7,267.1L543.4,265.6L541.4,263.9L541.4,262.7L539.7,261.3L537.7,260L538.6,259.6L539.6,259L540.4,255.9L541.2,254.3L543.3,253.8L543.8,254.8L545.3,256.8L546.2,257.1L547.2,256.5L549.4,256.6L549.8,257.3L552.7,257.3L552.8,256.6L554.3,256L554.6,255L555.7,254.3L558.2,256.3L559.8,255.9L561.2,253.4L562.8,251.5L562.5,249.5L561.7,248.5L563.5,248.3L563.7,247.5L565.1,247.8L564.8,250.3L565.2,252.8L566.7,254.1L567.1,255.3L567.1,257L567.5,257.1L567.6,259.8L567.1,260.8L565.6,260.9L564.6,262.9L566.4,263.1L567.9,264.8L568.5,266.2L569.8,267L571.6,270.7L569.6,273L567.8,275L566,276.6L563.9,276.6L561.5,277.4L559.7,276.6Z"/>
+<g class="noms-pays" aria-hidden="true">
+<text x="988.1" y="351.0" data-code="FJ" data-largeur="4.4" data-hauteur="3.3">Fidji</text>
+<text x="570.0" y="311.1" data-code="TZ" data-largeur="32.2" data-hauteur="37.0">Tanzanie</text>
+<text x="432.8" y="206.0" data-code="EH" data-largeur="25.3" data-hauteur="23.0">Sahara occidental</text>
+<text x="224.3" y="94.9" data-code="CA" data-largeur="198.5" data-hauteur="96.1">Canada</text>
+<text x="198.1" y="154.1" data-code="US" data-largeur="162.3" data-hauteur="83.4">États-Unis</text>
+<text x="647.5" y="124.3" data-code="KZ" data-largeur="106.4" data-hauteur="49.2">Kazakhstan</text>
+<text x="641.6" y="145.8" data-code="UZ" data-largeur="49.1" data-hauteur="28.9">Ouzbékistan</text>
+<text x="894.6" y="312.4" data-code="PG" data-largeur="28.4" data-hauteur="27.7">Papouasie-Nouvelle-Guinée</text>
+<text x="805.4" y="290.5" data-code="ID" data-largeur="29.8" data-hauteur="28.9">Indonésie</text>
+<text x="287.8" y="410.0" data-code="AR" data-largeur="45.4" data-hauteur="104.4">Argentine</text>
+<text x="264.9" y="389.6" data-code="CL" data-largeur="33.7" data-hauteur="124.0">Chili</text>
+<text x="536.9" y="299.4" data-code="CD" data-largeur="56.4" data-hauteur="63.6">République démocratique du Congo</text>
+<text x="602.5" y="273.3" data-code="SO" data-largeur="29.4" data-hauteur="47.1">Somalie</text>
+<text x="579.1" y="287.6" data-code="KE" data-largeur="23.6" data-hauteur="35.0">Kenya</text>
+<text x="554.9" y="234.7" data-code="SD" data-largeur="47.9" data-hauteur="47.4">Soudan</text>
+<text x="521.8" y="237.0" data-code="TD" data-largeur="30.4" data-hauteur="55.1">Tchad</text>
+<text x="255.3" y="224.6" data-code="HT" data-largeur="8.6" data-hauteur="6.5">Haïti</text>
+<text x="261.7" y="224.7" data-code="DO" data-largeur="10.6" data-hauteur="7.9">République dominicaine</text>
+<text x="710.2" y="82.9" data-code="RU" data-largeur="375.4" data-hauteur="113.6">Russie</text>
+<text x="243.0" y="205.2" data-code="BS" data-largeur="2.4" data-hauteur="5.2">Bahamas</text>
+<text x="318.3" y="467.0" data-code="FK" data-largeur="8.5" data-hauteur="4.0">Îles Malouines</text>
+<text x="493.6" y="80.8" data-code="NO" data-largeur="59.6" data-hauteur="39.6">Norvège</text>
+<text x="386.7" y="44.7" data-code="GL" data-largeur="127.6" data-hauteur="65.2">Groenland</text>
+<text x="652.5" y="459.1" data-code="TF" data-largeur="5.3" data-hauteur="3.8">Terres australes françaises</text>
+<text x="839.7" y="319.8" data-code="TL" data-largeur="7.1" data-hauteur="3.9">Timor-Leste</text>
+<text x="539.7" y="389.3" data-code="ZA" data-largeur="47.4" data-hauteur="44.0">Afrique du Sud</text>
+<text x="548.4" y="391.7" data-code="LS" data-largeur="6.7" data-hauteur="6.9">Lesotho</text>
+<text x="172.0" y="207.4" data-code="MX" data-largeur="77.0" data-hauteur="62.8">Mexique</text>
+<text x="310.8" y="402.6" data-code="UY" data-largeur="14.5" data-hauteur="16.7">Uruguay</text>
+<text x="310.9" y="326.6" data-code="BR" data-largeur="116.2" data-hauteur="134.4">Brésil</text>
+<text x="278.0" y="347.1" data-code="BO" data-largeur="37.5" data-hauteur="45.2">Bolivie</text>
+<text x="247.2" y="321.2" data-code="PE" data-largeur="39.7" data-hauteur="62.9">Pérou</text>
+<text x="250.2" y="276.1" data-code="CO" data-largeur="36.0" data-hauteur="57.5">Colombie</text>
+<text x="230.0" y="260.3" data-code="PA" data-largeur="16.9" data-hauteur="8.2">Panama</text>
+<text x="218.3" y="255.4" data-code="CR" data-largeur="9.7" data-hauteur="10.3">Costa Rica</text>
+<text x="216.7" y="245.5" data-code="NI" data-largeur="14.1" data-hauteur="14.8">Nicaragua</text>
+<text x="212.8" y="238.7" data-code="HN" data-largeur="18.5" data-hauteur="10.4">Honduras</text>
+<text x="205.6" y="242.4" data-code="SV" data-largeur="7.0" data-hauteur="4.4">El Salvador</text>
+<text x="202.1" y="235.6" data-code="GT" data-largeur="12.3" data-hauteur="14.1">Guatemala</text>
+<text x="207.6" y="230.5" data-code="BZ" data-largeur="4.5" data-hauteur="9.0">Belize</text>
+<text x="271.1" y="265.0" data-code="VE" data-largeur="39.9" data-hauteur="39.3">Venezuela</text>
+<text x="292.1" y="273.2" data-code="GY" data-largeur="14.1" data-hauteur="24.4">Guyana</text>
+<text x="301.1" y="275.5" data-code="SR" data-largeur="12.3" data-hauteur="14.5">Suriname</text>
+<text x="476.6" y="129.4" data-code="FR" data-largeur="33.3" data-hauteur="29.6">France</text>
+<text x="234.2" y="294.6" data-code="EC" data-largeur="17.0" data-hauteur="21.8">Équateur</text>
+<text x="273.1" y="226.9" data-code="PR" data-largeur="4.8" data-hauteur="2.0">Porto Rico</text>
+<text x="241.3" y="227.2" data-code="JM" data-largeur="6.1" data-hauteur="2.8">Jamaïque</text>
+<text x="238.4" y="215.2" data-code="CU" data-largeur="30.5" data-hauteur="11.5">Cuba</text>
+<text x="554.4" y="354.7" data-code="ZW" data-largeur="22.3" data-hauteur="23.3">Zimbabwe</text>
+<text x="536.6" y="365.7" data-code="BW" data-largeur="27.8" data-hauteur="31.7">Botswana</text>
+<text x="517.4" y="365.6" data-code="NA" data-largeur="39.1" data-hauteur="41.8">Namibie</text>
+<text x="424.6" y="240.3" data-code="SN" data-largeur="17.9" data-hauteur="14.7">Sénégal</text>
+<text x="457.0" y="230.3" data-code="ML" data-largeur="48.5" data-hauteur="51.3">Mali</text>
+<text x="437.5" y="220.1" data-code="MR" data-largeur="35.7" data-hauteur="44.1">Mauritanie</text>
+<text x="474.0" y="256.5" data-code="BJ" data-largeur="8.9" data-hauteur="21.0">Bénin</text>
+<text x="494.6" y="230.0" data-code="NE" data-largeur="45.7" data-hauteur="40.7">Niger</text>
+<text x="490.7" y="256.8" data-code="NG" data-largeur="35.2" data-hauteur="33.1">Nigéria</text>
+<text x="504.4" y="270.2" data-code="CM" data-largeur="22.3" data-hauteur="38.3">Cameroun</text>
+<text x="470.0" y="260.6" data-code="TG" data-largeur="5.6" data-hauteur="17.5">Togo</text>
+<text x="463.4" y="262.4" data-code="GH" data-largeur="12.8" data-hauteur="22.0">Ghana</text>
+<text x="450.4" y="263.7" data-code="CI" data-largeur="18.0" data-hauteur="21.3">Côte-d'Ivoire</text>
+<text x="434.4" y="253.7" data-code="GN" data-largeur="21.4" data-hauteur="18.2">Guinée</text>
+<text x="422.6" y="248.3" data-code="GW" data-largeur="8.8" data-hauteur="5.5">Guinée-Bissau</text>
+<text x="439.1" y="267.5" data-code="LR" data-largeur="11.5" data-hauteur="14.4">Libéria</text>
+<text x="432.1" y="260.3" data-code="SL" data-largeur="8.9" data-hauteur="11.2">Sierra Leone</text>
+<text x="461.9" y="247.3" data-code="BF" data-largeur="22.6" data-hauteur="19.0">Burkina Faso</text>
+<text x="527.4" y="267.2" data-code="CF" data-largeur="38.3" data-hauteur="30.5">Centrafrique</text>
+<text x="511.9" y="292.5" data-code="CG" data-largeur="21.8" data-hauteur="30.1">République du Congo</text>
+<text x="501.6" y="291.8" data-code="GA" data-largeur="16.7" data-hauteur="21.7">Gabon</text>
+<text x="497.7" y="284.0" data-code="GQ" data-largeur="5.9" data-hauteur="4.4">Guinée équatoriale</text>
+<text x="548.8" y="335.7" data-code="ZM" data-largeur="34.5" data-hauteur="33.5">Zambie</text>
+<text x="567.9" y="334.9" data-code="MW" data-largeur="8.9" data-hauteur="26.1">Malawi</text>
+<text x="571.2" y="348.8" data-code="MZ" data-largeur="31.2" data-hauteur="56.7">Mozambique</text>
+<text x="558.1" y="380.9" data-code="SZ" data-largeur="4.0" data-hauteur="5.6">Royaume d'Eswatini</text>
+<text x="518.7" y="331.9" data-code="AO" data-largeur="36.7" data-hauteur="41.5">Angola</text>
+<text x="555.7" y="301.2" data-code="BI" data-largeur="5.1" data-hauteur="7.4">Burundi</text>
+<text x="567.5" y="181.1" data-code="IL" data-largeur="4.1" data-hauteur="13.1">Israël</text>
+<text x="569.4" y="172.7" data-code="LB" data-largeur="3.9" data-hauteur="5.4">Liban</text>
+<text x="603.7" y="356.2" data-code="MG" data-largeur="22.4" data-hauteur="46.8">Madagascar</text>
+<text x="568.2" y="179.5" data-code="PS" data-largeur="1.7" data-hauteur="4.1">Palestine</text>
+<text x="421.8" y="243.3" data-code="GM" data-largeur="8.9" data-hauteur="2.6">Gambie</text>
+<text x="495.5" y="171.8" data-code="TN" data-largeur="11.1" data-hauteur="24.3">Tunisie</text>
+<text x="475.6" y="192.7" data-code="DZ" data-largeur="59.3" data-hauteur="62.4">Algérie</text>
+<text x="572.6" y="181.9" data-code="JO" data-largeur="11.5" data-hauteur="14.5">Jordanie</text>
+<text x="624.4" y="207.4" data-code="AE" data-largeur="13.7" data-hauteur="12.3">Émirats Arabes Unis</text>
+<text x="615.3" y="202.4" data-code="QA" data-largeur="2.6" data-hauteur="5.4">Qatar</text>
+<text x="603.8" y="188.6" data-code="KW" data-largeur="5.4" data-hauteur="5.3">Koweït</text>
+<text x="591.8" y="175.8" data-code="IQ" data-largeur="28.7" data-hauteur="28.6">Irak</text>
+<text x="630.8" y="218.8" data-code="OM" data-largeur="21.8" data-hauteur="28.6">Oman</text>
+<text x="957.5" y="342.0" data-code="VU" data-largeur="1.6" data-hauteur="3.8">Vanuatu</text>
+<text x="776.2" y="246.0" data-code="KH" data-largeur="15.5" data-hauteur="14.1">Cambodge</text>
+<text x="763.9" y="238.0" data-code="TH" data-largeur="25.5" data-hauteur="50.7">Thaïlande</text>
+<text x="770.6" y="226.2" data-code="LA" data-largeur="24.2" data-hauteur="29.6">Laos</text>
+<text x="748.1" y="217.4" data-code="MM" data-largeur="25.8" data-hauteur="63.5">Myanmar</text>
+<text x="778.6" y="232.4" data-code="VN" data-largeur="25.4" data-hauteur="50.8">Vietnam</text>
+<text x="817.5" y="151.3" data-code="KP" data-largeur="14.5" data-hauteur="18.2">Corée du Nord</text>
+<text x="824.3" y="164.0" data-code="KR" data-largeur="11.8" data-hauteur="14.6">Corée du Sud</text>
+<text x="743.2" y="128.7" data-code="MN" data-largeur="87.5" data-hauteur="35.2">Mongolie</text>
+<text x="697.9" y="210.9" data-code="IN" data-largeur="81.8" data-hauteur="95.0">Inde</text>
+<text x="728.7" y="207.6" data-code="BD" data-largeur="15.2" data-hauteur="20.0">Bangladesh</text>
+<text x="727.2" y="195.1" data-code="BT" data-largeur="9.5" data-hauteur="5.5">Bhoutan</text>
+<text x="708.2" y="192.3" data-code="NP" data-largeur="24.3" data-hauteur="13.9">Népal</text>
+<text x="665.4" y="186.5" data-code="PK" data-largeur="44.6" data-hauteur="46.5">Pakistan</text>
+<text x="654.1" y="173.0" data-code="AF" data-largeur="38.8" data-hauteur="31.7">Afghanistan</text>
+<text x="665.0" y="156.6" data-code="TJ" data-largeur="22.0" data-hauteur="14.5">Tadjikistan</text>
+<text x="672.6" y="146.6" data-code="KG" data-largeur="27.4" data-hauteur="13.7">Kirghizistan</text>
+<text x="632.4" y="154.9" data-code="TM" data-largeur="41.0" data-hauteur="25.7">Turkménistan</text>
+<text x="621.7" y="177.7" data-code="IR" data-largeur="59.2" data-hauteur="50.5">Iran</text>
+<text x="576.5" y="168.9" data-code="SY" data-largeur="17.4" data-hauteur="17.0">Syrie</text>
+<text x="592.6" y="151.0" data-code="AM" data-largeur="9.0" data-hauteur="8.6">Arménie</text>
+<text x="512.5" y="77.5" data-code="SE" data-largeur="29.8" data-hauteur="42.3">Suède</text>
+<text x="542.8" y="106.4" data-code="BY" data-largeur="24.0" data-hauteur="15.8">Biélorussie</text>
+<text x="553.0" y="121.4" data-code="UA" data-largeur="46.9" data-hauteur="26.7">Ukraine</text>
+<text x="521.0" y="110.9" data-code="PL" data-largeur="25.9" data-hauteur="19.2">Pologne</text>
+<text x="507.7" y="125.9" data-code="AT" data-largeur="19.7" data-hauteur="8.7">Autriche</text>
+<text x="521.7" y="127.3" data-code="HU" data-largeur="17.1" data-hauteur="9.6">Hongrie</text>
+<text x="545.6" y="127.2" data-code="MD" data-largeur="9.4" data-hauteur="10.0">Moldavie</text>
+<text x="536.7" y="131.8" data-code="RO" data-largeur="25.3" data-hauteur="15.3">Roumanie</text>
+<text x="532.0" y="100.6" data-code="LT" data-largeur="14.1" data-hauteur="8.0">Lituanie</text>
+<text x="534.0" y="95.7" data-code="LV" data-largeur="17.8" data-hauteur="7.5">Lettonie</text>
+<text x="536.0" y="89.8" data-code="EE" data-largeur="11.7" data-hauteur="6.8">Estonie</text>
+<text x="497.7" y="114.3" data-code="DE" data-largeur="23.3" data-hauteur="25.4">Allemagne</text>
+<text x="538.0" y="142.3" data-code="BG" data-largeur="16.6" data-hauteur="10.2">Bulgarie</text>
+<text x="531.3" y="154.0" data-code="GR" data-largeur="17.3" data-hauteur="18.6">Grèce</text>
+<text x="566.7" y="155.2" data-code="TR" data-largeur="52.0" data-hauteur="21.4">Turquie</text>
+<text x="524.2" y="147.8" data-code="AL" data-largeur="4.8" data-hauteur="10.5">Albanie</text>
+<text x="514.5" y="134.6" data-code="HR" data-largeur="15.3" data-hauteur="13.7">Croatie</text>
+<text x="491.9" y="128.6" data-code="CH" data-largeur="11.8" data-hauteur="6.9">Suisse</text>
+<text x="486.5" y="118.7" data-code="LU" data-largeur="1.5" data-hauteur="2.3">Luxembourg</text>
+<text x="483.0" y="115.7" data-code="BE" data-largeur="9.4" data-hauteur="6.5">Belgique</text>
+<text x="485.5" y="110.3" data-code="NL" data-largeur="9.9" data-hauteur="8.9">Pays-Bas</text>
+<text x="447.3" y="153.0" data-code="PT" data-largeur="9.2" data-hauteur="18.7">Portugal</text>
+<text x="459.6" y="150.6" data-code="ES" data-largeur="33.5" data-hauteur="26.8">Espagne</text>
+<text x="451.1" y="107.4" data-code="IE" data-largeur="10.5" data-hauteur="11.3">Irlande</text>
+<text x="948.7" y="362.8" data-code="NC" data-largeur="7.1" data-hauteur="7.9">Nouvelle-Calédonie</text>
+<text x="938.1" y="316.8" data-code="SB" data-largeur="4.7" data-hauteur="4.2">Îles Salomon</text>
+<text x="928.5" y="441.1" data-code="NZ" data-largeur="30.8" data-hauteur="20.9">Nouvelle-Zélande</text>
+<text x="853.9" y="377.4" data-code="AU" data-largeur="116.9" data-hauteur="97.9">Australie</text>
+<text x="705.9" y="263.2" data-code="LK" data-largeur="6.3" data-hauteur="13.3">Sri Lanka</text>
+<text x="756.5" y="164.4" data-code="CN" data-largeur="154.4" data-hauteur="113.4">Chine</text>
+<text x="817.5" y="207.9" data-code="TW" data-largeur="4.2" data-hauteur="11.5">Taïwan</text>
+<text x="503.0" y="140.0" data-code="IT" data-largeur="31.8" data-hauteur="31.4">Italie</text>
+<text x="495.4" y="97.5" data-code="DK" data-largeur="7.0" data-hauteur="9.3">Danemark</text>
+<text x="465.0" y="105.3" data-code="GB" data-largeur="19.8" data-hauteur="28.2">Royaume-Uni</text>
+<text x="430.1" y="69.9" data-code="IS" data-largeur="24.7" data-hauteur="9.1">Islande</text>
+<text x="599.9" y="150.8" data-code="AZ" data-largeur="15.2" data-hauteur="12.3">Azerbaïdjan</text>
+<text x="587.7" y="144.3" data-code="GE" data-largeur="19.0" data-hauteur="8.5">Géorgie</text>
+<text x="824.0" y="235.5" data-code="PH" data-largeur="14.2" data-hauteur="20.6">Philippines</text>
+<text x="807.2" y="277.4" data-code="MY" data-largeur="27.9" data-hauteur="21.1">Malaisie</text>
+<text x="807.8" y="273.5" data-code="BN" data-largeur="3.6" data-hauteur="4.9">Brunei Darussalam</text>
+<text x="510.0" y="130.9" data-code="SI" data-largeur="7.6" data-hauteur="4.7">Slovénie</text>
+<text x="535.2" y="72.1" data-code="FI" data-largeur="27.0" data-hauteur="31.1">Finlande</text>
+<text x="521.9" y="122.1" data-code="SK" data-largeur="14.8" data-hauteur="6.1">Slovaquie</text>
+<text x="510.9" y="118.6" data-code="CZ" data-largeur="17.3" data-hauteur="8.5">République Tchèque</text>
+<text x="580.9" y="236.6" data-code="ER" data-largeur="20.1" data-hauteur="19.1">Érythrée</text>
+<text x="849.8" y="165.5" data-code="JP" data-largeur="28.6" data-hauteur="35.7">Japon</text>
+<text x="298.8" y="369.6" data-code="PY" data-largeur="25.3" data-hauteur="28.4">Paraguay</text>
+<text x="606.8" y="234.9" data-code="YE" data-largeur="30.6" data-hauteur="22.1">Yémen</text>
+<text x="596.4" y="206.7" data-code="SA" data-largeur="62.1" data-hauteur="54.6">Arabie Saoudite</text>
+<text x="562.6" y="168.0" data-code="" data-largeur="5.0" data-hauteur="2.3">Chypre du Nord</text>
+<text x="561.2" y="169.3" data-code="CY" data-largeur="4.9" data-hauteur="2.1">Chypre</text>
+<text x="444.2" y="186.8" data-code="MA" data-largeur="47.2" data-hauteur="49.6">Maroc</text>
+<text x="553.7" y="198.4" data-code="EG" data-largeur="36.1" data-hauteur="33.2">Égypte</text>
+<text x="519.6" y="196.7" data-code="LY" data-largeur="45.6" data-hauteur="46.9">Libye</text>
+<text x="584.0" y="259.9" data-code="ET" data-largeur="43.9" data-hauteur="39.7">Éthiopie</text>
+<text x="592.5" y="249.2" data-code="DJ" data-largeur="4.8" data-hauteur="6.1">Djibouti</text>
+<text x="603.7" y="256.1" data-code="" data-largeur="19.0" data-hauteur="11.9">Somaliland</text>
+<text x="563.0" y="285.2" data-code="UG" data-largeur="16.2" data-hauteur="19.6">Ouganda</text>
+<text x="555.7" y="296.5" data-code="RW" data-largeur="5.3" data-hauteur="6.1">Rwanda</text>
+<text x="517.9" y="137.5" data-code="BA" data-largeur="10.4" data-hauteur="8.8">Bosnie-Herzégovine</text>
+<text x="528.7" y="146.2" data-code="MK" data-largeur="6.8" data-hauteur="5.1">Macédoine du Nord</text>
+<text x="526.0" y="137.3" data-code="RS" data-largeur="11.5" data-hauteur="13.3">Serbie</text>
+<text x="522.0" y="142.2" data-code="ME" data-largeur="5.1" data-hauteur="5.6">Monténégro</text>
+<text x="526.4" y="142.9" data-code="XK" data-largeur="4.6" data-hauteur="4.9">Kosovo</text>
+<text x="285.9" y="253.8" data-code="TT" data-largeur="3.3" data-hauteur="3.1">Trinité-et-Tobago</text>
+<text x="556.4" y="264.6" data-code="SS" data-largeur="33.9" data-hauteur="30.0">Soudan du Sud</text>
+</g>
 </svg>
