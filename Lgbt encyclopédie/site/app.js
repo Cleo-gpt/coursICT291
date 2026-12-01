@@ -935,15 +935,26 @@ function brancherRecherche(idFormulaire, selecteurElements, aucun, options = {})
     }
   }
 
+  // options.apresRecherche : ce que la page fait du résultat (Voyager : montre le pays trouvé)
+  function rechercher() {
+    filtrer();
+    if (options.apresRecherche && champ.value.trim() !== "") {
+      options.apresRecherche(elements.filter(function (element) { return !element.hidden; }), simplifier(champ.value.trim()));
+    }
+  }
+
   formulaireListe.addEventListener("submit", function (event) {
     event.preventDefault();
-    filtrer();
+    rechercher();
   });
 
-  // Champ vidé (croix ou effacement) : toute la liste revient
+  // Champ vidé (croix ou effacement) : toute la liste revient.
+  // Nom complet tapé ou choisi dans les suggestions : on cherche tout de suite.
   champ.addEventListener("input", function () {
     if (champ.value.trim() === "") {
       filtrer();
+    } else if (options.complet && options.complet(simplifier(champ.value.trim()))) {
+      rechercher();
     }
   });
 
@@ -1241,6 +1252,11 @@ function zoomerSur(zone, anime = true) {
   });
 
   const arrivee = (carte.getAttribute("data-vue-" + zone) || carte.getAttribute("data-vue-monde")).split(" ").map(Number);
+  animerVue(carte, arrivee, anime);
+}
+
+// Passe en douceur du cadrage actuel (viewBox) au cadrage « arrivee » : [x, y, largeur, hauteur]
+function animerVue(carte, arrivee, anime = true) {
   const depart = carte.getAttribute("viewBox").split(" ").map(Number);
   cancelAnimationFrame(animationZoom);
   afficherNoms(carte, arrivee);
@@ -1263,6 +1279,34 @@ function zoomerSur(zone, anime = true) {
     }
   }
   animationZoom = requestAnimationFrame(etape);
+}
+
+// Recherche sur Voyager : le pays trouvé s'ouvre dans la fiche et la carte zoome dessus.
+// Pays choisi : nom exact, sinon le seul résultat, sinon le premier nom qui commence par le texte.
+function montrerPaysTrouve(lignes, texte) {
+  const ligne = lignes.find(function (l) { return simplifier(l.dataset.nom) === texte; })
+    || (lignes.length === 1 ? lignes[0] : null)
+    || lignes.find(function (l) { return simplifier(l.dataset.nom).startsWith(texte); });
+  if (!ligne) {
+    return; // plusieurs résultats sans favori clair : la liste filtrée suffit
+  }
+  afficherFichePays(ligne.dataset.code);
+  zoomerSurPays(ligne.dataset.code);
+}
+
+// Cadre la carte sur la plus grande partie du pays (son nom dans carte-monde.svg donne
+// le centre et la taille : la France sans la Guyane), avec de la marge autour.
+function zoomerSurPays(code) {
+  const carte = document.querySelector("svg.carte-monde");
+  const nom = carte ? carte.querySelector('.noms-pays text[data-code="' + code + '"]') : null;
+  if (!nom) {
+    return;
+  }
+  const x = Number(nom.getAttribute("x"));
+  const y = Number(nom.getAttribute("y"));
+  const largeur = Math.max(80, Number(nom.dataset.largeur) * 2.2, Number(nom.dataset.hauteur) * 2.2 * 1.6);
+  const hauteur = largeur / 1.6; // mêmes proportions que le cadre (16 / 10)
+  animerVue(carte, [x - largeur / 2, y - hauteur / 2, largeur, hauteur]);
 }
 
 document.querySelectorAll(".filtres-zones [data-theme]").forEach(function (bouton) {
@@ -1290,8 +1334,22 @@ if (listePays && zoneCarteMonde) {
       // Les boutons de zone (data-theme) filtrent la liste avec la recherche
       brancherRecherche("recherche-voyager", ".liste-pays li", "Aucun pays", {
         texte: function (ligne) { return ligne.dataset.nom; },
-        garder: function (ligne, zone) { return ligne.dataset.zone === zone; }
+        garder: function (ligne, zone) { return ligne.dataset.zone === zone; },
+        complet: function (texte) {
+          return donnees.some(function (pays) { return simplifier(pays.nom) === texte; });
+        },
+        apresRecherche: montrerPaysTrouve
       });
+      // Suggestions sous le champ pendant la frappe (<datalist>, sans JavaScript de plus)
+      const suggestions = document.createElement("datalist");
+      suggestions.id = "suggestions-pays";
+      for (const pays of donnees) {
+        const option = document.createElement("option");
+        option.value = pays.nom;
+        suggestions.append(option);
+      }
+      document.body.append(suggestions);
+      document.getElementById("pays").setAttribute("list", "suggestions-pays");
       afficherCompte(); // met à jour les étoiles des pays favoris
 
       // Puis la carte, qui a besoin des niveaux de pays.json
