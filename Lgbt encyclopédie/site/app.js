@@ -983,17 +983,11 @@ brancherRecherche("recherche-prints", ".grille-prints > li", "Aucun print", {
     const cle = clePrint(element);
     return PRINTS[cle] + " " + element.textContent + " " + Number(cle.slice(1)) + " juin";
   },
-  garder: function (element, filtre) {
-    if (filtre === "enregistres") {
-      return etat.favoris.has(clePrint(element));
-    }
-    return false; // « Mois précédents » : pas encore de prints avant juin 2026
+  garder: function (element) { // seul filtre : « Enregistrés »
+    return etat.favoris.has(clePrint(element));
   },
-  videFiltre: function (filtre) {
-    if (filtre === "enregistres") {
-      return etat.session ? "Tu n'as pas encore enregistré de print." : "Connecte-toi pour enregistrer des prints.";
-    }
-    return "Pas encore de prints des mois précédents : la collection commence en juin 2026.";
+  videFiltre: function () {
+    return etat.session ? "Tu n'as pas encore enregistré de print." : "Connecte-toi pour enregistrer des prints.";
   }
 });
 
