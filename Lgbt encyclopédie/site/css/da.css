@@ -252,4 +252,4 @@ html[data-da="nuages"] .bande-arc-en-ciel { display: none; }
 html[data-da="nuages"] .nuages-da { display: block; width: 100%; height: 86px; position: relative; z-index: 1; }
 html[data-da="nuages"] .nuages-da.haut { margin-bottom: -40px; }
 html[data-da="nuages"] .nuages-da.bas { margin-top: 20px; margin-bottom: -2px; height: 110px; }
-html[data-da="nuages"] .footer-site { background: #5f52b8; }
+html[data-da="nuages"] .footer-site { background: #43398e; } /* 5.4:1 avec le gris lavande, 8.4:1 avec le crème */
