@@ -20,6 +20,9 @@ Lgbt encyclopédie/
 │   ├── mes-cartes.md      Carte HTML ↔ étiquettes (s11)
 │   ├── css/style.css      Styles (piste D, polices Nunito)
 │   ├── app.js             Le seul fichier JS (à la racine, fiche s11) : comptes, cartes depuis data.json…
+│   ├── langues/           Traductions DE/IT/EN, générées depuis serveur/traductions/interface.tsv
+│   ├── hors-ligne/        Copies .js de data.json, pays.json et de la carte, pour ouvrir le site
+│   │                      sans serveur (file://) ; refaites par serveur/hors-ligne.mjs
 │   ├── polices/           Police Nunito (licence SIL OFL dans OFL.txt), servie par le site
 │   ├── icones/            Icônes SVG (SVG Repo, voir « Sources des icônes »)
 │   ├── images/            Illustrations (prints/ = une par jour de juin, JPEG
@@ -27,6 +30,7 @@ Lgbt encyclopédie/
 │   └── api/               Serveur PHP des comptes (seul compte.php est public ;
 │                          config.exemple.php = modèle, config.php = vrais réglages, pas sur GitHub)
 ├── serveur/               Mise en place MySQL : GUIDE.md + schema.sql
+│   ├── traductions/       interface.tsv (FR → DE/IT/EN) + generer.mjs qui refait site/langues/
 │   └── carte/             Scripts qui refont pays.json (ILGA World) et la carte de Voyager
 ├── design/
 │   ├── wireframes/        Wireframes (.dc.html + support.js, à garder ensemble)

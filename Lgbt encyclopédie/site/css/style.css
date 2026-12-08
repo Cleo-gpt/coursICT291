@@ -1995,6 +1995,16 @@ select.champ {
   color: var(--color-header-text);
 }
 
+/* Petits liens seuls (crédit, pied de page, « Voir le print du… ») : zone de tap d'au moins 24 px */
+.footer-site a,
+.print-du-jour figcaption a,
+.credit a,
+.definitions section > p > a:only-child {
+  display: inline-block;
+  min-height: 24px;
+  padding: 3px 0;
+}
+
 .footer-site :focus-visible {
   outline-color: var(--color-focus-header);
 }
