@@ -79,7 +79,7 @@ Les trois sont coupés quand l'appareil demande moins d'animations (`prefers-red
 
 ## Style Coulure
 
-Le site porte le style **Coulure** : un pot de peinture renversé en haut à gauche, dont le ruban arc-en-ciel ondule le long de la page.
+Le site porte le style **Coulure** : un pot de peinture renversé en haut à gauche, dont le ruban arc-en-ciel ondule le long de la page, sur un fond de ciel pâle semé de petites étoiles or et lilas.
 Il part de la piste D (`design/critique.md`) et change ses couleurs, la police des titres (Bricolage Grotesque) et les arrondis dans `site/css/coulure.css` ; `app.js` dessine le pot et le ruban, qui suit la hauteur de la page.
 Sur les écrans étroits, le contenu se décale un peu vers la droite pour laisser la place au ruban. Le texte garde un contraste d'au moins 4.5:1.
 
