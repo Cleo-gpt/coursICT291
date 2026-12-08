@@ -81,6 +81,21 @@ Modifications : `width`/`height` de 800 px retirés (la taille est donnée dans 
 
 Chaque icône est posée à côté d'un mot, donc `alt=""` : le lecteur d'écran lit le mot, pas l'icône deux fois.
 
+## État du projet (semaine 14)
+
+Vérifié le 8 décembre 2026 sur le site en ligne (fenêtre privée, largeur 390 px).
+
+| Point | Où j'en suis | Ce qui manque | Semaine prévue |
+| --- | --- | --- | --- |
+| Recevabilité Pages | fait | — (le site s'ouvre en fenêtre privée) | — |
+| Recevabilité data.json fetch | fait | — (`data.json` chargé par `fetch`, statut 200) | — |
+| Recevabilité HTML-CSS-JS | fait | — (ni Bootstrap, ni React, ni `.scss` ; le PHP des comptes ne tourne pas sur Pages, un compte de démo le remplace) | — |
+| 1. Pages, data.json (30 fiches), fetch | fait | — (37 fiches, JSON valide d'après `controle-json.html` ; l'heure est vide pour quelques manifs pas encore annoncées) | — |
+| 2. Recherche ou filtre, formulaire #erreurs | fait | — (« Zurich » → 1 carte, « zzzz » → message ; formulaire vide → 3 erreurs dans `#erreurs`, sans `alert`) | — |
+| 3. 3 micro-interactions, responsive, SVG | fait | — (pas de débordement à 390 px, zones de tap ≥ 24 px, icônes SVG ajoutées cette semaine) | — |
+| 4. Commits réguliers et parlants | fait | — (commits chaque semaine, messages qui disent ce qui change) | — |
+| 5. README et journal IA | à moitié | Écrire moi-même, dans le journal IA, ce qui était faux et ce que j'ai corrigé (3 entrées) | 14 |
+
 ## Écarts avec la maquette
 
 La maquette est la piste D (`design/propositions/piste-d-violet-arc-en-ciel.png`).
