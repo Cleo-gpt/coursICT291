@@ -302,8 +302,9 @@ function ecrireStockage(stockage, cle, valeur) {
 // ---------- TEMPORAIRE : compte de test quand le site est ouvert sans serveur (file://) ----------
 // Sans MAMP, api/compte.php ne tourne pas. Le bouton « Connexion de test » ouvre un faux compte :
 // favoris, pays, agenda et profil sont gardés dans ce navigateur (localStorage), rien n'est envoyé.
-// À retirer quand le site sera en ligne : ce bloc, l'appel dans api() et ajouterBoutonTest().
-const SANS_SERVEUR = location.protocol === "file:";
+// Sur GitHub Pages non plus (pas de PHP) : le compte de test sert de démo.
+// À retirer quand le site sera chez un hébergeur avec PHP : ce bloc, l'appel dans api() et ajouterBoutonTest().
+const SANS_SERVEUR = location.protocol === "file:" || location.hostname.endsWith("github.io");
 const CLE_COMPTE_TEST = "prisme-compte-test";
 
 function compteTest() {

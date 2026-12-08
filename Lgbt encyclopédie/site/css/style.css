@@ -819,6 +819,14 @@ h3 { font-size: 1.1rem; line-height: 1.25; }
   color: var(--color-text-muted);
 }
 
+/* Zone de tap d'au moins 24 px de haut (WCAG 2.5.8) */
+.fil-ariane a,
+.pagination a {
+  display: inline-block;
+  min-height: 24px;
+  padding: 2px 0;
+}
+
 .fil-ariane a,
 .pagination a,
 .definition a,
@@ -1635,8 +1643,9 @@ select.champ {
 }
 
 .ligne-case input {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
   accent-color: var(--color-primary);
 }
 
