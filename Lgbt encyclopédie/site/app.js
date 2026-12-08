@@ -1639,7 +1639,7 @@ function afficherPrintDuJour() {
   figure.querySelector(".image-attente").replaceWith(lien);
 
   const legende = figure.querySelector("figcaption");
-  legende.prepend(creerElement("strong", "titre-print-jour", titre), document.createElement("br"));
+  legende.prepend(creerElement("strong", "titre-print-jour", titre)); // titre à gauche, crédit à droite
 
   const bouton = document.getElementById("lien-print-jour");
   if (bouton) {

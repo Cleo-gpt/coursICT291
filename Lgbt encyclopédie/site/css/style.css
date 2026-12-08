@@ -312,11 +312,17 @@ h3 { font-size: 1.1rem; line-height: 1.25; }
 
 .print-du-jour .titre-print-jour {
   color: var(--color-text);
-  font-size: 0.85rem;
+  font-size: 1rem;
 }
 
+/* Légende : titre à gauche, crédit à droite (l'un sous l'autre si la place manque) */
 .print-du-jour figcaption {
-  padding: 10px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2px var(--space-3);
+  padding: 10px 14px;
   background: var(--color-soft);
   border-radius: 0 0 var(--radius-card) var(--radius-card);
   font-size: 0.75rem;
