@@ -345,5 +345,6 @@ window.PRISME_TRADUCTIONS = {
  ": le mariage est ouvert aux couples de même sexe.": ": la lètg è averta per pèrs dal medem sex.",
  ": les autres pays.": ": ils auters pajais.",
  "(lois, juin 2026) ·": "(leschas, zercladur 2026) ·",
- "(attitudes, sondages 2017-2020)": "(attitudas, enquistas 2017-2020)"
+ "(attitudes, sondages 2017-2020)": "(attitudas, enquistas 2017-2020)",
+ "Menu": "Menu"
 };

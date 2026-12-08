@@ -405,6 +405,142 @@ function decorerCoulure() {
 
 decorerCoulure();
 
+// ---------- Menu « éventail » : un bouton rond ouvre un cercle d'où partent les pages ----------
+// La navigation (.nav-site) reste dans le HTML ; ici, elle devient un panneau : arc, traits et pilules
+// qui se déploient l'une après l'autre (css/coulure.css). Sans JavaScript, les liens restent en ligne.
+const ICONES_MENU = {
+  index: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  prints: '<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
+  dico: '<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19"/><path d="M9 8h6"/>',
+  manifs: '<path d="M3 10v4h4l7 4V6l-7 4z"/><path d="M17.5 9a4 4 0 0 1 0 6"/>',
+  voyager: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  ressources: '<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>'
+};
+
+function ajouterMenuEventail() {
+  const nav = document.querySelector(".nav-site");
+  if (!nav) {
+    return;
+  }
+  const liens = Array.from(nav.querySelectorAll("a"));
+  // Géométrie (px) : centre du grand cercle, rayon de l'arc, rayon où sont posés les ronds des pilules
+  const hauteur = 430, cx = 0, cy = hauteur / 2, rayonArc = 100, rayonPilules = 192, ouverture = 60;
+  const angle = function (i) { return (-ouverture + (2 * ouverture * i) / Math.max(1, liens.length - 1)) * Math.PI / 180; };
+
+  nav.id = nav.id || "menu-principal";
+  nav.classList.add("nav-eventail");
+  nav.hidden = true;
+
+  const bouton = creerElement("button", "bouton-menu");
+  bouton.type = "button";
+  bouton.setAttribute("aria-expanded", "false");
+  bouton.setAttribute("aria-controls", nav.id);
+  const rond = creerElement("span", "bouton-menu-rond");
+  rond.setAttribute("aria-hidden", "true");
+  rond.append(creerElement("span", ""), creerElement("span", ""), creerElement("span", ""));
+  bouton.append(rond, creerElement("span", "bouton-menu-texte", "Menu"));
+  nav.before(bouton);
+
+  const voile = creerElement("div", "voile-menu");
+  voile.hidden = true;
+  document.body.append(voile);
+
+  // Décor : grand cercle, arc, traits et points (décoratif, caché aux lecteurs d'écran)
+  const centre = creerElement("span", "eventail-centre");
+  centre.setAttribute("aria-hidden", "true");
+  centre.append(creerElement("span", "logo-rond"));
+  const traits = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  traits.setAttribute("class", "eventail-traits");
+  traits.setAttribute("aria-hidden", "true");
+  traits.setAttribute("viewBox", "0 0 380 " + hauteur);
+  const pointArc = function (a, r) { return [(cx + r * Math.cos(a)).toFixed(1), (cy + r * Math.sin(a)).toFixed(1)]; };
+  const debut = pointArc(-(ouverture + 14) * Math.PI / 180, rayonArc), fin = pointArc((ouverture + 14) * Math.PI / 180, rayonArc);
+  let dessin = `<path class="arc" pathLength="1" d="M${debut} A${rayonArc} ${rayonArc} 0 0 1 ${fin}"/>`;
+  liens.forEach(function (lien, i) {
+    const [x1, y1] = pointArc(angle(i), rayonArc), [x2, y2] = pointArc(angle(i), rayonPilules - 32);
+    dessin += `<path class="trait" pathLength="1" style="--i:${i}" d="M${x1} ${y1}L${x2} ${y2}"/><circle cx="${x1}" cy="${y1}" r="5" style="--i:${i}"/>`;
+  });
+  traits.innerHTML = dessin;
+  nav.prepend(centre, traits);
+
+  liens.forEach(function (lien, i) {
+    const [x, y] = pointArc(angle(i), rayonPilules);
+    lien.style.setProperty("--x", x + "px");
+    lien.style.setProperty("--y", y + "px");
+    lien.style.setProperty("--i", i);
+    const page = (lien.getAttribute("href").split("/").pop() || "index.html").replace(".html", "");
+    const icone = creerElement("span", "eventail-rond");
+    icone.setAttribute("aria-hidden", "true");
+    icone.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+      + (ICONES_MENU[page] || ICONES_MENU.index) + "</svg>";
+    const texte = creerElement("span", "eventail-texte", lien.textContent.trim());
+    lien.textContent = "";
+    lien.append(icone, texte);
+  });
+
+  const mouvementReduit = matchMedia("(prefers-reduced-motion: reduce)");
+  let minuteur = null;
+  function ouvrir() {
+    clearTimeout(minuteur);
+    const entete = document.querySelector(".header-site");
+    nav.style.top = Math.max(0, entete ? entete.getBoundingClientRect().bottom : 0) + 8 + "px";
+    nav.hidden = false;
+    voile.hidden = false;
+    bouton.setAttribute("aria-expanded", "true");
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        nav.classList.add("ouvert");
+        voile.classList.add("ouvert");
+      });
+    });
+    (nav.querySelector("[aria-current]") || liens[0]).focus({ preventScroll: true });
+  }
+  function fermer(rendreFocus) {
+    if (nav.hidden) {
+      return;
+    }
+    nav.classList.remove("ouvert");
+    voile.classList.remove("ouvert");
+    bouton.setAttribute("aria-expanded", "false");
+    minuteur = setTimeout(function () {
+      nav.hidden = true;
+      voile.hidden = true;
+    }, mouvementReduit.matches ? 0 : 260);
+    if (rendreFocus) {
+      bouton.focus();
+    }
+  }
+  bouton.addEventListener("click", function () {
+    if (nav.hidden || !nav.classList.contains("ouvert")) {
+      ouvrir();
+    } else {
+      fermer(true);
+    }
+  });
+  voile.addEventListener("click", function () { fermer(false); });
+  document.addEventListener("keydown", function (evenement) {
+    if (evenement.key === "Escape" && !nav.hidden) {
+      fermer(true);
+    }
+  });
+  nav.addEventListener("keydown", function (evenement) {
+    const ici = liens.indexOf(document.activeElement);
+    const aller = { ArrowDown: ici + 1, ArrowUp: ici - 1, Home: 0, End: liens.length - 1 }[evenement.key];
+    if (aller !== undefined && ici !== -1) {
+      evenement.preventDefault();
+      liens[(aller + liens.length) % liens.length].focus();
+    }
+  });
+  // Le focus sort du menu (Tab après le dernier lien) : il se referme
+  nav.addEventListener("focusout", function (evenement) {
+    if (evenement.relatedTarget && !nav.contains(evenement.relatedTarget) && evenement.relatedTarget !== bouton) {
+      fermer(false);
+    }
+  });
+}
+
+ajouterMenuEventail();
+
 // ---------- Comptes : serveur PHP + MySQL (dossier api/) ----------
 // Le site doit être ouvert par MAMP (http://localhost:8888), pas en double-cliquant le fichier.
 const API = adresse("api/compte.php");

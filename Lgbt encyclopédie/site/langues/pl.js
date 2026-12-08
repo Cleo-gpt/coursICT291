@@ -345,5 +345,6 @@ window.PRISME_TRADUCTIONS = {
  ": le mariage est ouvert aux couples de même sexe.": ": małżeństwa są dostępne dla par jednopłciowych.",
  ": les autres pays.": ": pozostałe kraje.",
  "(lois, juin 2026) ·": "(prawo, czerwiec 2026) ·",
- "(attitudes, sondages 2017-2020)": "(nastawienie, sondaże 2017-2020)"
+ "(attitudes, sondages 2017-2020)": "(nastawienie, sondaże 2017-2020)",
+ "Menu": "Menu"
 };

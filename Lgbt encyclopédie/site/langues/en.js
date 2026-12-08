@@ -345,5 +345,6 @@ window.PRISME_TRADUCTIONS = {
  ": le mariage est ouvert aux couples de même sexe.": ": marriage is open to same-sex couples.",
  ": les autres pays.": ": all other countries.",
  "(lois, juin 2026) ·": "(laws, June 2026) ·",
- "(attitudes, sondages 2017-2020)": "(attitudes, surveys 2017-2020)"
+ "(attitudes, sondages 2017-2020)": "(attitudes, surveys 2017-2020)",
+ "Menu": "Menu"
 };

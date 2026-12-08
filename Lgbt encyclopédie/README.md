@@ -83,6 +83,8 @@ Le site porte le style **Coulure** : un pot de peinture renversé en haut à gau
 Il part de la piste D (`design/critique.md`) et change ses couleurs, la police des titres (Bricolage Grotesque) et les arrondis dans `site/css/coulure.css` ; `app.js` dessine le pot et le ruban, qui suit la hauteur de la page.
 Sur les écrans étroits, le contenu se décale un peu vers la droite pour laisser la place au ruban. Le texte garde un contraste d'au moins 4.5:1.
 
+La navigation est un **menu « éventail »** : le bouton rond « Menu » de l'en-tête ouvre un grand cercle d'où partent un arc et des traits vers six pilules lilas (une icône dans un rond blanc + le nom de la page), qui se déploient l'une après l'autre. Il se ferme avec Échap, un clic à côté ou en quittant le menu au clavier ; les flèches passent d'une page à l'autre. Avec « réduire les animations », les pilules apparaissent sans bouger. Sans JavaScript, les liens restent affichés en ligne.
+
 Les autres pistes essayées (Étang, Affiche, Vitrail, Coulure nuit, Nuages dorés) restent en maquettes dans `design/propositions-artistiques/`.
 
 ## Langues
