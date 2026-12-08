@@ -2483,24 +2483,105 @@ html.traduction-en-cours body {
   visibility: hidden;
 }
 
+/* Menu de langue : bouton « drapeau + FR ▾ » et liste qui s'ouvre dessous */
 .choix-langue {
-  min-height: 36px;
-  padding: 5px 10px;
+  position: relative;
+}
+
+.choix-langue-bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 4px 10px 4px 6px;
   border: 1px solid var(--color-header-muted);
   border-radius: var(--radius-btn);
   background: transparent;
   color: var(--color-header-text);
-  font: inherit;
-  font-size: 0.8rem;
+  font: 800 0.85rem var(--font-sans);
   cursor: pointer;
 }
 
-.choix-langue option {
-  color: var(--color-text);
-  background: var(--color-surface);
+.choix-langue-bouton:hover,
+.choix-langue-bouton[aria-expanded="true"] {
+  background: rgba(255, 255, 255, 0.12);
 }
 
-.choix-langue:focus-visible {
+.choix-langue-bouton .fleche {
+  font-size: 0.7rem;
+  transition: transform 0.15s ease;
+}
+
+.choix-langue-bouton[aria-expanded="true"] .fleche {
+  transform: rotate(180deg);
+}
+
+.drapeau {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.7);
+}
+
+.choix-langue-liste {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 170px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--color-header);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(42, 24, 69, 0.35);
+}
+
+.choix-langue-liste[hidden] {
+  display: none;
+}
+
+.choix-langue-liste [role="option"] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  color: var(--color-header-text);
+  cursor: pointer;
+}
+
+.choix-langue-liste .code {
+  font-weight: 800;
+}
+
+.choix-langue-liste .nom {
+  font-size: 0.8rem;
+  color: var(--color-header-muted);
+}
+
+.choix-langue-liste [role="option"]:hover,
+.choix-langue-liste [role="option"]:focus {
+  background: rgba(255, 255, 255, 0.12);
+  outline: none;
+}
+
+.choix-langue-liste [role="option"][aria-selected="true"] {
+  background: var(--color-primary);
+}
+
+.choix-langue-liste [aria-selected="true"] .nom {
+  color: var(--color-header-text);
+}
+
+.choix-langue-bouton:focus-visible,
+.choix-langue-liste [role="option"]:focus-visible {
   outline: 3px solid var(--color-focus-header);
   outline-offset: 2px;
 }

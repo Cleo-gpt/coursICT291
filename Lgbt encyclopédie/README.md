@@ -91,6 +91,8 @@ Toutes viennent de [SVG Repo](https://www.svgrepo.com), collection *Solar Linear
 
 Modifications : `width`/`height` de 800 px retirés (la taille est donnée dans le HTML) et, pour `loupe-blanche.svg`, trait passé en blanc pour se voir sur le bouton violet.
 
+Les drapeaux du menu de langue (`site/icones/drapeaux/fr.svg`, `de.svg`, `it.svg`, `en.svg`) sont dessinés pour Prisme en SVG : les drapeaux nationaux sont libres de droits.
+
 Chaque icône est posée à côté d'un mot, donc `alt=""` : le lecteur d'écran lit le mot, pas l'icône deux fois.
 
 ## État du projet (semaine 14)

@@ -211,27 +211,117 @@ function demarrerTraduction() {
 }
 
 // Menu de langue dans l'en-tête de chaque page (zone-compte, à côté de « Se connecter »)
+// Un bouton « drapeau + FR ▾ » qui ouvre une liste (rôle listbox) : souris, doigt et clavier.
+// Clavier : Entrée/Espace/↓ ouvrent, ↑ ↓ Début Fin parcourent, Entrée choisit, Échap ferme.
+function drapeau(code) {
+  const image = document.createElement("img");
+  image.src = adresse("icones/drapeaux/" + code + ".svg");
+  image.alt = ""; // le code de la langue est écrit juste à côté
+  image.width = 20;
+  image.height = 20;
+  image.className = "drapeau";
+  return image;
+}
+
 function ajouterMenuLangue() {
-  document.querySelectorAll(".zone-compte").forEach(function (zone) {
-    const menu = document.createElement("select");
-    menu.className = "choix-langue";
-    menu.setAttribute("data-pas-traduire", "");
-    menu.setAttribute("aria-label", t("Langue") === "Langue" ? "Langue · Sprache · Lingua · Language" : t("Langue"));
-    for (const [code, [nom]] of Object.entries(LANGUES)) {
-      const option = document.createElement("option");
-      option.value = code;
+  // La traduction n'est pas encore chargée ici : nom du menu dans les 4 langues
+  const nomMenu = "Langue · Sprache · Lingua · Language";
+  document.querySelectorAll(".zone-compte").forEach(function (zone, numero) {
+    const boite = creerElement("div", "choix-langue");
+    boite.setAttribute("data-pas-traduire", "");
+
+    const bouton = creerElement("button", "choix-langue-bouton");
+    bouton.type = "button";
+    bouton.setAttribute("aria-haspopup", "listbox");
+    bouton.setAttribute("aria-expanded", "false");
+    bouton.setAttribute("aria-label", nomMenu + " : " + LANGUES[LANGUE][0]);
+    const fleche = creerElement("span", "fleche", "▾");
+    fleche.setAttribute("aria-hidden", "true");
+    bouton.append(drapeau(LANGUE), creerElement("span", "code", LANGUE.toUpperCase()), fleche);
+
+    const liste = creerElement("ul", "choix-langue-liste");
+    liste.id = "liste-langues-" + numero;
+    liste.setAttribute("role", "listbox");
+    liste.setAttribute("aria-label", nomMenu);
+    liste.hidden = true;
+    bouton.setAttribute("aria-controls", liste.id);
+
+    const options = Object.entries(LANGUES).map(function ([code, [nom]]) {
+      const option = creerElement("li", "");
+      option.setAttribute("role", "option");
+      option.setAttribute("aria-selected", String(code === LANGUE));
+      option.tabIndex = -1;
       option.lang = code;
-      option.textContent = code.toUpperCase(); // court : tient dans l'en-tête sur téléphone
-      option.title = nom;
-      option.setAttribute("aria-label", nom);
-      option.selected = code === LANGUE;
-      menu.append(option);
-    }
-    menu.addEventListener("change", function () {
-      ecrireStockage(localStorage, CLE_LANGUE, menu.value);
-      location.reload(); // la page repart du français, puis se traduit dans la nouvelle langue
+      option.dataset.langue = code;
+      option.append(drapeau(code), creerElement("span", "code", code.toUpperCase()), creerElement("span", "nom", nom));
+      liste.append(option);
+      return option;
     });
-    zone.prepend(menu);
+
+    function ouvrir() {
+      liste.hidden = false;
+      bouton.setAttribute("aria-expanded", "true");
+      (options.find(function (o) { return o.dataset.langue === LANGUE; }) || options[0]).focus();
+    }
+    function fermer(rendreFocus) {
+      liste.hidden = true;
+      bouton.setAttribute("aria-expanded", "false");
+      if (rendreFocus) {
+        bouton.focus();
+      }
+    }
+    function choisir(code) {
+      if (code === LANGUE) {
+        fermer(true);
+        return;
+      }
+      ecrireStockage(localStorage, CLE_LANGUE, code);
+      location.reload(); // la page repart du français, puis se traduit dans la nouvelle langue
+    }
+
+    bouton.addEventListener("click", function () {
+      if (liste.hidden) {
+        ouvrir();
+      } else {
+        fermer(true);
+      }
+    });
+    bouton.addEventListener("keydown", function (evenement) {
+      if (evenement.key === "ArrowDown" || evenement.key === "ArrowUp") {
+        evenement.preventDefault();
+        ouvrir();
+      }
+    });
+    liste.addEventListener("click", function (evenement) {
+      const option = evenement.target.closest("[role=option]");
+      if (option) {
+        choisir(option.dataset.langue);
+      }
+    });
+    liste.addEventListener("keydown", function (evenement) {
+      const ici = options.indexOf(document.activeElement);
+      const aller = { ArrowDown: ici + 1, ArrowUp: ici - 1, Home: 0, End: options.length - 1 }[evenement.key];
+      if (aller !== undefined) {
+        evenement.preventDefault();
+        options[(aller + options.length) % options.length].focus();
+      } else if (evenement.key === "Enter" || evenement.key === " ") {
+        evenement.preventDefault();
+        choisir(document.activeElement.dataset.langue);
+      } else if (evenement.key === "Escape") {
+        fermer(true);
+      } else if (evenement.key === "Tab") {
+        fermer(false);
+      }
+    });
+    // Un clic ou un toucher ailleurs ferme la liste
+    document.addEventListener("click", function (evenement) {
+      if (!liste.hidden && !boite.contains(evenement.target)) {
+        fermer(false);
+      }
+    });
+
+    boite.append(bouton, liste);
+    zone.prepend(boite);
   });
 }
 
