@@ -14,6 +14,7 @@ Lgbt encyclopédie/
 │   ├── mes-cartes.md      Carte HTML ↔ étiquettes (s11)
 │   ├── css/style.css      Styles (piste D, polices Nunito)
 │   ├── app.js             Le seul fichier JS (à la racine, fiche s11) : comptes, cartes depuis data.json…
+│   ├── icones/            Icônes SVG (SVG Repo, voir « Sources des icônes »)
 │   ├── images/            Illustrations (prints/ = une par jour de juin, JPEG
 │   │                      d'origine en pleine qualité, à ne pas compresser)
 │   └── api/               Serveur PHP des comptes (seul compte.php est public)
@@ -56,3 +57,20 @@ Sous la recherche de l'accueil, jusqu'à 5 titres ou villes sont proposés. ↓ 
 - Les erreurs du formulaire « Proposer une manif » apparaissent en fondu. Elles disent : « regarde ici : il y a quelque chose à corriger ».
 
 Les trois sont coupés quand l'appareil demande moins d'animations (`prefers-reduced-motion: reduce`, à la fin de `css/style.css`).
+
+## Sources des icônes
+
+Toutes viennent de [SVG Repo](https://www.svgrepo.com), collection *Solar Linear Icons*, auteur **Solar Icons**, licence **CC Attribution** ([CC BY 4.0](https://www.svgrepo.com/page/licensing/#CC%20Attribution)) : l'auteur doit être cité.
+
+| Fichier (`site/icones/`) | Icône d'origine | Où |
+| --- | --- | --- |
+| `calendrier.svg` | [calendar](https://www.svgrepo.com/svg/524350/calendar) | Barre d'onglets (mobile) |
+| `prints.svg` | [gallery](https://www.svgrepo.com/svg/524596/gallery) | Barre d'onglets |
+| `dico.svg` | [book](https://www.svgrepo.com/svg/524328/book) | Barre d'onglets |
+| `voyager.svg` | [earth](https://www.svgrepo.com/svg/524520/earth) | Barre d'onglets |
+| `moi.svg` | [user](https://www.svgrepo.com/svg/524211/user) | Barre d'onglets |
+| `loupe-blanche.svg` | [magnifer](https://www.svgrepo.com/svg/524713/magnifer) | Bouton « Naviguer » des recherches |
+
+Modifications : `width`/`height` de 800 px retirés (la taille est donnée dans le HTML) et, pour `loupe-blanche.svg`, trait passé en blanc pour se voir sur le bouton violet.
+
+Chaque icône est posée à côté d'un mot, donc `alt=""` : le lecteur d'écran lit le mot, pas l'icône deux fois.

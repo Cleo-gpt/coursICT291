@@ -1995,6 +1995,18 @@ select.champ {
   cursor: pointer;
 }
 
+/* Icônes SVG (dossier icones/) posées à côté d'un mot */
+.icone {
+  vertical-align: middle;
+  margin-right: 0.4em;
+}
+
+/* Bouton qui ne contient qu'une icône : zone de tap confortable */
+.bouton-icone {
+  min-width: 44px;
+  min-height: 44px;
+}
+
 /* Barre d'onglets en bas de l'écran (mobile) */
 .barre-onglets {
   position: fixed;
@@ -2026,11 +2038,14 @@ select.champ {
   text-decoration: none;
 }
 
+/* Icônes de la barre : grises, en couleur pleine sur l'onglet actif */
 .barre-onglets .icone {
-  width: 18px;
-  height: 18px;
-  border: 1.5px solid currentColor;
-  border-radius: 5px;
+  margin-right: 0;
+  opacity: 0.6;
+}
+
+.barre-onglets a[aria-current="page"] .icone {
+  opacity: 1;
 }
 
 .barre-onglets a[aria-current="page"] {
