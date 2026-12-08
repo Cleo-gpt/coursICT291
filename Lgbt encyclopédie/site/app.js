@@ -355,6 +355,177 @@ function ajouterMenuLangue() {
 demarrerTraduction();
 ajouterMenuLangue();
 
+// ---------- Directions artistiques (DA) au choix : css/da.css ----------
+// Le choix est posé sur <html data-da="…"> dès le <head> (petit script dans chaque page, pour éviter
+// un éclair de l'ancien style) et gardé dans localStorage. Ici : le menu du pied de page et les décors.
+const CLE_DA = "prisme-da";
+const DAS = {
+  defaut: "Prisme (de base)",
+  etang: "Étang",
+  affiche: "Affiche",
+  vitrail: "Vitrail",
+  coulure: "Coulure",
+  "coulure-nuit": "Coulure nuit",
+  nuages: "Nuages dorés"
+};
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+function daActuelle() {
+  const da = document.documentElement.dataset.da;
+  return DAS[da] ? da : "defaut";
+}
+
+function choisirDA(da) {
+  if (da === "defaut") {
+    delete document.documentElement.dataset.da;
+    ecrireStockage(localStorage, CLE_DA, null);
+  } else {
+    document.documentElement.dataset.da = da;
+    ecrireStockage(localStorage, CLE_DA, da);
+  }
+  document.querySelectorAll("[data-da-choix]").forEach(function (bouton) {
+    bouton.setAttribute("aria-pressed", String(bouton.dataset.daChoix === da));
+  });
+  document.querySelectorAll(".nom-da").forEach(function (nom) {
+    nom.textContent = DAS[da];
+  });
+  decorerDA();
+}
+
+function ajouterChoixDA() {
+  document.querySelectorAll(".footer-site").forEach(function (pied) {
+    const boite = creerElement("div", "choix-da");
+    const titre = creerElement("p", "");
+    titre.append(creerElement("span", "", "Style du site"), " : ", creerElement("span", "nom-da", DAS[daActuelle()]));
+    const liste = creerElement("ul", "");
+    liste.setAttribute("aria-label", "Style du site");
+    for (const [code, nom] of Object.entries(DAS)) {
+      const bouton = creerElement("button", "");
+      bouton.type = "button";
+      bouton.dataset.daChoix = code;
+      bouton.setAttribute("aria-label", nom);
+      bouton.title = nom;
+      bouton.setAttribute("aria-pressed", String(code === daActuelle()));
+      bouton.addEventListener("click", function () { choisirDA(code); });
+      const element = creerElement("li", "");
+      element.append(bouton);
+      liste.append(element);
+    }
+    boite.append(titre, liste);
+    pied.prepend(boite);
+  });
+}
+
+// --- Décor « Nuages dorés » : bosses lavande cernées d'or, chacune avec sa spirale ---
+function spiraleDoree(cx, cy, r, sens) {
+  let d = "";
+  for (let k = 0; k <= 40; k++) {
+    const t = k / 40;
+    const angle = (sens > 0 ? Math.PI : 0) + sens * t * 1.4 * 2 * Math.PI;
+    const rayon = r * (0.82 - 0.7 * t);
+    d += (k ? " L" : "M") + (cx + rayon * Math.cos(angle)).toFixed(1) + " " + (cy + rayon * Math.sin(angle)).toFixed(1);
+  }
+  return d;
+}
+
+function creerNuages(classe, hauteur, bosses, etincelles) {
+  const svg = document.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("class", "nuages-da " + classe);
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("viewBox", "0 0 400 " + hauteur);
+  svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
+  let dessin = "";
+  for (const [cx, cy, r, fonce, sens] of bosses) {
+    dessin += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fonce ? "#5f52b8" : "#8579dc"}" stroke="#e6c27f" stroke-width="3"/>`
+      + `<path d="${spiraleDoree(cx, cy, r, sens)}" fill="none" stroke="#e6c27f" stroke-width="${r > 30 ? 4.5 : 3.5}" stroke-linecap="round"/>`;
+  }
+  for (const [x, y, taille, plein] of etincelles) {
+    const q = taille / 9;
+    const forme = `M${x} ${y - taille}Q${x + q} ${y - q} ${x + taille} ${y}Q${x + q} ${y + q} ${x} ${y + taille}Q${x - q} ${y + q} ${x - taille} ${y}Q${x - q} ${y - q} ${x} ${y - taille}Z`;
+    dessin += plein ? `<path d="${forme}" fill="#e6c27f"/>` : `<path d="${forme}" fill="none" stroke="#e6c27f" stroke-width="2"/>`;
+  }
+  svg.innerHTML = dessin;
+  return svg;
+}
+
+// --- Décor « Coulure » : pot renversé + ruban arc-en-ciel qui ondule jusqu'en bas ---
+const POT_DA = '<svg class="pot-da" viewBox="0 0 140 140" aria-hidden="true"><defs><clipPath id="corps-pot"><rect x="40" y="50" width="60" height="66" rx="3"/></clipPath></defs>'
+  + '<g transform="rotate(-140 70 70)"><path d="M40 54C38 4 102 4 100 54" fill="none" stroke="#c9ccd8" stroke-width="2.5"/>'
+  + '<rect x="40" y="50" width="60" height="66" rx="3" fill="#fbfbfd"/><g clip-path="url(#corps-pot)">'
+  + [1, 2, 3, 4, 5, 6].map(function (i) { return `<rect x="40" y="${63 + i * 7}" width="60" height="7" style="fill:var(--b${i})"/>`; }).join("")
+  + '</g><ellipse cx="70" cy="116" rx="30" ry="8" fill="#e6e8ef"/><ellipse cx="70" cy="50" rx="30" ry="9" fill="#e9ebf2" stroke="#d7dae4" stroke-width="2"/>'
+  + '<ellipse cx="70" cy="50" rx="25" ry="6" style="fill:var(--b4)"/></g></svg>';
+
+function dessinerRuban() {
+  const ruban = document.querySelector(".ruban-da");
+  const contenu = document.querySelector(".contenu-principal");
+  if (!ruban || !contenu) {
+    return;
+  }
+  const haut = contenu.offsetTop + 34;
+  const H = Math.max(300, contenu.offsetTop + contenu.offsetHeight - haut);
+  ruban.style.top = haut + "px";
+  ruban.setAttribute("viewBox", "0 0 64 " + (H + 60));
+  ruban.style.height = (H + 60) + "px";
+  const bande = 7, amplitude = 9, onde = 280, bas = H - 110;
+  const x = function (y, i) { return 6 + bande * (i + 0.5) + amplitude * Math.sin(y * 2 * Math.PI / onde); };
+  const prolonge = [40, 88, 18, 112, 58, 30];
+  let dessin = "";
+  for (let i = 0; i < 6; i++) {
+    const fin = bas + prolonge[i];
+    let d = "M" + x(0, i).toFixed(1) + " -6";
+    for (let y = 0; y <= fin; y += 6) {
+      d += " L" + x(y, i).toFixed(1) + " " + y;
+    }
+    dessin += `<path d="${d}" fill="none" stroke-width="${bande + 0.6}" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--b${i + 1})"/>`
+      + `<circle cx="${x(fin, i).toFixed(1)}" cy="${fin + 20 + (i % 3) * 7}" r="${3 + (i % 2) * 1.3}" style="fill:var(--b${i + 1})"/>`;
+  }
+  ruban.innerHTML = dessin;
+  document.querySelector(".pot-da").style.top = (haut - 70) + "px";
+}
+
+let observateurRuban = null;
+
+function decorerDA() {
+  document.querySelectorAll(".nuages-da, .ruban-da, .pot-da").forEach(function (decor) { decor.remove(); });
+  if (observateurRuban) {
+    observateurRuban.disconnect();
+    observateurRuban = null;
+  }
+  const da = daActuelle();
+  if (da === "nuages") {
+    const entete = document.querySelector(".header-site");
+    const pied = document.querySelector(".footer-site");
+    if (entete) {
+      entete.after(creerNuages("haut", 86, [
+        [20, -6, 40, true, 1], [110, -10, 46, true, -1], [205, -6, 40, true, 1], [300, -12, 48, true, -1], [392, -4, 42, true, 1],
+        [62, 18, 28, false, -1], [158, 24, 32, false, 1], [252, 20, 28, false, -1], [346, 26, 32, false, 1],
+        [112, 50, 16, false, 1], [298, 54, 15, false, -1]
+      ], [[30, 70, 7, true], [200, 70, 6, false], [372, 72, 7, true]]));
+    }
+    if (pied) {
+      pied.before(creerNuages("bas", 110, [
+        [30, 112, 46, true, -1], [130, 116, 52, true, 1], [236, 112, 46, true, -1], [338, 118, 52, true, 1],
+        [80, 82, 32, false, 1], [182, 88, 28, false, -1], [288, 80, 34, false, 1], [390, 90, 30, false, -1],
+        [130, 60, 17, false, -1], [340, 56, 18, false, 1]
+      ], [[40, 22, 8, true], [70, 40, 5, false], [222, 18, 7, false], [300, 12, 6, true], [372, 30, 8, true]]));
+    }
+  } else if (da === "coulure" || da === "coulure-nuit") {
+    const ruban = document.createElementNS(SVG_NS, "svg");
+    ruban.setAttribute("class", "ruban-da");
+    ruban.setAttribute("aria-hidden", "true");
+    document.body.append(ruban);
+    document.body.insertAdjacentHTML("beforeend", POT_DA);
+    dessinerRuban();
+    // Le contenu change de hauteur (cartes chargées, filtres…) : le ruban suit
+    observateurRuban = new ResizeObserver(function () { requestAnimationFrame(dessinerRuban); });
+    observateurRuban.observe(document.querySelector(".contenu-principal") || document.body);
+  }
+}
+
+ajouterChoixDA();
+decorerDA();
+
 // ---------- Comptes : serveur PHP + MySQL (dossier api/) ----------
 // Le site doit être ouvert par MAMP (http://localhost:8888), pas en double-cliquant le fichier.
 const API = adresse("api/compte.php");

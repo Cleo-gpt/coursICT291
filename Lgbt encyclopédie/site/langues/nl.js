@@ -345,5 +345,13 @@ window.PRISME_TRADUCTIONS = {
  ": le mariage est ouvert aux couples de même sexe.": ": het huwelijk staat open voor koppels van hetzelfde geslacht.",
  ": les autres pays.": ": alle andere landen.",
  "(lois, juin 2026) ·": "(wetten, juni 2026) ·",
- "(attitudes, sondages 2017-2020)": "(houding, peilingen 2017-2020)"
+ "(attitudes, sondages 2017-2020)": "(houding, peilingen 2017-2020)",
+ "Style du site": "Stijl van de site",
+ "Prisme (de base)": "Prisme (standaard)",
+ "Étang": "Vijver",
+ "Affiche": "Affiche",
+ "Vitrail": "Glas-in-lood",
+ "Coulure": "Verfdruppel",
+ "Coulure nuit": "Verfdruppel, nacht",
+ "Nuages dorés": "Gouden wolken"
 };

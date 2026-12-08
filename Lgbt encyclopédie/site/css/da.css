@@ -1,0 +1,255 @@
+/* ==========================================================================
+   Directions artistiques (DA) au choix — menu « Style du site » en bas de chaque page.
+   La DA choisie est posée sur <html data-da="…"> (petit script dans le <head>,
+   mémorisée dans localStorage « prisme-da »). Sans data-da : le style de base (piste D).
+   Chaque DA change les variables de style.css ; app.js ajoute les décors (nuages, ruban…).
+   Maquettes d'origine : design/propositions-artistiques/.
+   ========================================================================== */
+
+/* Polices des titres (SIL OFL, servies par le site, rien n'est demandé à Google) */
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 300 900; font-display: swap; src: url("../polices/fraunces.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-style: italic; font-weight: 300 900; font-display: swap; src: url("../polices/fraunces-italic.woff2") format("woff2"); }
+@font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; src: url("../polices/bricolage-grotesque.woff2") format("woff2"); }
+@font-face { font-family: "Syne"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("../polices/syne.woff2") format("woff2"); }
+
+/* Les champs suivent la couleur du texte de la DA */
+.champ-recherche { color: var(--color-text); }
+.champ-recherche::placeholder, .champ::placeholder { color: var(--color-text-muted); opacity: 1; }
+
+/* ---------- Menu « Style du site » (pied de page) ---------- */
+.choix-da {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  width: 100%;
+}
+.choix-da p {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.choix-da ul { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; }
+.choix-da button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--color-header-muted);
+  background: var(--apercu);
+  cursor: pointer;
+}
+.choix-da button[aria-pressed="true"] { border-color: var(--color-header-text); box-shadow: 0 0 0 3px var(--color-focus-header); }
+.choix-da button:focus-visible { outline: 3px solid var(--color-focus-header); outline-offset: 3px; }
+.choix-da [data-da-choix="defaut"] { --apercu: linear-gradient(135deg, #3a1f6b 50%, #6b3fd4 50%); }
+.choix-da [data-da-choix="etang"] { --apercu: radial-gradient(circle at 70% 30%, #93d35f 0 22%, transparent 23%), radial-gradient(circle at 30% 70%, #ff8a4c 0 16%, #12294a 17%); }
+.choix-da [data-da-choix="affiche"] { --apercu: linear-gradient(135deg, #f4ecdd 45%, #ff3fa4 45% 70%, #0a5fb8 70%); }
+.choix-da [data-da-choix="vitrail"] { --apercu: conic-gradient(from 200deg at 30% 60%, #100c1c 0 30deg, #ff5a5a 30deg 60deg, #ffe156 60deg 90deg, #4fb5ff 90deg 120deg, #9c7bff 120deg 150deg, #100c1c 150deg); }
+.choix-da [data-da-choix="coulure"] { --apercu: linear-gradient(90deg, #e8364f 0 12%, #f3812b 0 24%, #f7d23a 0 36%, #39b56a 0 48%, #2f6fd6 0 60%, #8e44c2 0 72%, #eef1f7 72%); }
+.choix-da [data-da-choix="coulure-nuit"] { --apercu: linear-gradient(90deg, #ffa3b8 0 12%, #ffc09a 0 24%, #fde9a8 0 36%, #b6f5cf 0 48%, #a4eff2 0 60%, #dcc4fb 0 72%, #0b0910 72%); }
+.choix-da [data-da-choix="nuages"] { --apercu: radial-gradient(circle at 35% 75%, #8579dc 0 30%, #e6c27f 31% 36%, transparent 37%), radial-gradient(circle at 75% 80%, #8579dc 0 26%, #e6c27f 27% 32%, #160d3d 33%); }
+
+/* ==========================================================================
+   E · L'Étang — eau de nuit, nénuphars, carpes koï
+   ========================================================================== */
+html[data-da="etang"] {
+  --color-bg: #0b1830;
+  --color-surface: #12294a;
+  --color-header: #08122a;
+  --color-header-text: #f6efe3;
+  --color-header-muted: #c9d3e0;
+  --color-text: #f6efe3;          /* 15.6:1 sur le fond */
+  --color-text-muted: #c9d3e0;    /* 10.4:1 */
+  --color-primary: #93d35f;       /* vert nénuphar */
+  --color-primary-hover: #a9e27a;
+  --color-on-primary: #0b1830;    /* 10.5:1 */
+  --color-soft: #1b3a5e;
+  --color-border: #2c4d74;
+  --color-focus-header: #ff8a4c;
+  --color-error: #ffb0b0;
+  --color-error-bg: #3a1726;
+  --cal-1: #33304d; --cal-2: #2e3a4f; --cal-3: #2b4250; --cal-4: #24443f; --cal-5: #1f3c5a; --cal-6: #2c3460; --cal-7: #3a2f55;
+  --font-titre: "Fraunces", Georgia, serif;
+  --font-weight-titre: 600;
+  --radius-card: 26px;
+}
+html[data-da="etang"] body {
+  background:
+    radial-gradient(60% 40% at 85% 8%, rgba(185, 162, 255, 0.2), transparent 70%),
+    radial-gradient(70% 35% at 10% 45%, rgba(46, 160, 170, 0.16), transparent 70%),
+    radial-gradient(50% 30% at 90% 85%, rgba(246, 168, 207, 0.12), transparent 70%),
+    linear-gradient(180deg, #0b1830, #12294a 55%, #0b1830);
+}
+html[data-da="etang"] { background: #0b1830; }
+html[data-da="etang"] h1, html[data-da="etang"] h2 { font-style: italic; letter-spacing: -0.01em; }
+html[data-da="etang"] .carte-bloc { border-radius: 28px 22px 30px 20px; background: rgba(246, 239, 227, 0.06); border-color: rgba(246, 239, 227, 0.14); }
+html[data-da="etang"] .print-du-jour .lien-print-jour,
+html[data-da="etang"] .print-du-jour .image-attente { border-radius: 58% 42% 52% 48% / 46% 54% 46% 54%; }
+html[data-da="etang"] .print-du-jour figcaption { background: transparent; }
+html[data-da="etang"] .jour a { border-radius: 50%; aspect-ratio: 1; }
+
+/* ==========================================================================
+   F · Affiche de marche — papier, encres riso, ruban adhésif
+   ========================================================================== */
+html[data-da="affiche"] {
+  --color-bg: #f4ecdd;
+  --color-surface: #fffdf8;
+  --color-header: #1c1a33;
+  --color-header-text: #f4ecdd;
+  --color-header-muted: #d9d2c2;
+  --color-text: #1c1a33;          /* 15.1:1 */
+  --color-text-muted: #4d4860;    /* 7.9:1 */
+  --color-primary: #0a5fb8;       /* bleu riso, 6.0:1 avec du blanc et sur le papier */
+  --color-primary-hover: #084f9a;
+  --color-soft: #fbe3ef;
+  --color-border: #1c1a33;
+  --color-focus-header: #ffe14a;
+  --cal-1: #ffd6ea; --cal-2: #ffe7c2; --cal-3: #fff3a6; --cal-4: #cdeedd; --cal-5: #cfe3fb; --cal-6: #e3dcfb; --cal-7: #ffd6ea;
+  --font-titre: "Bricolage Grotesque", Impact, sans-serif;
+  --radius-card: 4px;
+  --radius-petit: 2px;
+  --radius-btn: 8px;
+}
+html[data-da="affiche"] body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+html[data-da="affiche"] h1, html[data-da="affiche"] h2 { font-stretch: 75%; text-transform: uppercase; letter-spacing: -0.01em; line-height: 0.95; }
+html[data-da="affiche"] h1 { text-shadow: 3px 2px 0 rgba(255, 63, 164, 0.75); }
+html[data-da="affiche"] .bande-arc-en-ciel { height: 12px; transform: rotate(-0.6deg); }
+html[data-da="affiche"] .carte-bloc { border-width: 2.5px; box-shadow: 5px 5px 0 var(--color-text); }
+html[data-da="affiche"] .btn-primaire { border: 2.5px solid #1c1a33; box-shadow: 4px 4px 0 #ff3fa4; }
+html[data-da="affiche"] .btn-secondaire { border-width: 2.5px; background: #fff; box-shadow: 4px 4px 0 #0a5fb8; }
+html[data-da="affiche"] .print-du-jour { transform: rotate(1.2deg); box-shadow: 6px 8px 0 #0a5fb8; border: 8px solid #fff; }
+html[data-da="affiche"] .jour a { border: 2px solid #1c1a33; }
+
+/* ==========================================================================
+   G · Vitrail — la lumière décomposée par le prisme
+   ========================================================================== */
+html[data-da="vitrail"] {
+  --color-bg: #100c1c;
+  --color-surface: #1a1430;
+  --color-header: #0b0814;
+  --color-header-text: #f7f4ff;
+  --color-header-muted: #bdb5d6;
+  --color-text: #f7f4ff;          /* 17.9:1 */
+  --color-text-muted: #bdb5d6;    /* 10.1:1 */
+  --color-primary: #c4b1ff;
+  --color-primary-hover: #d8cbff;
+  --color-on-primary: #100c1c;    /* 10.7:1 */
+  --color-soft: #241c40;
+  --color-border: #3a3060;
+  --color-focus-header: #ffe156;
+  --color-error: #ffb0b0;
+  --color-error-bg: #3a1424;
+  --cal-1: #3a1f2c; --cal-2: #3a2a1c; --cal-3: #36321c; --cal-4: #1c3426; --cal-5: #1c2c40; --cal-6: #2a2148; --cal-7: #3a1f3e;
+  --font-titre: "Syne", "Arial Black", sans-serif;
+  --radius-card: 16px;
+  --radius-btn: 12px;
+}
+html[data-da="vitrail"] { background: #100c1c; }
+html[data-da="vitrail"] body {
+  background:
+    conic-gradient(from 195deg at 0% 12%, transparent 0deg, rgba(255, 90, 90, .16) 4deg, rgba(255, 166, 61, .16) 8deg, rgba(255, 225, 86, .16) 12deg, rgba(91, 227, 138, .16) 16deg, rgba(79, 181, 255, .16) 20deg, rgba(156, 123, 255, .16) 24deg, transparent 30deg) no-repeat,
+    #100c1c;
+  background-size: 100% 900px;
+}
+html[data-da="vitrail"] h1 { letter-spacing: -0.02em; }
+html[data-da="vitrail"] .carte-bloc { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.13); border-left: 4px solid; border-image: linear-gradient(#ff5a5a, #ffe156, #5be38a, #4fb5ff, #9c7bff) 1; }
+html[data-da="vitrail"] .print-du-jour .lien-print-jour,
+html[data-da="vitrail"] .print-du-jour .image-attente { clip-path: polygon(50% 0, 100% 18%, 100% 82%, 50% 100%, 0 82%, 0 18%); border-radius: 0; }
+html[data-da="vitrail"] .print-du-jour figcaption { border-radius: var(--radius-card); margin-top: 8px; }
+html[data-da="vitrail"] .jour a { box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+
+/* ==========================================================================
+   H · Coulure — pot renversé, ruban arc-en-ciel qui coule le long de la page
+   ========================================================================== */
+html[data-da="coulure"] {
+  --color-bg: #eef1f7;
+  --color-surface: #ffffff;
+  --color-header: #1f1b3a;
+  --color-header-text: #f6f3ff;
+  --color-header-muted: #c9c4e0;
+  --color-text: #1f1b3a;          /* 14.9:1 */
+  --color-text-muted: #4f4a68;    /* 7.9:1 */
+  --color-soft: #ece6fb;
+  --color-border: #d7d9e6;
+  --b1: #e8364f; --b2: #f3812b; --b3: #f7d23a; --b4: #39b56a; --b5: #2f6fd6; --b6: #8e44c2;
+  --font-titre: "Bricolage Grotesque", system-ui, sans-serif;
+  --radius-card: 22px;
+}
+html[data-da="coulure-nuit"] {
+  --color-bg: #0b0910;
+  --color-surface: #1a1724;
+  --color-header: #0b0910;
+  --color-header-text: #f6f3ff;
+  --color-header-muted: #bcb6d0;
+  --color-text: #f6f3ff;          /* 18.4:1 */
+  --color-text-muted: #bcb6d0;    /* 10.2:1 */
+  --color-primary: #c9b2ff;
+  --color-primary-hover: #dccbff;
+  --color-on-primary: #1a1030;
+  --color-soft: #221e30;
+  --color-border: #2e2a3d;
+  --color-focus-header: #fde9a8;
+  --color-error: #ffb0b0;
+  --color-error-bg: #3a1424;
+  --cal-1: #3a2630; --cal-2: #3a2e26; --cal-3: #38351f; --cal-4: #1f3a2c; --cal-5: #1f3538; --cal-6: #2e2640; --cal-7: #3a2638;
+  --b1: #ffa3b8; --b2: #ffc09a; --b3: #fde9a8; --b4: #b6f5cf; --b5: #a4eff2; --b6: #dcc4fb;
+  --font-titre: "Bricolage Grotesque", system-ui, sans-serif;
+  --radius-card: 22px;
+}
+html[data-da="coulure"] body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; opacity: 0.55; pointer-events: none; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .018' numOctaves='4' seed='7'/%3E%3CfeDiffuseLighting lighting-color='%23ffffff' surfaceScale='4'%3E%3CfeDistantLight azimuth='225' elevation='50'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+html[data-da^="coulure"] body { position: relative; }
+/* La coulure prend la marge de gauche : le contenu se décale sur téléphone */
+html[data-da^="coulure"] .contenu-principal { padding-left: 62px; }
+@media (min-width: 1300px) {
+  html[data-da^="coulure"] .contenu-principal { padding-left: var(--space-3); }
+}
+html[data-da^="coulure"] .ruban-da { position: absolute; left: 0; width: 64px; pointer-events: none; z-index: 1; }
+html[data-da^="coulure"] .pot-da { position: absolute; left: -16px; width: 100px; height: 100px; pointer-events: none; z-index: 2; filter: drop-shadow(3px 8px 8px rgba(31, 27, 58, .2)); }
+html[data-da^="coulure"] .btn-primaire { box-shadow: 0 5px 0 color-mix(in srgb, var(--color-primary) 70%, #000); }
+html[data-da^="coulure"] .print-du-jour { transform: rotate(-1deg); }
+
+/* ==========================================================================
+   I · Nuages dorés — nuit indigo, nuages en spirale cernés d'or
+   ========================================================================== */
+html[data-da="nuages"] {
+  --color-bg: #160d3d;
+  --color-surface: #22175a;
+  --color-header: #160d3d;
+  --color-header-text: #f7f1e4;
+  --color-header-muted: #c6bfe4;
+  --color-text: #f7f1e4;          /* 16.4:1 */
+  --color-text-muted: #c6bfe4;    /* 10.3:1 */
+  --color-primary: #e6c27f;       /* or */
+  --color-primary-hover: #f4dfae;
+  --color-on-primary: #160d3d;    /* 10.6:1 */
+  --color-soft: #2c2170;
+  --color-border: #6b5a86;
+  --color-focus-header: #f4dfae;
+  --color-error: #ffb0b0;
+  --color-error-bg: #3a1436;
+  --cal-1: #33245e; --cal-2: #2f2766; --cal-3: #2b296c; --cal-4: #272b70; --cal-5: #2b2774; --cal-6: #33246e; --cal-7: #3a2266;
+  --font-titre: "Fraunces", Georgia, serif;
+  --font-weight-titre: 600;
+  --radius-card: 20px;
+}
+html[data-da="nuages"] body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .45; mix-blend-mode: soft-light; z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+html[data-da="nuages"] h1 em, html[data-da="nuages"] h2 { font-style: italic; }
+html[data-da="nuages"] .carte-bloc { border-color: rgba(230, 194, 127, 0.5); }
+html[data-da="nuages"] .print-du-jour .lien-print-jour,
+html[data-da="nuages"] .print-du-jour .image-attente { border-radius: 999px 999px 16px 16px; }
+html[data-da="nuages"] .print-du-jour { border: 2px solid #e6c27f; border-radius: 999px 999px 22px 22px; padding: 8px; background: transparent; }
+html[data-da="nuages"] .print-du-jour figcaption { background: transparent; }
+html[data-da="nuages"] .jour a { border-color: rgba(230, 194, 127, .6); }
+html[data-da="nuages"] .bande-arc-en-ciel { display: none; }
+html[data-da="nuages"] .nuages-da { display: block; width: 100%; height: 86px; position: relative; z-index: 1; }
+html[data-da="nuages"] .nuages-da.haut { margin-bottom: -40px; }
+html[data-da="nuages"] .nuages-da.bas { margin-top: 20px; margin-bottom: -2px; height: 110px; }
+html[data-da="nuages"] .footer-site { background: #5f52b8; }

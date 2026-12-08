@@ -31,6 +31,7 @@
   --color-text-muted: #6b5e82;    /* 5.3:1 sur le fond */
   --color-primary: #6b3fd4;       /* violet vif, 6.4:1 avec texte blanc */
   --color-primary-hover: #5a32bd;
+  --color-on-primary: #ffffff;    /* texte posé sur --color-primary (changé par les DA sombres) */
   --color-soft: #ece3fa;
   --color-border: #ddd0f0;
   --color-focus-header: #f5d90a;  /* jaune : 9.3:1 sur le header */
@@ -57,6 +58,7 @@
 
   /* Typo & espacements (base 8 px) */
   --font-sans: "Nunito", system-ui, -apple-system, sans-serif;
+  --font-titre: var(--font-sans); /* police des titres (changée par les DA, css/da.css) */
   --font-weight-titre: 800;
   --font-weight-btn: 700;
   --space-1: 4px;
@@ -92,6 +94,7 @@ body {
 
 /* Titres (piste B : Nunito 800, interlignage serré) */
 h1, h2, h3 {
+  font-family: var(--font-titre);
   font-weight: var(--font-weight-titre);
   letter-spacing: 0;
   text-wrap: balance;
@@ -635,7 +638,7 @@ h3 { font-size: 1.1rem; line-height: 1.25; }
   border: none;
   border-radius: var(--radius-btn);
   background-color: var(--color-primary);
-  color: #ffffff;
+  color: var(--color-on-primary);
   font: var(--font-weight-btn) 1rem var(--font-sans);
   text-decoration: none;
   cursor: pointer;
@@ -2230,7 +2233,7 @@ select.champ {
 /* L'option choisie au clavier : texte blanc sur violet, 6.4:1 */
 #suggestions li[aria-selected="true"] {
   background: var(--color-primary);
-  color: #ffffff;
+  color: var(--color-on-primary);
 }
 
 /* ---------- s13 : trois micro-interactions ---------- */

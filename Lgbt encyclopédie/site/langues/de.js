@@ -345,5 +345,13 @@ window.PRISME_TRADUCTIONS = {
  ": le mariage est ouvert aux couples de même sexe.": ": die Ehe steht gleichgeschlechtlichen Paaren offen.",
  ": les autres pays.": ": alle anderen Länder.",
  "(lois, juin 2026) ·": "(Gesetze, Juni 2026) ·",
- "(attitudes, sondages 2017-2020)": "(Einstellungen, Umfragen 2017–2020)"
+ "(attitudes, sondages 2017-2020)": "(Einstellungen, Umfragen 2017–2020)",
+ "Style du site": "Stil der Seite",
+ "Prisme (de base)": "Prisme (Standard)",
+ "Étang": "Teich",
+ "Affiche": "Plakat",
+ "Vitrail": "Glasfenster",
+ "Coulure": "Farbfluss",
+ "Coulure nuit": "Farbfluss, Nacht",
+ "Nuages dorés": "Goldene Wolken"
 };

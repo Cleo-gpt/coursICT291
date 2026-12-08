@@ -345,5 +345,13 @@ window.PRISME_TRADUCTIONS = {
  ": le mariage est ouvert aux couples de même sexe.": ": martesa është e hapur për çiftet e të njëjtit seks.",
  ": les autres pays.": ": vendet e tjera.",
  "(lois, juin 2026) ·": "(ligjet, qershor 2026) ·",
- "(attitudes, sondages 2017-2020)": "(qëndrimet, sondazhe 2017-2020)"
+ "(attitudes, sondages 2017-2020)": "(qëndrimet, sondazhe 2017-2020)",
+ "Style du site": "Stili i faqes",
+ "Prisme (de base)": "Prisme (bazë)",
+ "Étang": "Pellg",
+ "Affiche": "Poster",
+ "Vitrail": "Vitrazh",
+ "Coulure": "Bojë që rrjedh",
+ "Coulure nuit": "Bojë që rrjedh, natë",
+ "Nuages dorés": "Re të arta"
 };
