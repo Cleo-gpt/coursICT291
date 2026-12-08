@@ -9,7 +9,8 @@ header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
 header('Cache-Control: no-store');
 
-$config = require __DIR__ . '/config.php';
+// config.php = vrais réglages (jamais sur GitHub) ; sinon le modèle avec les valeurs MAMP
+$config = require (is_file(__DIR__ . '/config.php') ? __DIR__ . '/config.php' : __DIR__ . '/config.exemple.php');
 
 // Valeurs acceptées
 const AVATARS = ['arc-en-ciel', 'violet', 'rose', 'bleu', 'vert', 'orange', 'jaune',

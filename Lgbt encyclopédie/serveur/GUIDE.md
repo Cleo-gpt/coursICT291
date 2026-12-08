@@ -13,8 +13,9 @@ Tout tient dans `site/api/` (un fichier PHP, aucune bibliothèque) et une base M
 4. **Ouvrir le site** : http://localhost:8888
    (pas en double-cliquant `index.html`, sinon le PHP ne tourne pas).
 
-Les réglages sont dans [`site/api/config.php`](../site/api/config.php). Les valeurs MAMP par défaut y sont déjà
-(utilisateur `root`, mot de passe `root`, port `8889`).
+Les réglages sont dans `site/api/config.php`. Ce fichier n'est **pas** sur GitHub (il contiendra tes vrais mots de passe) :
+crée-le en copiant le modèle [`site/api/config.exemple.php`](../site/api/config.exemple.php). Sans lui, le site utilise
+le modèle, qui a déjà les valeurs MAMP par défaut (utilisateur `root`, mot de passe `root`, port `8889`).
 
 ### Les e-mails : trois modes (dans `api/config.php`)
 
@@ -36,7 +37,7 @@ Les réglages sont dans [`site/api/config.php`](../site/api/config.php). Les val
 2. Crée une base MySQL chez ton hébergeur et importe `schema.sql` avec son phpMyAdmin.
    Si l'hébergeur impose un nom de base, retire les deux premières lignes du fichier
    (`CREATE DATABASE` et `USE`) et importe directement dans la base créée.
-3. Modifie `api/config.php` **sur le serveur** :
+3. Copie `api/config.exemple.php` en `api/config.php` **sur le serveur**, puis modifie la copie :
    - `db_dsn` : hôte, port et nom de la base donnés par l'hébergeur
      (ex. `mysql:host=xyz.myd.infomaniak.com;dbname=abc_prisme;charset=utf8mb4`)
    - `db_utilisateur`, `db_mot_de_passe` : ceux de la base

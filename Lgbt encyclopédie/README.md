@@ -20,10 +20,12 @@ Lgbt encyclopédie/
 │   ├── mes-cartes.md      Carte HTML ↔ étiquettes (s11)
 │   ├── css/style.css      Styles (piste D, polices Nunito)
 │   ├── app.js             Le seul fichier JS (à la racine, fiche s11) : comptes, cartes depuis data.json…
+│   ├── polices/           Police Nunito (licence SIL OFL dans OFL.txt), servie par le site
 │   ├── icones/            Icônes SVG (SVG Repo, voir « Sources des icônes »)
 │   ├── images/            Illustrations (prints/ = une par jour de juin, JPEG
 │   │                      d'origine en pleine qualité, à ne pas compresser)
-│   └── api/               Serveur PHP des comptes (seul compte.php est public)
+│   └── api/               Serveur PHP des comptes (seul compte.php est public ;
+│                          config.exemple.php = modèle, config.php = vrais réglages, pas sur GitHub)
 ├── serveur/               Mise en place MySQL : GUIDE.md + schema.sql
 │   └── carte/             Scripts qui refont pays.json (ILGA World) et la carte de Voyager
 ├── design/
@@ -63,6 +65,12 @@ Sous la recherche de l'accueil, jusqu'à 5 titres ou villes sont proposés. ↓ 
 - Les erreurs du formulaire « Proposer une manif » apparaissent en fondu. Elles disent : « regarde ici : il y a quelque chose à corriger ».
 
 Les trois sont coupés quand l'appareil demande moins d'animations (`prefers-reduced-motion: reduce`, à la fin de `css/style.css`).
+
+## Vie privée
+
+- **Aucun service extérieur** n'est contacté pendant la visite : la police Nunito est dans `site/polices/` (au lieu de Google Fonts, qui voyait l'adresse IP de chaque visiteur·euse).
+- `<meta name="referrer" content="no-referrer">` sur toutes les pages : un site ouvert depuis Prisme (Instagram, une association, MétéoSuisse avec la sortie rapide) ne sait pas que la personne venait de Prisme.
+- Les vrais mots de passe du serveur vont dans `site/api/config.php`, ignoré par git ; le dépôt public n'a que le modèle `config.exemple.php`.
 
 ## Sources des icônes
 

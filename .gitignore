@@ -1,3 +1,10 @@
 # Fichiers sources Procreate : trop lourds pour GitHub (jusqu’à 50 Mo chacun)
 # et ce sont des fichiers de travail, pas des images du site.
 *.procreate
+
+# Vrais réglages du serveur (mots de passe de la base et de la boîte mail) : jamais sur GitHub.
+# Le modèle publié est site/api/config.exemple.php.
+Lgbt encyclopédie/site/api/config.php
+
+# Fichiers que macOS crée tout seul (ils listent le contenu des dossiers)
+.DS_Store

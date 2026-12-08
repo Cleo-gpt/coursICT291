@@ -1,6 +1,7 @@
 <?php
-// Réglages du serveur. Valeurs par défaut de MAMP sur Mac.
-// Sur l'hébergement, remplace-les par celles de ton hébergeur.
+// MODÈLE de réglages, publié sur GitHub : n'y mets JAMAIS de vrai mot de passe.
+// Pour tes vrais réglages : copie ce fichier en « config.php » (ignoré par git) et modifie la copie.
+// Sans config.php, compte.php utilise ce modèle (valeurs par défaut de MAMP sur Mac).
 
 return [
     // Base de données (MAMP : port 8889, utilisateur root, mot de passe root)
