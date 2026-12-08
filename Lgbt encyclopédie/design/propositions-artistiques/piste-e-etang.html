@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piste E · L'Étang — Prisme</title>
+<link rel="stylesheet" href="polices.css">
+<style>
+/* Piste E · L'Étang : l'univers des carpes koï de La lanterne de Yuna.
+   Eau de nuit, nénuphars, ronds dans l'eau. Titres Fraunces (italique), textes Nunito. */
+:root {
+  --eau-nuit: #0b1830;
+  --eau: #12294a;
+  --eau-claire: #1d4466;
+  --creme: #f6efe3;          /* 15.6:1 sur --eau-nuit */
+  --creme-doux: #c9d3e0;     /* 10.4:1 */
+  --nenuphar: #93d35f;       /* 10.5:1 sur --eau-nuit */
+  --nenuphar-fonce: #2f6b2a;
+  --koi: #ff8a4c;            /* 7.6:1 */
+  --rose: #f6a8cf;
+  --violet: #b9a2ff;
+  --titre: "Fraunces", Georgia, serif;
+  --texte: "Nunito", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+body {
+  font-family: var(--texte);
+  color: var(--creme);
+  background:
+    radial-gradient(60% 40% at 85% 8%, rgba(185, 162, 255, 0.22), transparent 70%),
+    radial-gradient(70% 35% at 10% 45%, rgba(46, 160, 170, 0.18), transparent 70%),
+    radial-gradient(50% 30% at 90% 85%, rgba(246, 168, 207, 0.14), transparent 70%),
+    linear-gradient(180deg, var(--eau-nuit), var(--eau) 55%, var(--eau-nuit));
+  min-height: 100vh;
+  line-height: 1.5;
+}
+.page { max-width: 440px; margin: 0 auto; padding: 0 20px 110px; position: relative; overflow: hidden; }
+
+/* Reflets de lumière dans l'eau (caustiques) */
+.page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-radial-gradient(circle at 30% 20%, transparent 0 38px, rgba(255, 255, 255, 0.025) 39px 41px, transparent 42px 80px);
+  pointer-events: none;
+}
+
+header { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; position: relative; }
+.logo { display: flex; align-items: center; gap: 10px; font: italic 700 1.6rem var(--titre); letter-spacing: -0.01em; }
+.logo svg { width: 34px; height: 34px; }
+.actions { display: flex; gap: 8px; align-items: center; }
+.langue { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border: 1px solid rgba(246, 239, 227, 0.35); border-radius: 999px; font-weight: 800; font-size: 0.8rem; }
+.langue i { width: 16px; height: 16px; border-radius: 50%; background: linear-gradient(90deg, #002654 33%, #fff 33% 66%, #ce1126 66%); }
+.connexion { padding: 9px 14px; border-radius: 999px; background: var(--creme); color: var(--eau-nuit); font-weight: 800; font-size: 0.8rem; }
+
+/* Hero : l'illustration du jour dans une forme de galet, avec des ronds dans l'eau */
+.hero { position: relative; padding-top: 10px; }
+.surtitre { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--nenuphar); }
+h1 { font: italic 600 2.35rem/1.05 var(--titre); letter-spacing: -0.02em; margin: 10px 0 14px; }
+h1 em { font-style: normal; color: var(--rose); }
+.intro { color: var(--creme-doux); font-size: 1rem; max-width: 34ch; }
+
+.bassin { position: relative; margin: 34px 0 18px; }
+.ronds { position: absolute; inset: -40px -60px; width: calc(100% + 120px); height: calc(100% + 80px); pointer-events: none; }
+.galet {
+  position: relative;
+  border-radius: 58% 42% 52% 48% / 46% 54% 46% 54%;
+  overflow: hidden;
+  aspect-ratio: 1;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45), 0 0 0 6px rgba(147, 211, 95, 0.15);
+}
+.galet img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.feuille { position: absolute; width: 110px; right: -24px; bottom: -18px; transform: rotate(-18deg); filter: drop-shadow(0 10px 14px rgba(0,0,0,.4)); }
+.legende { display: flex; justify-content: space-between; align-items: baseline; margin-top: 18px; gap: 10px; }
+.legende strong { font: italic 600 1.35rem var(--titre); }
+.legende span { font-size: 0.8rem; color: var(--creme-doux); }
+.legende a { color: var(--nenuphar); font-weight: 700; }
+
+.boutons { display: flex; gap: 10px; margin-top: 18px; }
+.btn { flex: 1; text-align: center; padding: 14px 16px; border-radius: 999px; font-weight: 800; font-size: 0.95rem; }
+.btn-plein { background: var(--nenuphar); color: #0b1830; }
+.btn-ligne { border: 1.5px solid rgba(246, 239, 227, 0.5); }
+
+/* Calendrier : chaque jour est un nénuphar */
+h2 { font: italic 600 1.6rem var(--titre); margin: 46px 0 6px; }
+.sous { color: var(--creme-doux); font-size: 0.85rem; margin-bottom: 16px; }
+.nenuphars { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px 10px; }
+.jour { position: relative; aspect-ratio: 1; }
+.jour .pad {
+  position: absolute; inset: 0; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle at 35% 30%, #5ea844, var(--nenuphar-fonce));
+  /* l'encoche du nénuphar */
+  -webkit-mask: conic-gradient(from 140deg, transparent 0 28deg, #000 28deg);
+          mask: conic-gradient(from 140deg, transparent 0 28deg, #000 28deg);
+}
+.jour img { width: 100%; height: 100%; object-fit: cover; }
+.jour b { position: absolute; left: -2px; bottom: -4px; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px; background: var(--creme); color: var(--eau-nuit); font-size: 0.75rem; display: grid; place-items: center; }
+.jour.aujourdhui .pad { box-shadow: 0 0 0 3px var(--koi); }
+.jour.vide .pad { background: radial-gradient(circle at 35% 30%, rgba(147,211,95,.35), rgba(47,107,42,.35)); }
+
+/* Manifs : des galets */
+.manifs { display: grid; gap: 14px; }
+.manif { display: flex; gap: 14px; align-items: center; padding: 14px; border-radius: 28px 22px 30px 20px; background: rgba(246, 239, 227, 0.06); border: 1px solid rgba(246, 239, 227, 0.12); }
+.date { flex-shrink: 0; width: 62px; height: 62px; border-radius: 50%; background: var(--koi); color: #2a1206; display: grid; place-items: center; text-align: center; line-height: 1; }
+.date b { font: 700 1.4rem var(--titre); display: block; }
+.date small { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; }
+.manif h3 { font: 600 1.05rem var(--texte); }
+.manif p { font-size: 0.82rem; color: var(--creme-doux); }
+.manif:nth-child(2) .date { background: var(--rose); color: #3a0f25; }
+.manif:nth-child(3) .date { background: var(--violet); color: #1c1040; }
+
+.ecoute { margin-top: 40px; padding: 22px; border-radius: 34px 26px 38px 24px; background: linear-gradient(135deg, rgba(185,162,255,.22), rgba(246,168,207,.14)); }
+.ecoute h3 { font: italic 600 1.35rem var(--titre); }
+.ecoute p { color: var(--creme-doux); font-size: 0.9rem; margin: 6px 0 14px; }
+
+nav.onglets { position: fixed; left: 50%; transform: translateX(-50%); bottom: 14px; width: min(410px, calc(100% - 24px)); display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px; border-radius: 999px; background: rgba(11, 24, 48, 0.8); backdrop-filter: blur(14px); border: 1px solid rgba(246,239,227,.15); }
+nav.onglets a { display: grid; justify-items: center; gap: 2px; font-size: 0.68rem; font-weight: 700; color: var(--creme-doux); padding: 6px 0; border-radius: 999px; }
+nav.onglets a.actif { background: var(--nenuphar); color: var(--eau-nuit); }
+nav.onglets svg { width: 20px; height: 20px; }
+a { color: inherit; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#93d35f" stroke-width="2"/><path d="M11 22c4-8 14-10 19-4-5 1-7 4-8 9-3-3-7-4-11-5z" fill="#ff8a4c"/><circle cx="26" cy="18" r="1.4" fill="#0b1830"/></svg>
+      Prisme
+    </div>
+    <div class="actions"><span class="langue"><i></i>FR ▾</span><span class="connexion">Se connecter</span></div>
+  </header>
+
+  <section class="hero">
+    <p class="surtitre">Print du jour · mar 8 décembre</p>
+    <h1>Une illustration par jour, <em>tout le mois</em> des fiertés.</h1>
+    <p class="intro">Chaque date ouvre un print, avec son mot, son histoire et le nom de l'artiste.</p>
+
+    <div class="bassin">
+      <svg class="ronds" viewBox="0 0 500 500" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="none" stroke="#f6efe3" stroke-opacity=".12">
+          <ellipse cx="250" cy="250" rx="235" ry="235"/><ellipse cx="250" cy="250" rx="210" ry="212" stroke-opacity=".08"/><ellipse cx="250" cy="250" rx="185" ry="188" stroke-opacity=".05"/>
+        </g>
+      </svg>
+      <div class="galet"><img src="../../site/images/prints/08-demisexuel.jpg" alt="Deux carpes koï aux couleurs du drapeau demisexuel autour d'une fleur violette."></div>
+      <svg class="feuille" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4a46 46 0 1 0 46 46H50z" fill="#93d35f"/><path d="M50 50 20 20M50 50 12 54M50 50 30 86M50 50 70 90" stroke="#2f6b2a" stroke-width="2"/></svg>
+    </div>
+    <div class="legende"><strong>Demisexuel·le</strong><span>Illustration · <a href="#">La lanterne de Yuna</a></span></div>
+    <div class="boutons"><a class="btn btn-plein" href="#">Ouvrir le print</a><a class="btn btn-ligne" href="#">La collection</a></div>
+  </section>
+
+  <h2>Juin, jour après jour</h2>
+  <p class="sous">30 nénuphars, 30 mots. Touche-en un pour plonger.</p>
+  <div class="nenuphars">
+    <a class="jour" href="#"><span class="pad"><img src="../../site/images/prints/01-gay.jpg" alt=""></span><b>1</b></a>
+    <a class="jour" href="#"><span class="pad"><img src="../../site/images/prints/02-lesbienne.jpg" alt=""></span><b>2</b></a>
+    <a class="jour" href="#"><span class="pad"><img src="../../site/images/prints/03-bisexuel.jpg" alt=""></span><b>3</b></a>
+    <a class="jour" href="#"><span class="pad"><img src="../../site/images/prints/04-polysexuel.jpg" alt=""></span><b>4</b></a>
+    <a class="jour" href="#"><span class="pad"><img src="../../site/images/prints/05-pansexuel.jpg" alt=""></span><b>5</b></a>
+    <a class="jour" href="#"><span class="pad"><img src="../../site/images/prints/06-omnisexuel.jpg" alt=""></span><b>6</b></a>
+    <a class="jour" href="#"><span class="pad"><img src="../../site/images/prints/07-skoliosexuel.jpg" alt=""></span><b>7</b></a>
+    <a class="jour aujourdhui" href="#"><span class="pad"><img src="../../site/images/prints/08-demisexuel.jpg" alt=""></span><b>8</b></a>
+    <a class="jour vide" href="#"><span class="pad"></span><b>9</b></a>
+    <a class="jour vide" href="#"><span class="pad"></span><b>10</b></a>
+  </div>
+
+  <h2>À venir près de toi</h2>
+  <p class="sous">Les prochaines marches et fêtes en Suisse.</p>
+  <div class="manifs">
+    <a class="manif" href="#"><span class="date"><span><b>16</b><small>janv.</small></span></span><span><h3>Arosa Gay Ski Week</h3><p>Fête · Station d'Arosa</p></span></a>
+    <a class="manif" href="#"><span class="date"><span><b>24</b><small>avril</small></span></span><span><h3>Mini.Pride Lichtensteig</h3><p>Marche · Lichtensteig</p></span></a>
+    <a class="manif" href="#"><span class="date"><span><b>29</b><small>mai</small></span></span><span><h3>Gay Pride de Lugano</h3><p>Marche · Lugano</p></span></a>
+  </div>
+
+  <div class="ecoute">
+    <h3>Besoin de parler ?</h3>
+    <p>Lignes d'écoute et associations, 24h/24, sans jugement.</p>
+    <a class="btn btn-ligne" href="#" style="display:inline-block">Voir les contacts</a>
+  </div>
+</div>
+
+<nav class="onglets" aria-label="Navigation mobile">
+  <a class="actif" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendrier</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="15" cy="9" r="2"/><path d="m3 16 5-4 9 7"/></svg>Prints</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Dico</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Voyager</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Moi</a>
+</nav>
+</body>
+</html>

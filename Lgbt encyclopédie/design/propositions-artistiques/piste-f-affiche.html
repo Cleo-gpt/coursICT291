@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piste F · Affiche de marche — Prisme</title>
+<link rel="stylesheet" href="polices.css">
+<style>
+/* Piste F · Affiche de marche : l'esprit des affiches militantes imprimées en risographie.
+   Papier, encres fluo qui se superposent, trames, ruban adhésif, autocollants.
+   Titres Bricolage Grotesque (étroite, très grasse), textes Nunito. */
+:root {
+  --papier: #f4ecdd;
+  --encre: #1c1a33;          /* 15.1:1 sur le papier */
+  --rose: #ff3fa4;           /* rose fluo riso */
+  --bleu: #0a6fd1;           /* bleu riso, 4.9:1 sur le papier */
+  --jaune: #ffe14a;
+  --vert: #00a86b;
+  --titre: "Bricolage Grotesque", Impact, sans-serif;
+  --texte: "Nunito", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html { overflow-x: hidden; }
+body {
+  font-family: var(--texte);
+  color: var(--encre);
+  background-color: var(--papier);
+  overflow-x: clip;
+  /* grain du papier */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  line-height: 1.5;
+}
+.page { max-width: 440px; margin: 0 auto; padding: 0 18px 110px; overflow: hidden; }
+
+/* Bandeau arc-en-ciel imprimé, légèrement de travers */
+.bandeau { height: 12px; margin: 0 -30px; background: linear-gradient(90deg, #e40303 0 16.6%, #ff8c00 0 33.3%, #ffed00 0 50%, #008026 0 66.6%, #004dff 0 83.3%, #750787 0); transform: rotate(-1deg) translateY(-3px); }
+
+header { display: flex; align-items: center; justify-content: space-between; padding: 14px 0 6px; }
+.logo { font: 800 1.7rem/1 var(--titre); font-stretch: 75%; text-transform: uppercase; letter-spacing: -0.01em; position: relative; }
+.logo::after { content: ""; position: absolute; left: -4px; right: -6px; bottom: 2px; height: 9px; background: var(--jaune); z-index: -1; transform: rotate(-2deg); }
+.actions { display: flex; gap: 8px; align-items: center; }
+.langue { display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px; border: 2px solid var(--encre); border-radius: 6px; font-weight: 900; font-size: 0.78rem; }
+.langue i { width: 16px; height: 16px; border-radius: 50%; background: linear-gradient(90deg, #002654 33%, #fff 33% 66%, #ce1126 66%); outline: 1.5px solid var(--encre); }
+.connexion { padding: 8px 12px; background: var(--encre); color: var(--papier); font-weight: 900; font-size: 0.78rem; border-radius: 6px; box-shadow: 3px 3px 0 var(--rose); }
+
+/* Titre d'affiche : deux encres qui se superposent (surimpression) */
+.hero { position: relative; padding-top: 18px; }
+.tampon { display: inline-block; padding: 4px 10px; border: 2px solid var(--bleu); color: var(--bleu); font-weight: 900; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; transform: rotate(-2deg); }
+h1 {
+  font: 800 3.4rem/0.88 var(--titre);
+  font-stretch: 75%;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin: 14px 0 12px;
+  color: var(--encre);
+  text-shadow: 3px 2px 0 rgba(255, 63, 164, 0.75);
+}
+h1 .fluo { color: var(--rose); text-shadow: 3px 2px 0 rgba(10, 111, 209, 0.6); }
+.intro { font-size: 1rem; font-weight: 600; max-width: 32ch; }
+
+/* L'illustration collée au scotch, avec une trame en coin */
+.affiche { position: relative; margin: 30px 6px 10px; transform: rotate(1.5deg); }
+.affiche img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border: 8px solid #fff; box-shadow: 0 2px 0 rgba(0,0,0,.08), 6px 8px 0 var(--bleu); }
+.scotch { position: absolute; width: 90px; height: 28px; background: rgba(255, 225, 74, 0.75); top: -12px; }
+.scotch.g { left: -16px; transform: rotate(-28deg); }
+.scotch.d { right: -16px; transform: rotate(24deg); }
+.trame { position: absolute; right: -14px; bottom: 50px; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(var(--rose) 28%, transparent 30%) 0 0 / 9px 9px; mix-blend-mode: multiply; opacity: 0.85; }
+.autocollant { position: absolute; left: -10px; bottom: -18px; width: 104px; height: 104px; border-radius: 50%; background: var(--jaune); display: grid; place-items: center; text-align: center; font: 800 0.95rem/0.95 var(--titre); font-stretch: 75%; text-transform: uppercase; transform: rotate(-12deg); box-shadow: 2px 3px 0 var(--encre); border: 2px solid var(--encre); }
+.legende { margin: 34px 0 0; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.legende strong { font: 800 1.5rem var(--titre); font-stretch: 75%; text-transform: uppercase; }
+.legende span { font-size: 0.8rem; font-weight: 700; }
+.legende a { color: var(--bleu); text-decoration: underline wavy var(--rose); text-underline-offset: 4px; }
+
+.boutons { display: flex; gap: 12px; margin-top: 16px; }
+.btn { flex: 1; text-align: center; padding: 13px 14px; font-weight: 900; font-size: 0.95rem; border: 2.5px solid var(--encre); border-radius: 8px; }
+.btn-plein { background: var(--rose); color: var(--encre); box-shadow: 4px 4px 0 var(--encre); }
+.btn-ligne { background: #fff; box-shadow: 4px 4px 0 var(--bleu); }
+
+/* Calendrier : des tickets détachables */
+h2 { font: 800 2.1rem/0.95 var(--titre); font-stretch: 75%; text-transform: uppercase; margin: 50px 0 6px; }
+h2 span { background: linear-gradient(transparent 55%, var(--jaune) 55% 90%, transparent 90%); padding: 0 4px; }
+.sous { font-weight: 600; font-size: 0.88rem; margin-bottom: 16px; }
+.tickets { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.ticket { position: relative; background: #fff; border: 2px solid var(--encre); padding: 4px 4px 0; }
+.ticket::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: 22px; border-top: 2px dashed var(--encre); opacity: 0.4; }
+.ticket img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.ticket .vide { aspect-ratio: 1; background: repeating-linear-gradient(45deg, #eee3cd 0 4px, #fff 4px 8px); }
+.ticket b { display: block; text-align: center; font: 800 0.95rem/22px var(--titre); }
+.ticket.aujourdhui { background: var(--jaune); transform: rotate(-4deg) translateY(-3px); box-shadow: 3px 3px 0 var(--rose); }
+
+/* Manifs : des affichettes collées */
+.manifs { display: grid; gap: 16px; }
+.manif { display: flex; align-items: stretch; background: #fff; border: 2.5px solid var(--encre); box-shadow: 5px 5px 0 var(--encre); }
+.manif:nth-child(1) { transform: rotate(-1deg); }
+.manif:nth-child(2) { transform: rotate(0.8deg); }
+.manif:nth-child(3) { transform: rotate(-0.5deg); }
+.date { flex-shrink: 0; width: 78px; display: grid; place-items: center; text-align: center; background: var(--bleu); color: #fff; border-right: 2.5px solid var(--encre); line-height: 0.9; }
+.manif:nth-child(2) .date { background: var(--rose); color: var(--encre); }
+.manif:nth-child(3) .date { background: var(--vert); color: var(--encre); }
+.date b { font: 800 2rem var(--titre); display: block; }
+.date small { font-weight: 900; font-size: 0.72rem; text-transform: uppercase; }
+.manif div { padding: 12px 14px; }
+.manif h3 { font: 800 1.15rem/1.05 var(--titre); text-transform: uppercase; font-stretch: 80%; }
+.manif p { font-size: 0.82rem; font-weight: 600; margin-top: 4px; }
+
+.ecoute { margin-top: 44px; padding: 20px; background: var(--encre); color: var(--papier); position: relative; transform: rotate(-0.6deg); }
+.ecoute h3 { font: 800 1.8rem/0.95 var(--titre); font-stretch: 75%; text-transform: uppercase; color: var(--jaune); }
+.ecoute p { margin: 8px 0 14px; font-weight: 600; font-size: 0.92rem; }
+.ecoute .btn { display: inline-block; background: var(--papier); color: var(--encre); border-color: var(--papier); box-shadow: 4px 4px 0 var(--rose); }
+
+nav.onglets { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: min(440px, 100%); display: grid; grid-template-columns: repeat(5, 1fr); background: var(--papier); border-top: 3px solid var(--encre); padding: 6px 4px 10px; }
+nav.onglets a { display: grid; justify-items: center; gap: 2px; font-size: 0.68rem; font-weight: 900; text-transform: uppercase; padding: 6px 0; }
+nav.onglets a.actif { background: var(--jaune); border: 2px solid var(--encre); box-shadow: 2px 2px 0 var(--encre); }
+nav.onglets svg { width: 20px; height: 20px; }
+a { color: inherit; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="bandeau"></div>
+<div class="page">
+  <header>
+    <div class="logo">Prisme</div>
+    <div class="actions"><span class="langue"><i></i>FR ▾</span><span class="connexion">Se connecter</span></div>
+  </header>
+
+  <section class="hero">
+    <span class="tampon">Print du jour · mar 8 décembre</span>
+    <h1>Une image par jour, <span class="fluo">tout le mois des fiertés</span></h1>
+    <p class="intro">Chaque date ouvre un print : un mot, son histoire et l'artiste qui l'a dessiné.</p>
+
+    <div class="affiche">
+      <span class="scotch g"></span><span class="scotch d"></span>
+      <img src="../../site/images/prints/08-demisexuel.jpg" alt="Deux carpes koï aux couleurs du drapeau demisexuel autour d'une fleur violette.">
+      <span class="trame"></span>
+      <span class="autocollant">Fier·es<br>et visibles</span>
+    </div>
+    <div class="legende"><strong>Demisexuel·le</strong><span>Illustration · <a href="#">La lanterne de Yuna</a></span></div>
+    <div class="boutons"><a class="btn btn-plein" href="#">Ouvrir le print</a><a class="btn btn-ligne" href="#">La collection</a></div>
+  </section>
+
+  <h2><span>Juin 2026</span></h2>
+  <p class="sous">Un ticket par jour. Détache celui que tu veux.</p>
+  <div class="tickets">
+    <a class="ticket" href="#"><img src="../../site/images/prints/01-gay.jpg" alt=""><b>1</b></a>
+    <a class="ticket" href="#"><img src="../../site/images/prints/02-lesbienne.jpg" alt=""><b>2</b></a>
+    <a class="ticket" href="#"><img src="../../site/images/prints/03-bisexuel.jpg" alt=""><b>3</b></a>
+    <a class="ticket" href="#"><img src="../../site/images/prints/04-polysexuel.jpg" alt=""><b>4</b></a>
+    <a class="ticket" href="#"><img src="../../site/images/prints/05-pansexuel.jpg" alt=""><b>5</b></a>
+    <a class="ticket" href="#"><img src="../../site/images/prints/06-omnisexuel.jpg" alt=""><b>6</b></a>
+    <a class="ticket" href="#"><img src="../../site/images/prints/07-skoliosexuel.jpg" alt=""><b>7</b></a>
+    <a class="ticket aujourdhui" href="#"><img src="../../site/images/prints/08-demisexuel.jpg" alt=""><b>8</b></a>
+    <a class="ticket" href="#"><div class="vide"></div><b>9</b></a>
+    <a class="ticket" href="#"><div class="vide"></div><b>10</b></a>
+  </div>
+
+  <h2><span>On marche ensemble</span></h2>
+  <p class="sous">Les prochaines manifs en Suisse.</p>
+  <div class="manifs">
+    <a class="manif" href="#"><span class="date"><span><b>16</b><small>janv.</small></span></span><div><h3>Arosa Gay Ski Week</h3><p>Fête · Station d'Arosa</p></div></a>
+    <a class="manif" href="#"><span class="date"><span><b>24</b><small>avril</small></span></span><div><h3>Mini.Pride Lichtensteig</h3><p>Marche · Lichtensteig</p></div></a>
+    <a class="manif" href="#"><span class="date"><span><b>29</b><small>mai</small></span></span><div><h3>Gay Pride de Lugano</h3><p>Marche · Lugano</p></div></a>
+  </div>
+
+  <div class="ecoute">
+    <h3>Besoin de parler ?</h3>
+    <p>Lignes d'écoute et associations, 24h/24, sans jugement.</p>
+    <a class="btn" href="#">Voir les contacts</a>
+  </div>
+</div>
+
+<nav class="onglets" aria-label="Navigation mobile">
+  <a class="actif" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="15" cy="9" r="2"/><path d="m3 16 5-4 9 7"/></svg>Prints</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Dico</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Voyager</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Moi</a>
+</nav>
+</body>
+</html>

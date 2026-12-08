@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piste H · Coulure — Prisme</title>
+<link rel="stylesheet" href="polices.css">
+<style>
+/* Piste H · Coulure : un pot de peinture renversé en haut de la page.
+   La peinture arc-en-ciel coule tout le long du site, jusqu'en bas, sur un mur de plâtre blanc.
+   Titres Bricolage Grotesque, textes Nunito. Le violet de Prisme reste la couleur des boutons. */
+:root {
+  --platre: #eef1f7;
+  --encre: #1f1b3a;          /* 14.9:1 sur le plâtre */
+  --gris: #4f4a68;           /* 7.9:1 */
+  --violet: #6b3fd4;         /* 6.4:1 avec du blanc */
+  --rouge: #e8364f; --orange: #f3812b; --jaune: #f7d23a; --vert: #39b56a; --bleu: #2f6fd6; --mauve: #8e44c2;
+  --titre: "Bricolage Grotesque", system-ui, sans-serif;
+  --texte: "Nunito", system-ui, sans-serif;
+  --coulure: 84px;           /* place laissée à gauche pour la peinture */
+  --b1: var(--rouge); --b2: var(--orange); --b3: var(--jaune); --b4: var(--vert); --b5: var(--bleu); --b6: var(--mauve);
+}
+
+/* Version nuit : fond noir et ruban pastel (comme la référence) */
+body.nuit {
+  --platre: #0b0910; --encre: #f6f3ff; --gris: #bcb6d0; --violet: #c9b2ff;
+  --b1: #ffa3b8; --b2: #ffc09a; --b3: #fde9a8; --b4: #b6f5cf; --b5: #a4eff2; --b6: #dcc4fb;
+}
+body.nuit::before { display: none; }
+body.nuit h1 span { background-image: linear-gradient(90deg, var(--b1), var(--b2), var(--b3), var(--b4), var(--b5), var(--b6)); }
+body.nuit .langue, body.nuit .manif, body.nuit .btn-ligne { background: #1a1724; box-shadow: none; }
+body.nuit .connexion, body.nuit .btn-plein, body.nuit nav.onglets a.actif { background: var(--violet); color: #1a1030; box-shadow: none; }
+body.nuit .tableau img { border-color: #1a1724; }
+body.nuit .jour b { background: #f6f3ff; color: #0b0910; }
+body.nuit .jour .vide { background: #1a1724; }
+body.nuit .manif .date { color: #1a1030; }
+body.nuit .manif:nth-child(1) .date { background: var(--b5); } body.nuit .manif:nth-child(2) .date { background: var(--b1); } body.nuit .manif:nth-child(3) .date { background: var(--b4); }
+body.nuit .ecoute { background: #1a1724; }
+body.nuit .ecoute .btn { background: #f6f3ff; color: #0b0910; box-shadow: 0 6px 0 var(--b6); }
+body.nuit nav.onglets { background: rgba(26, 23, 36, .9); }
+* { box-sizing: border-box; margin: 0; }
+html { overflow-x: hidden; }
+body { font-family: var(--texte); color: var(--encre); background: var(--platre); line-height: 1.5; }
+
+/* Le mur : du plâtre passé à la spatule (relief calculé par le navigateur) */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; opacity: 0.55;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .018' numOctaves='4' seed='7'/%3E%3CfeDiffuseLighting lighting-color='%23ffffff' surfaceScale='4'%3E%3CfeDistantLight azimuth='225' elevation='50'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+.page { position: relative; max-width: 440px; margin: 0 auto; padding: 0 20px 120px var(--coulure); overflow: hidden; }
+svg.coulure { position: absolute; left: 0; top: 0; width: 80px; pointer-events: none; }
+svg.pot { position: absolute; left: -18px; top: 52px; width: 140px; height: 140px; pointer-events: none; filter: drop-shadow(4px 10px 10px rgba(31,27,58,.18)); }
+
+header { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 16px 0; margin-left: calc(20px - var(--coulure)); }
+.logo { display: flex; align-items: center; gap: 8px; font: 800 1.55rem var(--titre); letter-spacing: -0.02em; }
+.logo i { width: 26px; height: 26px; border-radius: 50%; background: conic-gradient(var(--rouge), var(--orange), var(--jaune), var(--vert), var(--bleu), var(--mauve), var(--rouge)); box-shadow: inset -3px -3px 0 rgba(0,0,0,.12); }
+.actions { display: flex; gap: 8px; align-items: center; }
+.langue { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 999px; background: #fff; box-shadow: 0 1px 4px rgba(31,27,58,.12); font-weight: 800; font-size: 0.78rem; white-space: nowrap; }
+.langue i { width: 16px; height: 16px; border-radius: 50%; background: linear-gradient(90deg, #002654 33%, #fff 33% 66%, #ce1126 66%); }
+.connexion { padding: 9px 14px; border-radius: 999px; background: var(--violet); color: #fff; font-weight: 800; font-size: 0.8rem; white-space: nowrap; }
+
+.hero { position: relative; z-index: 1; }
+.place-pot { float: left; width: 44px; height: 118px; }
+.surtitre { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--violet); padding-top: 14px; }
+h1 { font: 800 2.3rem/1 var(--titre); letter-spacing: -0.03em; margin: 8px 0 14px; }
+h1 span { background: linear-gradient(90deg, var(--rouge), var(--orange), var(--jaune) 45%, var(--vert), var(--bleu), var(--mauve)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.intro { clear: left; color: var(--gris); font-weight: 600; }
+
+.tableau { position: relative; margin: 28px 0 14px; }
+.tableau img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 22px; border: 7px solid #fff; box-shadow: 0 18px 40px rgba(31,27,58,.22); transform: rotate(-1.5deg); }
+.tableau svg { position: absolute; right: -14px; top: -16px; width: 70px; }
+.legende { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.legende strong { font: 800 1.3rem var(--titre); }
+.legende span { font-size: 0.8rem; color: var(--gris); }
+.legende a { color: var(--violet); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+
+.boutons { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+.btn { flex: 1; text-align: center; padding: 13px 14px; border-radius: 999px; font-weight: 800; font-size: 0.92rem; white-space: nowrap; }
+.btn-plein { background: var(--violet); color: #fff; box-shadow: 0 6px 0 #4a2a9a; }
+.btn-ligne { background: #fff; box-shadow: 0 6px 0 rgba(31,27,58,.15); }
+
+h2 { font: 800 1.75rem/1.05 var(--titre); letter-spacing: -0.02em; margin: 54px 0 6px; }
+.sous { color: var(--gris); font-size: 0.86rem; font-weight: 600; margin-bottom: 16px; }
+
+/* Calendrier : des échantillons de peinture, chacun avec sa petite coulure */
+.echantillons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px 10px; }
+.jour { position: relative; }
+.jour img, .jour .vide { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; background: #fff; }
+.jour::after { content: ""; position: absolute; left: 30%; top: calc(100% - 6px); width: 10px; height: 18px; border-radius: 0 0 6px 6px; background: var(--c); }
+.jour:nth-child(6n+1) { --c: var(--b1); } .jour:nth-child(6n+2) { --c: var(--b2); } .jour:nth-child(6n+3) { --c: var(--b3); }
+.jour:nth-child(6n+4) { --c: var(--b4); } .jour:nth-child(6n+5) { --c: var(--b5); } .jour:nth-child(6n) { --c: var(--b6); }
+.jour:nth-child(odd)::after { left: 58%; height: 26px; }
+.jour img { box-shadow: 0 0 0 4px var(--c); }
+.jour .vide { box-shadow: 0 0 0 4px var(--c); background: repeating-linear-gradient(135deg, #fff 0 6px, #f1f1f6 6px 12px); }
+.jour b { position: absolute; right: -6px; top: -8px; width: 26px; height: 26px; border-radius: 50%; background: var(--encre); color: #fff; font-size: 0.75rem; display: grid; place-items: center; }
+.jour.aujourdhui b { background: var(--violet); }
+
+/* Manifs : cartes blanches, la date dans une tache de peinture */
+.manifs { display: grid; gap: 14px; }
+.manif { display: flex; gap: 14px; align-items: center; padding: 12px; border-radius: 20px; background: #fff; box-shadow: 0 6px 18px rgba(31,27,58,.08); }
+.date { flex-shrink: 0; width: 60px; height: 60px; display: grid; place-items: center; text-align: center; line-height: 1; color: #fff; border-radius: 46% 54% 42% 58% / 55% 45% 55% 45%; }
+.manif:nth-child(1) .date { background: var(--bleu); }
+.manif:nth-child(2) .date { background: var(--rouge); }
+.manif:nth-child(3) .date { background: var(--vert); color: var(--encre); }
+.date b { display: block; font: 800 1.45rem var(--titre); }
+.date small { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; }
+.manif h3 { font: 800 1rem var(--texte); }
+.manif p { color: var(--gris); font-size: 0.8rem; }
+
+.ecoute { margin-top: 44px; padding: 22px; border-radius: 26px; background: var(--encre); color: #fff; }
+.ecoute h3 { font: 800 1.45rem var(--titre); }
+.ecoute p { color: #d6d2ea; margin: 6px 0 14px; font-size: 0.9rem; }
+.ecoute .btn { display: inline-block; background: #fff; color: var(--encre); box-shadow: 0 6px 0 var(--mauve); }
+
+nav.onglets { position: fixed; left: 50%; transform: translateX(-50%); bottom: 12px; z-index: 3; width: min(410px, calc(100% - 24px)); display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px; border-radius: 999px; background: rgba(255,255,255,.92); backdrop-filter: blur(12px); box-shadow: 0 8px 30px rgba(31,27,58,.18); }
+nav.onglets a { display: grid; justify-items: center; gap: 2px; font-size: 0.68rem; font-weight: 800; color: var(--gris); padding: 6px 0; border-radius: 999px; }
+nav.onglets a.actif { background: var(--violet); color: #fff; }
+nav.onglets svg { width: 20px; height: 20px; }
+a { color: inherit; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="page" id="page">
+  <svg class="coulure" id="coulure" aria-hidden="true"></svg>
+
+  <!-- Le pot renversé : dessiné debout, puis tourné pour verser vers le bas -->
+  <svg class="pot" viewBox="0 0 140 140" aria-hidden="true">
+    <defs>
+      <clipPath id="corps"><rect x="40" y="50" width="60" height="66" rx="3"/></clipPath>
+    </defs>
+    <g transform="rotate(-140 70 70)">
+      <path d="M40 54C38 4 102 4 100 54" fill="none" stroke="#c9ccd8" stroke-width="2.5"/>
+      <rect x="40" y="50" width="60" height="66" rx="3" fill="#fbfbfd"/>
+      <g clip-path="url(#corps)">
+        <rect x="40" y="70" width="60" height="7" style="fill:var(--b1)"/><rect x="40" y="77" width="60" height="7" style="fill:var(--b2)"/>
+        <rect x="40" y="84" width="60" height="7" style="fill:var(--b3)"/><rect x="40" y="91" width="60" height="7" style="fill:var(--b4)"/>
+        <rect x="40" y="98" width="60" height="7" style="fill:var(--b5)"/><rect x="40" y="105" width="60" height="7" style="fill:var(--b6)"/>
+        <rect x="40" y="50" width="12" height="66" fill="#000" opacity=".06"/>
+      </g>
+      <ellipse cx="70" cy="116" rx="30" ry="8" fill="#e6e8ef"/>
+      <ellipse cx="70" cy="50" rx="30" ry="9" fill="#e9ebf2" stroke="#d7dae4" stroke-width="2"/>
+      <ellipse cx="70" cy="50" rx="25" ry="6" style="fill:var(--b4)"/>
+      <circle cx="40" cy="54" r="3" fill="none" stroke="#c9ccd8" stroke-width="2"/>
+    </g>
+  </svg>
+
+  <header>
+    <div class="logo"><i></i>Prisme</div>
+    <div class="actions"><span class="langue"><i></i>FR ▾</span><span class="connexion">Se connecter</span></div>
+  </header>
+
+  <section class="hero">
+    <div class="place-pot"></div>
+    <p class="surtitre">Print du jour · mar 8 décembre</p>
+    <h1>Une illustration par jour, <span>tout le mois des fiertés.</span></h1>
+    <p class="intro">Chaque date ouvre un print : un mot, son histoire et l'artiste qui l'a dessiné.</p>
+
+    <div class="tableau">
+      <img src="../../site/images/prints/08-demisexuel.jpg" alt="Deux carpes koï aux couleurs du drapeau demisexuel autour d'une fleur violette.">
+      <svg viewBox="0 0 70 70" aria-hidden="true"><circle cx="40" cy="30" r="16" fill="#8e44c2"/><circle cx="16" cy="16" r="6" fill="#2f6fd6"/><circle cx="58" cy="56" r="5" fill="#e8364f"/><circle cx="34" cy="26" r="4" fill="#fff" opacity=".5"/></svg>
+    </div>
+    <div class="legende"><strong>Demisexuel·le</strong><span>Illustration · <a href="#">La lanterne de Yuna</a></span></div>
+    <div class="boutons"><a class="btn btn-plein" href="#">Ouvrir le print</a><a class="btn btn-ligne" href="#">La collection</a></div>
+  </section>
+
+  <h2>Juin, une couleur par jour</h2>
+  <p class="sous">30 échantillons, 30 mots. Touche-en un.</p>
+  <div class="echantillons">
+    <a class="jour" href="#"><img src="../../site/images/prints/01-gay.jpg" alt=""><b>1</b></a>
+    <a class="jour" href="#"><img src="../../site/images/prints/02-lesbienne.jpg" alt=""><b>2</b></a>
+    <a class="jour" href="#"><img src="../../site/images/prints/03-bisexuel.jpg" alt=""><b>3</b></a>
+    <a class="jour" href="#"><img src="../../site/images/prints/04-polysexuel.jpg" alt=""><b>4</b></a>
+    <a class="jour" href="#"><img src="../../site/images/prints/05-pansexuel.jpg" alt=""><b>5</b></a>
+    <a class="jour" href="#"><img src="../../site/images/prints/06-omnisexuel.jpg" alt=""><b>6</b></a>
+    <a class="jour" href="#"><img src="../../site/images/prints/07-skoliosexuel.jpg" alt=""><b>7</b></a>
+    <a class="jour aujourdhui" href="#"><img src="../../site/images/prints/08-demisexuel.jpg" alt=""><b>8</b></a>
+  </div>
+
+  <h2>À venir près de toi</h2>
+  <p class="sous">Les prochaines marches et fêtes en Suisse.</p>
+  <div class="manifs">
+    <a class="manif" href="#"><span class="date"><span><b>16</b><small>janv.</small></span></span><span><h3>Arosa Gay Ski Week</h3><p>Fête · Station d'Arosa</p></span></a>
+    <a class="manif" href="#"><span class="date"><span><b>24</b><small>avril</small></span></span><span><h3>Mini.Pride Lichtensteig</h3><p>Marche · Lichtensteig</p></span></a>
+    <a class="manif" href="#"><span class="date"><span><b>29</b><small>mai</small></span></span><span><h3>Gay Pride de Lugano</h3><p>Marche · Lugano</p></span></a>
+  </div>
+
+  <div class="ecoute">
+    <h3>Besoin de parler ?</h3>
+    <p>Lignes d'écoute et associations, 24h/24, sans jugement.</p>
+    <a class="btn" href="#">Voir les contacts</a>
+  </div>
+</div>
+
+<nav class="onglets" aria-label="Navigation mobile">
+  <a class="actif" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendrier</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="15" cy="9" r="2"/><path d="m3 16 5-4 9 7"/></svg>Prints</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Dico</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Voyager</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Moi</a>
+</nav>
+
+<script>
+// Version nuit (fond noir, couleurs pastel) : piste-h-coulure.html?nuit
+if (location.search.includes("nuit")) document.body.classList.add("nuit");
+
+// La coulure : un ruban arc-en-ciel qui ondule du pot jusqu'en bas de la page.
+// Six bandes : la même vague décalée vers la droite à chaque couleur (rouge à gauche, violet à droite).
+// En bas, chaque bande s'arrête à une longueur différente, comme de vraies coulures, puis des gouttes tombent.
+function dessinerCoulure() {
+  const page = document.getElementById("page");
+  const svg = document.getElementById("coulure");
+  const H = page.scrollHeight;
+  const NS = "http://www.w3.org/2000/svg";
+  svg.setAttribute("viewBox", "0 0 80 " + H);
+  svg.style.height = H + "px";
+  svg.innerHTML = "";
+
+  const haut = 128;              // juste sous l'ouverture du pot
+  const bas = H - 190;           // fin de la partie commune
+  const bande = 8.6;             // largeur d'une couleur
+  const depart = 15;             // bord gauche de la première bande
+  const amplitude = 15, onde = 300;
+  const x = (y, i) => depart + bande * (i + 0.5) + amplitude * Math.sin((y - haut) * 2 * Math.PI / onde);
+  const prolonge = [44, 96, 20, 128, 64, 36]; // longueur des coulures, par couleur
+
+  function forme(balise, attributs) {
+    const el = document.createElementNS(NS, balise);
+    for (const [k, v] of Object.entries(attributs)) el.setAttribute(k, v);
+    svg.append(el);
+    return el;
+  }
+
+  for (let i = 0; i < 6; i++) {
+    const finBande = bas + prolonge[i];
+    let d = "M" + x(haut, i).toFixed(1) + " " + (haut - 18);
+    for (let y = haut; y <= finBande; y += 6) d += " L" + x(y, i).toFixed(1) + " " + y;
+    forme("path", { d, fill: "none", "stroke-width": bande + 0.6, "stroke-linecap": "round", "stroke-linejoin": "round", style: "stroke: var(--b" + (i + 1) + ")" });
+    // une goutte qui tombe sous chaque coulure
+    forme("circle", { cx: x(finBande, i).toFixed(1), cy: finBande + 22 + (i % 3) * 8, r: 3.2 + (i % 2) * 1.4, style: "fill: var(--b" + (i + 1) + ")" });
+  }
+}
+document.fonts.ready.then(dessinerCoulure);
+addEventListener("resize", dessinerCoulure);
+</script>
+</body>
+</html>
