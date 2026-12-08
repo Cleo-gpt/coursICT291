@@ -19,12 +19,12 @@ Lgbt encyclopédie/
 │   ├── etiquettes.md      Étiquettes de data.json (s10)
 │   ├── mes-cartes.md      Carte HTML ↔ étiquettes (s11)
 │   ├── css/style.css      Styles (piste D, polices Nunito)
-│   ├── css/da.css         Les autres directions artistiques, au choix (voir « Styles au choix »)
+│   ├── css/coulure.css    Le style « Coulure » posé sur style.css (voir « Style Coulure »)
 │   ├── app.js             Le seul fichier JS (à la racine, fiche s11) : comptes, cartes depuis data.json…
 │   ├── langues/           Traductions (9 langues), générées depuis serveur/traductions/interface.tsv
 │   ├── hors-ligne/        Copies .js de data.json, pays.json et de la carte, pour ouvrir le site
 │   │                      sans serveur (file://) ; refaites par serveur/hors-ligne.mjs
-│   ├── polices/           Nunito, Fraunces, Bricolage Grotesque, Syne (SIL OFL), servies par le site
+│   ├── polices/           Nunito, Bricolage Grotesque (SIL OFL), servies par le site
 │   ├── icones/            Icônes SVG (SVG Repo, voir « Sources des icônes »)
 │   ├── images/            Illustrations (prints/ = une par jour de juin, JPEG
 │   │                      d'origine en pleine qualité, à ne pas compresser)
@@ -77,19 +77,13 @@ Les trois sont coupés quand l'appareil demande moins d'animations (`prefers-red
 - `<meta name="referrer" content="no-referrer">` sur toutes les pages : un site ouvert depuis Prisme (Instagram, une association, MétéoSuisse avec la sortie rapide) ne sait pas que la personne venait de Prisme.
 - Les vrais mots de passe du serveur vont dans `site/api/config.php`, ignoré par git ; le dépôt public n'a que le modèle `config.exemple.php`.
 
-## Styles au choix
+## Style Coulure
 
-En bas de chaque page, « Style du site » propose 7 directions artistiques. Le choix reste en mémoire dans le navigateur :
+Le site porte le style **Coulure** : un pot de peinture renversé en haut à gauche, dont le ruban arc-en-ciel ondule le long de la page.
+Il part de la piste D (`design/critique.md`) et change ses couleurs, la police des titres (Bricolage Grotesque) et les arrondis dans `site/css/coulure.css` ; `app.js` dessine le pot et le ruban, qui suit la hauteur de la page.
+Sur les écrans étroits, le contenu se décale un peu vers la droite pour laisser la place au ruban. Le texte garde un contraste d'au moins 4.5:1.
 
-- **Prisme (de base)** : la piste D choisie dans `design/critique.md` ;
-- **Étang** : l'univers des carpes koï de La lanterne de Yuna (eau de nuit, nénuphars) ;
-- **Affiche** : les affiches militantes imprimées (papier, encres fluo) ;
-- **Vitrail** : la lumière décomposée par le prisme ;
-- **Coulure** et **Coulure nuit** : un pot de peinture renversé, le ruban arc-en-ciel coule le long de la page ;
-- **Nuages dorés** : nuit indigo, nuages en spirale cernés d'or.
-
-Chaque style change les couleurs, les polices et les arrondis (`site/css/da.css`) ; `app.js` dessine les décors (nuages, ruban, pot).
-Tous gardent des contrastes d'au moins 4.5:1 pour le texte. Les maquettes de départ sont dans `design/propositions-artistiques/`.
+Les autres pistes essayées (Étang, Affiche, Vitrail, Coulure nuit, Nuages dorés) restent en maquettes dans `design/propositions-artistiques/`.
 
 ## Langues
 
