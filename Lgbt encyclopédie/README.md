@@ -20,7 +20,7 @@ Lgbt encyclopédie/
 │   ├── mes-cartes.md      Carte HTML ↔ étiquettes (s11)
 │   ├── css/style.css      Styles (piste D, polices Nunito)
 │   ├── app.js             Le seul fichier JS (à la racine, fiche s11) : comptes, cartes depuis data.json…
-│   ├── langues/           Traductions DE/IT/EN, générées depuis serveur/traductions/interface.tsv
+│   ├── langues/           Traductions (9 langues), générées depuis serveur/traductions/interface.tsv
 │   ├── hors-ligne/        Copies .js de data.json, pays.json et de la carte, pour ouvrir le site
 │   │                      sans serveur (file://) ; refaites par serveur/hors-ligne.mjs
 │   ├── polices/           Police Nunito (licence SIL OFL dans OFL.txt), servie par le site
@@ -30,7 +30,7 @@ Lgbt encyclopédie/
 │   └── api/               Serveur PHP des comptes (seul compte.php est public ;
 │                          config.exemple.php = modèle, config.php = vrais réglages, pas sur GitHub)
 ├── serveur/               Mise en place MySQL : GUIDE.md + schema.sql
-│   ├── traductions/       interface.tsv (FR → DE/IT/EN) + generer.mjs qui refait site/langues/
+│   ├── traductions/       interface.tsv (FR → 9 langues) + generer.mjs qui refait site/langues/
 │   └── carte/             Scripts qui refont pays.json (ILGA World) et la carte de Voyager
 ├── design/
 │   ├── wireframes/        Wireframes (.dc.html + support.js, à garder ensemble)
@@ -76,6 +76,15 @@ Les trois sont coupés quand l'appareil demande moins d'animations (`prefers-red
 - `<meta name="referrer" content="no-referrer">` sur toutes les pages : un site ouvert depuis Prisme (Instagram, une association, MétéoSuisse avec la sortie rapide) ne sait pas que la personne venait de Prisme.
 - Les vrais mots de passe du serveur vont dans `site/api/config.php`, ignoré par git ; le dépôt public n'a que le modèle `config.exemple.php`.
 
+## Langues
+
+Le site est écrit en français et se traduit à l'affichage (menu de langue en haut de chaque page) :
+français, allemand, italien, romanche, anglais, espagnol, portugais, néerlandais, polonais et albanais.
+Seule l'interface est traduite ; les définitions du Dico, les fiches des manifs, les conseils et les noms de pays restent en français.
+
+Les traductions ont été faites avec une IA (voir le journal IA) et doivent être relues par des personnes qui parlent ces langues, en particulier le romanche.
+Pour corriger un texte : modifier `serveur/traductions/interface.tsv` (une colonne par langue), puis lancer `node serveur/traductions/generer.mjs`.
+
 ## Sources des icônes
 
 Toutes viennent de [SVG Repo](https://www.svgrepo.com), collection *Solar Linear Icons*, auteur **Solar Icons**, licence **CC Attribution** ([CC BY 4.0](https://www.svgrepo.com/page/licensing/#CC%20Attribution)) : l'auteur doit être cité.
@@ -91,7 +100,7 @@ Toutes viennent de [SVG Repo](https://www.svgrepo.com), collection *Solar Linear
 
 Modifications : `width`/`height` de 800 px retirés (la taille est donnée dans le HTML) et, pour `loupe-blanche.svg`, trait passé en blanc pour se voir sur le bouton violet.
 
-Les drapeaux du menu de langue (`site/icones/drapeaux/fr.svg`, `de.svg`, `it.svg`, `en.svg`) sont dessinés pour Prisme en SVG : les drapeaux nationaux sont libres de droits.
+Les drapeaux du menu de langue (`site/icones/drapeaux/`) sont dessinés pour Prisme en SVG, en version simplifiée : les drapeaux nationaux sont libres de droits. Le romanche n'a pas de drapeau propre : il a le drapeau suisse.
 
 Chaque icône est posée à côté d'un mot, donc `alt=""` : le lecteur d'écran lit le mot, pas l'icône deux fois.
 

@@ -59,7 +59,13 @@ const LANGUES = {
   fr: ["Français", "fr-CH"],
   de: ["Deutsch", "de-CH"],
   it: ["Italiano", "it-CH"],
-  en: ["English", "en-GB"]
+  rm: ["Rumantsch", "rm-CH"],
+  en: ["English", "en-GB"],
+  es: ["Español", "es-ES"],
+  pt: ["Português", "pt-PT"],
+  nl: ["Nederlands", "nl-NL"],
+  pl: ["Polski", "pl-PL"],
+  sq: ["Shqip", "sq-AL"]
 };
 const CLE_LANGUE = "prisme-langue";
 
@@ -80,6 +86,27 @@ function choisirLangue() {
 
 const LANGUE = choisirLangue();
 const LOCALE = LANGUES[LANGUE][1]; // pour les dates : "de-CH" → « Di., 1. Dezember »
+
+// Certains navigateurs n'ont pas les noms de jours et de mois en romanche ou en albanais :
+// ils écriraient la date en français. On les donne alors nous-mêmes (dimanche en premier).
+const DATES_DE_SECOURS = {
+  rm: { jours: ["du", "gl", "ma", "me", "gi", "ve", "so"],
+    mois: ["schaner", "favrer", "mars", "avrigl", "matg", "zercladur", "fanadur", "avust", "settember", "october", "november", "december"],
+    modele: "{j}, {n} da {m}" },
+  sq: { jours: ["Die", "Hën", "Mar", "Mër", "Enj", "Pre", "Sht"],
+    mois: ["janar", "shkurt", "mars", "prill", "maj", "qershor", "korrik", "gusht", "shtator", "tetor", "nëntor", "dhjetor"],
+    modele: "{j}, {n} {m}" }
+};
+const SECOURS_DATES = Intl.DateTimeFormat.supportedLocalesOf([LOCALE]).length === 0 ? DATES_DE_SECOURS[LANGUE] : undefined;
+
+// « mar 8 décembre », « Di., 8. Dezember », « ma, 8 da december »…
+function dateDuJour(date) {
+  if (SECOURS_DATES) {
+    return SECOURS_DATES.modele.replace("{j}", SECOURS_DATES.jours[date.getDay()])
+      .replace("{n}", date.getDate()).replace("{m}", SECOURS_DATES.mois[date.getMonth()]);
+  }
+  return date.toLocaleDateString(LOCALE, { weekday: "short", day: "numeric", month: "long" });
+}
 let traductions = {}; // "Calendrier" → "Kalender"
 let modeles = [];     // textes avec une partie variable : "Voir les {n} manifs à venir"
 
@@ -225,7 +252,7 @@ function drapeau(code) {
 
 function ajouterMenuLangue() {
   // La traduction n'est pas encore chargée ici : nom du menu dans les 4 langues
-  const nomMenu = "Langue · Sprache · Lingua · Language";
+  const nomMenu = "Langue · Sprache · Lingua · Language · Idioma · Taal · Język · Gjuha";
   document.querySelectorAll(".zone-compte").forEach(function (zone, numero) {
     const boite = creerElement("div", "choix-langue");
     boite.setAttribute("data-pas-traduire", "");
@@ -1716,7 +1743,7 @@ function afficherPrintDuJour() {
   // « Print du jour · mar 1 décembre » : la vraie date d'aujourd'hui
   const zoneDate = document.getElementById("date-print-jour");
   if (zoneDate) {
-    const date = aujourdhui.toLocaleDateString(LOCALE, { weekday: "short", day: "numeric", month: "long" });
+    const date = dateDuJour(aujourdhui);
     zoneDate.textContent = "Print du jour · " + date.replace(".", "");
   }
   const titre = PRINTS[cle]; // juste le nom : la date du jour est déjà en haut
@@ -1757,11 +1784,13 @@ let tousLesLieux = [];
 // En français, nos abréviations ; dans les autres langues, celles du navigateur (Intl)
 const MOIS = LANGUE === "fr"
   ? ["janv.", "févr.", "mars", "avril", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
+  : SECOURS_DATES ? SECOURS_DATES.mois.map(function (mois) { return mois.slice(0, 3); })
   : Array.from({ length: 12 }, function (_, i) {
     return new Intl.DateTimeFormat(LOCALE, { month: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2026, i, 15)));
   });
 const JOURS = LANGUE === "fr"
   ? ["di", "lu", "ma", "me", "je", "ve", "sa"]
+  : SECOURS_DATES ? SECOURS_DATES.jours
   : Array.from({ length: 7 }, function (_, i) { // le 1er mars 2026 est un dimanche
     return new Intl.DateTimeFormat(LOCALE, { weekday: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2026, 2, 1 + i))).replace(".", "");
   });
