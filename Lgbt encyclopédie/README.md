@@ -1,6 +1,12 @@
-# Prisme — encyclopédie LGBTQIA+ (projet ICT 291)
+# Prisme
 
-Calendrier du mois des fiertés, prints, dico, manifs et conseils voyage.
+Prisme est fait pour Emilie, 23 ans, lesbienne et très engagée : elle y trouve vite les manifs des fiertés les plus proches de chez elle, et apprend les mots des autres orientations dans le Dico.
+
+**Site en ligne :** https://cleo-gpt.github.io/coursICT291/Lgbt%20encyclop%C3%A9die/site/
+
+Calendrier du mois des fiertés, prints, dico, manifs et conseils voyage (projet ICT 291).
+
+Sur GitHub Pages, il n'y a pas de PHP : le bouton « Connexion de test » ouvre un compte de démo gardé dans le navigateur.
 
 ```
 Lgbt encyclopédie/
@@ -74,3 +80,40 @@ Toutes viennent de [SVG Repo](https://www.svgrepo.com), collection *Solar Linear
 Modifications : `width`/`height` de 800 px retirés (la taille est donnée dans le HTML) et, pour `loupe-blanche.svg`, trait passé en blanc pour se voir sur le bouton violet.
 
 Chaque icône est posée à côté d'un mot, donc `alt=""` : le lecteur d'écran lit le mot, pas l'icône deux fois.
+
+## Écarts avec la maquette
+
+La maquette est la piste D (`design/propositions/piste-d-violet-arc-en-ciel.png`).
+
+- **Maquette :** titres en police à empattements et petites étiquettes en police étroite (machine à écrire).
+  **Code :** tout le site est en Nunito (police de la piste B).
+  **Pourquoi :** Nunito est ronde et se lit mieux sur un téléphone ; la police étroite de D était difficile à lire en petit (voir `design/critique.md`).
+- **Maquette :** « Print du jour · mar 16 juin », une date écrite en dur.
+  **Code :** le print du jour suit la vraie date du jour.
+  **Pourquoi :** Emilie revient chaque jour ; une date figée affichait un jour faux dès le lendemain.
+- **Maquette :** pas de barre de recherche, et pas de grille de cartes de manifs sur l'accueil.
+  **Code :** une recherche (titre ou ville) et une grille limitée aux 6 prochaines manifs, avec un lien vers la liste complète.
+  **Pourquoi :** la recherche est demandée par la fiche s12 et sert la tâche d'Emilie (trouver une manif près de chez elle) ; avec les 37 fiches, l'accueil devenait beaucoup trop long sur téléphone.
+
+## Journal IA
+
+### 1. Carte du monde de la page Voyager
+
+- **Outil et date :** Claude Code (Claude Opus), 1er décembre 2026
+- **Ce que j'ai demandé :** « Inspire en toi pour la carte du monde » (avec une capture d'une carte du monde bleue)
+- **Ce que l'IA a rendu de faux ou d'inutile :** _(à écrire par moi)_
+- **Ce que j'ai corrigé à la main :** _(à écrire par moi)_ — fichiers `site/app.js`, `site/css/style.css` ; commit `0979574`
+
+### 2. Moins de manifs sur l'accueil
+
+- **Outil et date :** Claude Code (Claude Opus), 1er décembre 2026
+- **Ce que j'ai demandé :** « Pour la page d'accueil mets moins de manifs »
+- **Ce que l'IA a rendu de faux ou d'inutile :** _(à écrire par moi)_
+- **Ce que j'ai corrigé à la main :** _(à écrire par moi)_ — fichiers `site/index.html`, `site/app.js` ; commit `70a3a5a`
+
+### 3. Bouton « Sortie rapide »
+
+- **Outil et date :** Claude Code (Claude Opus), 1er décembre 2026
+- **Ce que j'ai demandé :** « répare le bouton sortie rapide », puis « La sortie me ramène sur la page meteo suisse » et « La page du site »
+- **Ce que l'IA a rendu de faux ou d'inutile :** _(à écrire par moi)_
+- **Ce que j'ai corrigé à la main :** _(à écrire par moi)_ — fichiers `site/app.js` et toutes les pages HTML (bouton) ; commit `0e302f3`
