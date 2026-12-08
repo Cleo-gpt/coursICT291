@@ -58,7 +58,7 @@
 
   /* Typo & espacements (base 8 px) */
   --font-sans: "Nunito", system-ui, -apple-system, sans-serif;
-  --font-titre: var(--font-sans); /* police des titres (changée par les DA, css/da.css) */
+  --font-titre: var(--font-sans); /* police des titres (changée par css/coulure.css) */
   --font-weight-titre: 800;
   --font-weight-btn: 700;
   --space-1: 4px;
