@@ -2608,6 +2608,3 @@ html.traduction-en-cours body {
 .lien-retour:hover { border-color: var(--color-primary); color: var(--color-primary); }
 .lien-retour:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
 
-/* Nom de la page courante à côté du bouton « Menu » (ordinateur seulement : sur téléphone, la barre d'onglets le dit) */
-.bouton-menu-page { font-weight: 600; color: var(--color-header-muted); }
-@media (max-width: 767px) { .bouton-menu-page { display: none; } }

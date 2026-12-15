@@ -765,7 +765,7 @@ ajouterMenuEventail();
 // ---------- « ← Retour » sur chaque page intérieure + nom de la page courante à côté de « Menu » ----------
 // Émilie veut « toujours un bouton retour pour ne jamais se perdre » (design/persona.md).
 // Si elle vient d'une autre page de Prisme, « Retour » fait revenir en arrière ; sinon il mène à l'accueil.
-function ajouterRetourEtPageCourante() {
+function ajouterRetour() {
   const principal = document.querySelector(".contenu-principal");
   const logo = document.querySelector("a.logo");
   if (principal && logo && logo.getAttribute("href") === "../index.html") {
@@ -784,14 +784,9 @@ function ajouterRetourEtPageCourante() {
     });
     principal.prepend(retour);
   }
-  const texte = document.querySelector(".nav-eventail [aria-current='page'] .eventail-texte");
-  const boutonMenu = document.querySelector(".bouton-menu");
-  if (texte && boutonMenu) {
-    boutonMenu.append(creerElement("span", "bouton-menu-page", "· " + texte.textContent.trim()));
-  }
 }
 
-ajouterRetourEtPageCourante();
+ajouterRetour();
 
 // ---------- Comptes : serveur PHP + MySQL (dossier api/) ----------
 // Le site doit être ouvert par MAMP (http://localhost:8888), pas en double-cliquant le fichier.
