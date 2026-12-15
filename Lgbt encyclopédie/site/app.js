@@ -442,9 +442,9 @@ function ajouterMenuEventail() {
     return;
   }
   const liens = Array.from(nav.querySelectorAll("a"));
-  // Géométrie (px) : centre du grand cercle, rayon de l'arc, rayon où sont posés les ronds des pilules
-  const hauteur = 430, cx = 0, cy = hauteur / 2, rayonArc = 100, rayonPilules = 192, ouverture = 60;
-  const angle = function (i) { return (-ouverture + (2 * ouverture * i) / Math.max(1, liens.length - 1)) * Math.PI / 180; };
+  // Géométrie (px), à partir du centre du bouton rond : rayon de l'arc autour du bouton,
+  // première pilule, écart entre deux pilules (elles descendent en quart d'ellipse)
+  const rayonArc = 58, premiere = 52, ecart = 58;
 
   nav.id = nav.id || "menu-principal";
   nav.classList.add("nav-eventail");
@@ -458,35 +458,52 @@ function ajouterMenuEventail() {
   rond.setAttribute("aria-hidden", "true");
   rond.append(creerElement("span", ""), creerElement("span", ""), creerElement("span", ""));
   bouton.append(rond, creerElement("span", "bouton-menu-texte", "Menu"));
-  nav.before(bouton);
+  // Le bouton se met tout à gauche de l'en-tête : l'éventail part de lui
+  (nav.closest(".header-site") || nav.parentElement).prepend(bouton);
+  nav.tabIndex = -1;
 
   const voile = creerElement("div", "voile-menu");
   voile.hidden = true;
   document.body.append(voile);
 
-  // Décor : grand cercle, arc, traits et points (décoratif, caché aux lecteurs d'écran)
+  // Décor : halo autour du bouton, arc, traits et points (décoratif, caché aux lecteurs d'écran)
   const centre = creerElement("span", "eventail-centre");
   centre.setAttribute("aria-hidden", "true");
-  centre.append(creerElement("span", "logo-rond"));
   const traits = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   traits.setAttribute("class", "eventail-traits");
   traits.setAttribute("aria-hidden", "true");
-  traits.setAttribute("viewBox", "0 0 380 " + hauteur);
-  const pointArc = function (a, r) { return [(cx + r * Math.cos(a)).toFixed(1), (cy + r * Math.sin(a)).toFixed(1)]; };
-  const debut = pointArc(-(ouverture + 14) * Math.PI / 180, rayonArc), fin = pointArc((ouverture + 14) * Math.PI / 180, rayonArc);
-  let dessin = `<path class="arc" pathLength="1" d="M${debut} A${rayonArc} ${rayonArc} 0 0 1 ${fin}"/>`;
-  liens.forEach(function (lien, i) {
-    const [x1, y1] = pointArc(angle(i), rayonArc), [x2, y2] = pointArc(angle(i), rayonPilules - 32);
-    dessin += `<path class="trait" pathLength="1" style="--i:${i}" d="M${x1} ${y1}L${x2} ${y2}"/><circle cx="${x1}" cy="${y1}" r="5" style="--i:${i}"/>`;
-  });
-  traits.innerHTML = dessin;
   nav.prepend(centre, traits);
 
-  liens.forEach(function (lien, i) {
-    const [x, y] = pointArc(angle(i), rayonPilules);
-    lien.style.setProperty("--x", x + "px");
-    lien.style.setProperty("--y", y + "px");
-    lien.style.setProperty("--i", i);
+  // Place l'éventail sur le bouton : chaque pilule sur un quart d'ellipse qui descend du bouton
+  function placer() {
+    const rond = bouton.querySelector(".bouton-menu-rond").getBoundingClientRect();
+    const bx = rond.left + rond.width / 2, by = rond.top + rond.height / 2;
+    nav.style.left = bx + "px";
+    nav.style.top = by + "px";
+    const largeur = Math.max.apply(null, liens.map(function (lien) { return lien.offsetWidth; }));
+    const rayonX = Math.max(40, Math.min(270, innerWidth - bx - (largeur - 28) - 10));
+    const rayonY = premiere + ecart * (liens.length - 1);
+    let dessin = "";
+    const depart = [-0.35, -0.94], arrivee = [-0.5, 0.87]; // l'arc va de « en haut à gauche » à « en bas à gauche »
+    dessin += `<path class="arc" pathLength="1" d="M${(rayonArc * depart[0]).toFixed(1)} ${(rayonArc * depart[1]).toFixed(1)} A${rayonArc} ${rayonArc} 0 1 1 ${(rayonArc * arrivee[0]).toFixed(1)} ${(rayonArc * arrivee[1]).toFixed(1)}"/>`;
+    liens.forEach(function (lien, i) {
+      const y = premiere + ecart * i;
+      const x = rayonX * Math.sqrt(Math.max(0, 1 - (y / rayonY) * (y / rayonY)));
+      lien.style.setProperty("--x", x.toFixed(1) + "px");
+      lien.style.setProperty("--y", y + "px");
+      lien.style.setProperty("--i", i);
+      // Les points sont répartis régulièrement sur l'arc (de -10° à 100°), chacun relié à sa pilule
+      const angle = (-10 + (110 * i) / Math.max(1, liens.length - 1)) * Math.PI / 180;
+      const px = rayonArc * Math.cos(angle), py = rayonArc * Math.sin(angle);
+      const longueur = Math.hypot(x - px, y - py), ux = (x - px) / longueur, uy = (y - py) / longueur;
+      const x1 = px.toFixed(1), y1 = py.toFixed(1);
+      dessin += `<path class="trait" pathLength="1" style="--i:${i}" d="M${x1} ${y1}L${(x - ux * 33).toFixed(1)} ${(y - uy * 33).toFixed(1)}"/>`
+        + `<circle cx="${x1}" cy="${y1}" r="5" style="--i:${i}"/>`;
+    });
+    traits.innerHTML = dessin;
+  }
+
+  liens.forEach(function (lien) {
     const page = (lien.getAttribute("href").split("/").pop() || "index.html").replace(".html", "");
     const icone = creerElement("span", "eventail-rond");
     icone.setAttribute("aria-hidden", "true");
@@ -499,11 +516,10 @@ function ajouterMenuEventail() {
 
   const mouvementReduit = matchMedia("(prefers-reduced-motion: reduce)");
   let minuteur = null;
-  function ouvrir() {
+  function ouvrir(auClavier) {
     clearTimeout(minuteur);
-    const entete = document.querySelector(".header-site");
-    nav.style.top = Math.max(0, entete ? entete.getBoundingClientRect().bottom : 0) + 8 + "px";
     nav.hidden = false;
+    placer();
     voile.hidden = false;
     bouton.setAttribute("aria-expanded", "true");
     requestAnimationFrame(function () {
@@ -512,7 +528,8 @@ function ajouterMenuEventail() {
         voile.classList.add("ouvert");
       });
     });
-    (nav.querySelector("[aria-current]") || liens[0]).focus({ preventScroll: true });
+    // Au clavier, le focus va sur la page en cours ; à la souris, sur le menu lui-même (pas de contour)
+    (auClavier ? nav.querySelector("[aria-current]") || liens[0] : nav).focus({ preventScroll: true });
   }
   function fermer(rendreFocus) {
     if (nav.hidden) {
@@ -529,14 +546,19 @@ function ajouterMenuEventail() {
       bouton.focus();
     }
   }
-  bouton.addEventListener("click", function () {
+  bouton.addEventListener("click", function (evenement) {
     if (nav.hidden || !nav.classList.contains("ouvert")) {
-      ouvrir();
+      ouvrir(evenement.detail === 0);
     } else {
       fermer(true);
     }
   });
   voile.addEventListener("click", function () { fermer(false); });
+  addEventListener("resize", function () {
+    if (!nav.hidden) {
+      placer();
+    }
+  });
   document.addEventListener("keydown", function (evenement) {
     if (evenement.key === "Escape" && !nav.hidden) {
       fermer(true);
@@ -544,8 +566,8 @@ function ajouterMenuEventail() {
   });
   nav.addEventListener("keydown", function (evenement) {
     const ici = liens.indexOf(document.activeElement);
-    const aller = { ArrowDown: ici + 1, ArrowUp: ici - 1, Home: 0, End: liens.length - 1 }[evenement.key];
-    if (aller !== undefined && ici !== -1) {
+    const aller = { ArrowDown: ici + 1, ArrowUp: ici === -1 ? liens.length - 1 : ici - 1, Home: 0, End: liens.length - 1 }[evenement.key];
+    if (aller !== undefined) {
       evenement.preventDefault();
       liens[(aller + liens.length) % liens.length].focus();
     }
