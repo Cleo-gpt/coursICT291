@@ -277,3 +277,12 @@ body {
   .bouton-menu ~ .zone-compte .lien-aide,
   .header-site:has(.bouton-menu) .lien-aide { display: none; }
 }
+
+/* Petits écrans : avec le bouton Menu à droite, l'en-tête se resserre pour que
+   « Se connecter » tienne sur une ligne (le menu de langue garde le drapeau et son nom pour les lecteurs d'écran) */
+@media (max-width: 480px) {
+  .header-site:has(.bouton-menu) { gap: 8px; padding-left: 12px; padding-right: 12px; }
+  .header-site:has(.bouton-menu) .zone-compte { gap: 6px; }
+  .header-site:has(.bouton-menu) .choix-langue-bouton .code { display: none; }
+  .header-site:has(.bouton-menu) .lien-compte { white-space: nowrap; padding-left: 10px; padding-right: 10px; }
+}
