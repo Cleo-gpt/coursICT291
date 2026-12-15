@@ -1090,7 +1090,7 @@ document.querySelector("#formulaire-connexion").addEventListener("submit", funct
   const motDePasse = formulaire.querySelector("#connexion-mdp").value;
 
   if (email === "" || motDePasse === "") {
-    montrerErreur(formulaire, "Indique ton adresse e-mail et ton mot de passe.");
+    montrerErreur(formulaire, "Indique ton adresse e-mail (ou ton pseudo) et ton mot de passe.");
     return;
   }
   pendantEnvoi(formulaire, async function () {
@@ -1576,11 +1576,20 @@ if (pageConfirmation) {
     pageConfirmation.querySelector("[data-texte]").textContent = texte;
   }
 
+  // Après une inscription ou un nouveau mot de passe : le bouton devient « Me connecter »
+  let proposerConnexion = false;
+
   function terminer(message) {
     afficherTexte("C'est fait", message);
-    boutonConfirmer.hidden = true;
     formulaireReset.hidden = true;
     statut.textContent = "";
+    proposerConnexion = type === "inscription" || type === "reset";
+    boutonConfirmer.hidden = !proposerConnexion;
+    boutonConfirmer.disabled = false;
+    boutonConfirmer.textContent = "Me connecter";
+    if (proposerConnexion) {
+      boutonConfirmer.focus();
+    }
   }
 
   if (!TEXTES[cle] || !lien) {
@@ -1596,6 +1605,10 @@ if (pageConfirmation) {
   }
 
   boutonConfirmer.addEventListener("click", async function () {
+    if (proposerConnexion) {
+      ouvrirFenetre("connexion");
+      return;
+    }
     boutonConfirmer.disabled = true;
     try {
       const resultat = await api("confirmer", { type: type, lien: lien, refus: refus });
@@ -1603,6 +1616,11 @@ if (pageConfirmation) {
     } catch (erreur) {
       statut.textContent = erreur.message;
       boutonConfirmer.disabled = false;
+      // Lien d'inscription déjà utilisé ou expiré : le compte est peut-être actif, on propose de se connecter
+      if (type === "inscription") {
+        proposerConnexion = true;
+        boutonConfirmer.textContent = "Me connecter";
+      }
     }
   });
 

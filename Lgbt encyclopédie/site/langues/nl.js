@@ -348,5 +348,8 @@ window.PRISME_TRADUCTIONS = {
  "(attitudes, sondages 2017-2020)": "(houding, peilingen 2017-2020)",
  "Menu": "Menu",
  "Relever le pot de peinture": "Verfpot rechtzetten",
- "Renverser le pot de peinture": "Verfpot omgooien"
+ "Renverser le pot de peinture": "Verfpot omgooien",
+ "Adresse e-mail ou pseudo": "E-mailadres of gebruikersnaam",
+ "Indique ton adresse e-mail (ou ton pseudo) et ton mot de passe.": "Vul je e-mailadres (of gebruikersnaam) en je wachtwoord in.",
+ "Me connecter": "Inloggen"
 };

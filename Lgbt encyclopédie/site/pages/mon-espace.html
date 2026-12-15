@@ -42,10 +42,10 @@
       <h2>Se connecter</h2>
       <p class="avertissement-session">Par sécurité, tu seras déconnecté·e automatiquement dès que tu fermeras l'onglet.</p>
       <form id="formulaire-connexion" class="formulaire" novalidate>
-        <label for="connexion-email">Adresse e-mail</label>
-        <input type="email" id="connexion-email" class="champ" autocomplete="email" required>
+        <label for="connexion-email">Adresse e-mail ou pseudo</label>
+        <input type="text" id="connexion-email" name="identifiant" class="champ" autocomplete="username" autocapitalize="none" spellcheck="false" required>
         <label for="connexion-mdp">Mot de passe</label>
-        <input type="password" id="connexion-mdp" class="champ" autocomplete="current-password" required>
+        <input type="password" id="connexion-mdp" name="mot-de-passe" class="champ" autocomplete="current-password" required>
         <p class="alerte-erreur" data-erreur hidden></p>
         <div class="rangee-boutons">
           <button type="submit" class="btn-primaire">Se connecter</button>
@@ -63,11 +63,11 @@
       <p class="texte-discret">Gratuit. Tes favoris, tes pays et ton agenda te suivent sur tous tes appareils. Ton orientation et ta ville restent facultatives.</p>
       <form id="formulaire-inscription" class="formulaire" novalidate>
         <label for="inscription-pseudo">Pseudo (pas besoin de ton vrai nom)</label>
-        <input type="text" id="inscription-pseudo" class="champ" autocomplete="nickname" minlength="2" maxlength="30" required>
+        <input type="text" id="inscription-pseudo" name="pseudo" class="champ" autocomplete="nickname" minlength="2" maxlength="30" required>
         <label for="inscription-email">Adresse e-mail</label>
-        <input type="email" id="inscription-email" class="champ" autocomplete="email" required>
+        <input type="email" id="inscription-email" name="email" class="champ" autocomplete="username" required>
         <label for="inscription-mdp">Mot de passe</label>
-        <input type="password" id="inscription-mdp" class="champ" autocomplete="new-password" minlength="8" required aria-describedby="aide-mdp">
+        <input type="password" id="inscription-mdp" name="nouveau-mot-de-passe" class="champ" autocomplete="new-password" minlength="8" required aria-describedby="aide-mdp">
         <p id="aide-mdp" class="petite-info">8 caractères minimum.</p>
         <p class="petite-info">Ce qu'on garde et comment l'effacer : <a href="confidentialite.html">confidentialité</a>.</p>
         <p class="avertissement-session">Par sécurité, tu seras déconnecté·e automatiquement dès que tu fermeras l'onglet.</p>

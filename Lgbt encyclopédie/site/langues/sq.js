@@ -348,5 +348,8 @@ window.PRISME_TRADUCTIONS = {
  "(attitudes, sondages 2017-2020)": "(qëndrimet, sondazhe 2017-2020)",
  "Menu": "Menyja",
  "Relever le pot de peinture": "Ngri kutinë e bojës",
- "Renverser le pot de peinture": "Përmbys kutinë e bojës"
+ "Renverser le pot de peinture": "Përmbys kutinë e bojës",
+ "Adresse e-mail ou pseudo": "Adresa e email-it ose pseudonimi",
+ "Indique ton adresse e-mail (ou ton pseudo) et ton mot de passe.": "Shkruaj adresën tënde të email-it (ose pseudonimin) dhe fjalëkalimin.",
+ "Me connecter": "Më hyr"
 };

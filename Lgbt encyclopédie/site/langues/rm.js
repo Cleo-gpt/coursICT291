@@ -348,5 +348,8 @@ window.PRISME_TRADUCTIONS = {
  "(attitudes, sondages 2017-2020)": "(attitudas, enquistas 2017-2020)",
  "Menu": "Menu",
  "Relever le pot de peinture": "Drizzar la cuppa da colur",
- "Renverser le pot de peinture": "Reversar la cuppa da colur"
+ "Renverser le pot de peinture": "Reversar la cuppa da colur",
+ "Adresse e-mail ou pseudo": "Adressa dad e-mail u pseudonim",
+ "Indique ton adresse e-mail (ou ton pseudo) et ton mot de passe.": "Endatescha tia adressa dad e-mail (u tes pseudonim) e tes pled-clav.",
+ "Me connecter": "M'annunziar"
 };

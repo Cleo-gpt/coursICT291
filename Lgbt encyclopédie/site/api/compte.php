@@ -405,11 +405,28 @@ switch ($action) {
 
     case 'connexion':
         limiter($bd, 'connexion', 10);
-        $email = mb_strtolower(texte($entree, 'email', 254));
+        // On peut se connecter avec son adresse e-mail ou son pseudo
+        $identifiant = texte($entree, 'email', 254);
         $motDePasse = (string) ($entree['mdp'] ?? '');
-        $utilisateur = trouverParEmail($bd, $email);
-        if ($utilisateur === null || !password_verify($motDePasse, $utilisateur['mot_de_passe'])) {
-            erreur('E-mail ou mot de passe incorrect.', 401);
+        $utilisateur = null;
+        if (str_contains($identifiant, '@')) {
+            $candidat = trouverParEmail($bd, mb_strtolower($identifiant));
+            $candidats = $candidat === null ? [] : [$candidat];
+        } else {
+            // Le pseudo n'est pas unique (sinon l'inscription révélerait qu'un pseudo est pris) :
+            // on essaie le mot de passe sur chaque compte qui porte ce pseudo
+            $requete = $bd->prepare('SELECT * FROM utilisateurs WHERE pseudo = ? LIMIT 20');
+            $requete->execute([$identifiant]);
+            $candidats = $requete->fetchAll();
+        }
+        foreach ($candidats as $candidat) {
+            if (password_verify($motDePasse, $candidat['mot_de_passe'])) {
+                $utilisateur = $candidat;
+                break;
+            }
+        }
+        if ($utilisateur === null) {
+            erreur('Identifiant ou mot de passe incorrect.', 401);
         }
         if ((int) $utilisateur['email_confirme'] === 0) {
             erreur('Confirme d\'abord ton adresse e-mail : regarde dans ta boîte mail.', 403);
@@ -540,16 +557,23 @@ switch ($action) {
         }
         $ligne = lireJetonEmail($bd, empreinte(texte($entree, 'lien', 64)), $type);
         if ($ligne === null) {
-            erreur('Ce lien n\'est plus valable. Recommence l\'opération depuis le site.', 410);
+            erreur('Ce lien a déjà servi ou a expiré. Si ton compte est déjà activé, connecte-toi simplement ; '
+                . 'sinon, recommence depuis le site.', 410);
         }
         $id = (int) $ligne['utilisateur_id'];
         $donnees = json_decode((string) $ligne['donnees'], true) ?: [];
         $supprimer = $bd->prepare('DELETE FROM jetons_email WHERE jeton_hash = ?');
 
         if ($type === 'inscription') {
+            // Lien déjà utilisé (deuxième clic, page rechargée) : le compte est actif, on le dit simplement
+            if (!empty($donnees['fait'])) {
+                repondre(['message' => 'Ton compte est déjà activé. Tu peux te connecter.']);
+            }
             $bd->prepare('UPDATE utilisateurs SET email_confirme = 1, mot_de_passe = ?, pseudo = ? WHERE id = ?')
                 ->execute([$donnees['mdp'], $donnees['pseudo'], $id]);
-            $supprimer->execute([$ligne['jeton_hash']]);
+            // On garde le lien jusqu'à son expiration, sans le mot de passe, pour reconnaître un deuxième clic
+            $bd->prepare('UPDATE jetons_email SET donnees = ? WHERE jeton_hash = ?')
+                ->execute(['{"fait":true}', $ligne['jeton_hash']]);
             repondre(['message' => 'Ton adresse est confirmée. Tu peux te connecter.']);
         }
         if ($type === 'email') {

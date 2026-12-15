@@ -348,5 +348,8 @@ window.PRISME_TRADUCTIONS = {
  "(attitudes, sondages 2017-2020)": "(actitudes, encuestas 2017-2020)",
  "Menu": "Menú",
  "Relever le pot de peinture": "Levantar el bote de pintura",
- "Renverser le pot de peinture": "Volcar el bote de pintura"
+ "Renverser le pot de peinture": "Volcar el bote de pintura",
+ "Adresse e-mail ou pseudo": "Correo electrónico o apodo",
+ "Indique ton adresse e-mail (ou ton pseudo) et ton mot de passe.": "Indica tu correo electrónico (o tu apodo) y tu contraseña.",
+ "Me connecter": "Iniciar sesión"
 };
