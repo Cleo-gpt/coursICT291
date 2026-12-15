@@ -444,7 +444,7 @@ function ajouterMenuEventail() {
   const liens = Array.from(nav.querySelectorAll("a"));
   // Géométrie (px), à partir du centre du bouton rond : rayon de l'arc autour du bouton,
   // première pilule, écart entre deux pilules (elles descendent en quart d'ellipse)
-  const rayonArc = 58, premiere = 52, ecart = 58;
+  const rayonArc = 58, premiere = 70, ecart = 76;
 
   nav.id = nav.id || "menu-principal";
   nav.classList.add("nav-eventail");
@@ -481,13 +481,15 @@ function ajouterMenuEventail() {
     nav.style.left = bx + "px";
     nav.style.top = by + "px";
     const largeur = Math.max.apply(null, liens.map(function (lien) { return lien.offsetWidth; }));
-    const rayonX = Math.max(40, Math.min(270, bx - (largeur - 28) - 10));
-    const rayonY = premiere + ecart * (liens.length - 1);
+    const rayonX = Math.max(40, Math.min(360, bx - (largeur - 28) - 10));
+    // Écran bas (téléphone à l'horizontale) : les pilules se resserrent pour rester visibles
+    const pas = Math.max(52, Math.min(ecart, (innerHeight - by - 40 - premiere) / Math.max(1, liens.length - 1)));
+    const rayonY = premiere + pas * (liens.length - 1);
     let dessin = "";
     const depart = [0.35, -0.94], arrivee = [0.5, 0.87]; // l'arc va de « en haut à droite » à « en bas à droite », par la gauche
     dessin += `<path class="arc" pathLength="1" d="M${(rayonArc * depart[0]).toFixed(1)} ${(rayonArc * depart[1]).toFixed(1)} A${rayonArc} ${rayonArc} 0 1 0 ${(rayonArc * arrivee[0]).toFixed(1)} ${(rayonArc * arrivee[1]).toFixed(1)}"/>`;
     liens.forEach(function (lien, i) {
-      const y = premiere + ecart * i;
+      const y = premiere + pas * i;
       const x = -rayonX * Math.sqrt(Math.max(0, 1 - (y / rayonY) * (y / rayonY)));
       lien.style.setProperty("--x", x.toFixed(1) + "px");
       lien.style.setProperty("--y", y + "px");
