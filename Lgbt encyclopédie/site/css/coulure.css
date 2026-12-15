@@ -206,7 +206,7 @@ body {
 /* Les pilules : posées sur un arc (--x, --y), elles partent du centre */
 .nav-site.nav-eventail .lien-nav {
   position: absolute;
-  right: calc(0px - var(--x) - 28px);  /* le rond (à droite de la pilule) est posé sur le point (--x, --y) */
+  right: calc(0px - var(--x) - 33px);  /* le rond (66 px, à droite de la pilule) est centré sur le point (--x, --y) */
   top: calc(var(--y) - 25px);
   display: flex;
   flex-direction: row-reverse;
@@ -218,7 +218,8 @@ body {
   padding: 0 0 0 22px;
   border: 0;
   border-radius: 999px;
-  background: #c9a7ec;
+  --fond: #c9a7ec;
+  background: var(--fond);
   color: #1f1b3a;                  /* 8.0:1 sur le lilas */
   font-size: 1rem;
   font-weight: 800;
@@ -230,33 +231,37 @@ body {
     opacity 0.25s ease calc(0.12s + var(--i) * 55ms),
     background-color 0.15s ease, color 0.15s ease;
 }
+/* Le rond, comme sur le modèle : un cerne noir rempli de la couleur de la pilule,
+   et dedans un disque blanc un peu décalé vers la pilule (un croissant de couleur reste côté extérieur) */
 .eventail-rond {
   position: relative;
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  width: 54px;
-  height: 54px;
-  margin: -2px 1px -2px 0;
-  border: 4px solid #c9a7ec;
+  width: 66px;
+  height: 66px;
+  margin: -8px 0;
+  border: 2px solid #1f1b3a;
   border-radius: 50%;
-  background: #ffffff;
+  background: var(--fond);
   color: var(--color-primary);
 }
-/* le cerne noir, un peu décalé, comme sur le modèle */
 .eventail-rond::before {
   content: "";
   position: absolute;
-  inset: -6px -9px -6px -3px;     /* un vrai cercle (66 px), un peu décalé vers l'extérieur */
-  border: 2px solid #1f1b3a;
+  top: 6px;
+  left: 3px;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
+  background: #ffffff;
 }
+.eventail-rond svg { position: relative; margin-right: 7px; }
 .eventail-rond svg { width: 24px; height: 24px; }
 
 .nav-site.nav-eventail .lien-nav:hover,
-.nav-site.nav-eventail .lien-nav:focus-visible { background: #b48ce4; }
-.nav-site.nav-eventail .lien-nav[aria-current="page"] { background: var(--color-primary); color: #ffffff; }
-.nav-site.nav-eventail .lien-nav[aria-current="page"] .eventail-rond { border-color: var(--color-primary); }
+.nav-site.nav-eventail .lien-nav:focus-visible { --fond: #b48ce4; }
+.nav-site.nav-eventail .lien-nav[aria-current="page"] { --fond: var(--color-primary); color: #ffffff; }
 .nav-site.nav-eventail .lien-nav:focus-visible { outline: 3px solid #1f1b3a; outline-offset: 2px; box-shadow: 0 0 0 7px #ffffff; }
 
 /* Ouvert */
