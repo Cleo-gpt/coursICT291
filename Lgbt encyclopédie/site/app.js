@@ -458,8 +458,8 @@ function ajouterMenuEventail() {
   rond.setAttribute("aria-hidden", "true");
   rond.append(creerElement("span", ""), creerElement("span", ""), creerElement("span", ""));
   bouton.append(rond, creerElement("span", "bouton-menu-texte", "Menu"));
-  // Le bouton se met tout à gauche de l'en-tête : l'éventail part de lui
-  (nav.closest(".header-site") || nav.parentElement).prepend(bouton);
+  // Le bouton se met tout à droite de l'en-tête : l'éventail part de lui, vers le bas et la gauche
+  (nav.closest(".header-site") || nav.parentElement).append(bouton);
   nav.tabIndex = -1;
 
   const voile = creerElement("div", "voile-menu");
@@ -481,19 +481,19 @@ function ajouterMenuEventail() {
     nav.style.left = bx + "px";
     nav.style.top = by + "px";
     const largeur = Math.max.apply(null, liens.map(function (lien) { return lien.offsetWidth; }));
-    const rayonX = Math.max(40, Math.min(270, innerWidth - bx - (largeur - 28) - 10));
+    const rayonX = Math.max(40, Math.min(270, bx - (largeur - 28) - 10));
     const rayonY = premiere + ecart * (liens.length - 1);
     let dessin = "";
-    const depart = [-0.35, -0.94], arrivee = [-0.5, 0.87]; // l'arc va de « en haut à gauche » à « en bas à gauche »
-    dessin += `<path class="arc" pathLength="1" d="M${(rayonArc * depart[0]).toFixed(1)} ${(rayonArc * depart[1]).toFixed(1)} A${rayonArc} ${rayonArc} 0 1 1 ${(rayonArc * arrivee[0]).toFixed(1)} ${(rayonArc * arrivee[1]).toFixed(1)}"/>`;
+    const depart = [0.35, -0.94], arrivee = [0.5, 0.87]; // l'arc va de « en haut à droite » à « en bas à droite », par la gauche
+    dessin += `<path class="arc" pathLength="1" d="M${(rayonArc * depart[0]).toFixed(1)} ${(rayonArc * depart[1]).toFixed(1)} A${rayonArc} ${rayonArc} 0 1 0 ${(rayonArc * arrivee[0]).toFixed(1)} ${(rayonArc * arrivee[1]).toFixed(1)}"/>`;
     liens.forEach(function (lien, i) {
       const y = premiere + ecart * i;
-      const x = rayonX * Math.sqrt(Math.max(0, 1 - (y / rayonY) * (y / rayonY)));
+      const x = -rayonX * Math.sqrt(Math.max(0, 1 - (y / rayonY) * (y / rayonY)));
       lien.style.setProperty("--x", x.toFixed(1) + "px");
       lien.style.setProperty("--y", y + "px");
       lien.style.setProperty("--i", i);
-      // Les points sont répartis régulièrement sur l'arc (de -10° à 100°), chacun relié à sa pilule
-      const angle = (-10 + (110 * i) / Math.max(1, liens.length - 1)) * Math.PI / 180;
+      // Les points sont répartis régulièrement sur l'arc (de 190° à 80°), chacun relié à sa pilule
+      const angle = (190 - (110 * i) / Math.max(1, liens.length - 1)) * Math.PI / 180;
       const px = rayonArc * Math.cos(angle), py = rayonArc * Math.sin(angle);
       const longueur = Math.hypot(x - px, y - py), ux = (x - px) / longueur, uy = (y - py) / longueur;
       const x1 = px.toFixed(1), y1 = py.toFixed(1);

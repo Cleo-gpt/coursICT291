@@ -107,6 +107,7 @@ body {
 .bouton-menu { position: relative; z-index: 61; }
 .header-site:has(.bouton-menu) { justify-content: flex-start; }
 .header-site:has(.bouton-menu) .zone-compte { margin-left: auto; }
+.bouton-menu { flex-shrink: 0; }
 .bouton-menu:hover,
 .bouton-menu[aria-expanded="true"] { background: rgba(255, 255, 255, 0.12); }
 .bouton-menu-rond {
@@ -205,14 +206,16 @@ body {
 /* Les pilules : posées sur un arc (--x, --y), elles partent du centre */
 .nav-site.nav-eventail .lien-nav {
   position: absolute;
-  left: calc(var(--x) - 28px);
+  right: calc(0px - var(--x) - 28px);  /* le rond (à droite de la pilule) est posé sur le point (--x, --y) */
   top: calc(var(--y) - 25px);
   display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-start;
   align-items: center;
   gap: 12px;
   min-width: 190px;
   height: 50px;
-  padding: 0 22px 0 0;
+  padding: 0 0 0 22px;
   border: 0;
   border-radius: 999px;
   background: #c9a7ec;
@@ -234,7 +237,7 @@ body {
   flex-shrink: 0;
   width: 54px;
   height: 54px;
-  margin: -2px 0 -2px 1px;
+  margin: -2px 1px -2px 0;
   border: 4px solid #c9a7ec;
   border-radius: 50%;
   background: #ffffff;
@@ -244,7 +247,7 @@ body {
 .eventail-rond::before {
   content: "";
   position: absolute;
-  inset: -6px -3px -6px -9px;     /* un vrai cercle (66 px), un peu décalé vers la gauche */
+  inset: -6px -9px -6px -3px;     /* un vrai cercle (66 px), un peu décalé vers l'extérieur */
   border: 2px solid #1f1b3a;
   border-radius: 50%;
 }
@@ -261,7 +264,7 @@ body {
 .nav-eventail.ouvert .eventail-traits path { stroke-dashoffset: 0; }
 .nav-eventail.ouvert .eventail-traits circle { opacity: 1; }
 .nav-site.nav-eventail.ouvert .lien-nav { transform: none; opacity: 1; }
-.nav-site.nav-eventail.ouvert .lien-nav:hover { transform: translateX(6px); transition-delay: 0s; }
+.nav-site.nav-eventail.ouvert .lien-nav:hover { transform: translateX(-6px); transition-delay: 0s; }
 
 @media (prefers-reduced-motion: reduce) {
   .eventail-centre,
