@@ -582,6 +582,9 @@ function ajouterMenuEventail() {
       bouton.focus();
     }
   }
+  // Souris ou clavier ? À la souris, le bouton ne montre pas de contour de focus ; au clavier, si (coulure.css)
+  document.addEventListener("pointerdown", function () { document.documentElement.classList.add("par-souris"); }, true);
+  document.addEventListener("keydown", function () { document.documentElement.classList.remove("par-souris"); }, true);
   bouton.addEventListener("click", function (evenement) {
     if (nav.hidden || !nav.classList.contains("ouvert")) {
       ouvrir(evenement.detail === 0);

@@ -105,6 +105,8 @@ body {
 }
 /* Le bouton reste au-dessus du voile : il devient la croix qui referme, au centre de l'éventail */
 .bouton-menu { position: relative; z-index: 61; }
+/* Pas de contour jaune quand on se sert de la souris (le contour reste au clavier) */
+.par-souris .bouton-menu:focus-visible { outline: none; }
 .header-site:has(.bouton-menu) { justify-content: flex-start; }
 .header-site:has(.bouton-menu) .zone-compte { margin-left: auto; }
 .bouton-menu { flex-shrink: 0; }
