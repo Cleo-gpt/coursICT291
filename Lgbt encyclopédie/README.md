@@ -103,6 +103,7 @@ Garder les polices Nunito servies par Google Fonts (une ligne dans le `<head>`, 
 - **Cartes des manifs** — Il dit : « la liste a changé ». Les cartes apparaissent en fondu au chargement, à chaque recherche et à chaque filtre (accueil et page Manifs).
 - **Erreurs du formulaire** — Il dit : « regarde ici : il y a quelque chose à corriger ». Le message apparaît en fondu dans `#erreurs` (page Manifs, « Proposer une manif », en l'envoyant vide).
 - **Menu éventail** — Il dit : « voilà où tu peux aller, et tu n'as pas quitté la page ». Le bouton « Menu » (en haut de chaque page) ouvre un halo autour de lui, d'où six pilules descendent l'une après l'autre ; la page derrière devient floue.
+- **Pot de peinture** — Il dit : « je peux bouger, joue avec moi ». Au survol il penche un peu ; un clic le relève (la fin de la peinture glisse vers le bas et disparaît, puis les gouttes s'en vont), un autre clic le renverse et la peinture recoule. Son nom est traduit dans les 10 langues.
 
 Les quatre sont coupés ou simplifiés quand l'appareil demande moins d'animations (`prefers-reduced-motion: reduce`, à la fin de `css/style.css` et de `css/coulure.css`).
 
