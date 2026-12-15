@@ -373,11 +373,12 @@ function dessinerRuban() {
     return;
   }
   const haut = contenu.offsetTop + 34;
-  const H = Math.max(300, contenu.offsetTop + contenu.offsetHeight - haut);
+  // Le ruban (bandes + gouttes) s'arrête avant le bas du contenu, sinon il coule sur le pied de page
+  const H = Math.max(170, contenu.offsetTop + contenu.offsetHeight - haut);
   ruban.style.top = haut + "px";
   ruban.setAttribute("viewBox", "0 0 64 " + (H + 60));
   ruban.style.height = (H + 60) + "px";
-  const bande = 7, amplitude = 9, onde = 280, bas = H - 110;
+  const bande = 7, amplitude = 9, onde = 280, bas = H - 150;
   const x = function (y, i) { return 6 + bande * (i + 0.5) + amplitude * Math.sin(y * 2 * Math.PI / onde); };
   const prolonge = [40, 88, 18, 112, 58, 30];
   // Ouverture du pot (pot de 100 px, tourné de -140°), en px du ruban : centre, axe du bord, sens de la coulée
