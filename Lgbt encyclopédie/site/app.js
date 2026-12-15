@@ -357,12 +357,15 @@ ajouterMenuLangue();
 
 // ---------- Style « Coulure » (css/coulure.css) : pot renversé + ruban arc-en-ciel qui ondule jusqu'en bas ----------
 const POT_COULURE = '<svg class="pot-coulure" viewBox="0 0 140 140" aria-hidden="true"><defs><clipPath id="corps-pot"><rect x="40" y="50" width="60" height="66" rx="3"/></clipPath></defs>'
-  + '<g transform="rotate(-140 70 70)"><path d="M40 54C38 4 102 4 100 54" fill="none" stroke="#c9ccd8" stroke-width="2.5"/>'
+  + '<g class="pot-bascule" transform="rotate(-140 70 70)"><path d="M40 54C38 4 102 4 100 54" fill="none" stroke="#c9ccd8" stroke-width="2.5"/>'
   + '<rect x="40" y="50" width="60" height="66" rx="3" fill="#fbfbfd"/><g clip-path="url(#corps-pot)">'
   + [1, 2, 3, 4, 5, 6].map(function (i) { return `<rect x="40" y="${63 + i * 7}" width="60" height="7" style="fill:var(--b${i})"/>`; }).join("")
   + '</g><ellipse cx="70" cy="116" rx="30" ry="8" fill="#e6e8ef"/><ellipse cx="70" cy="50" rx="30" ry="9" fill="#e9ebf2" stroke="#d7dae4" stroke-width="2"/>'
   + '<ellipse cx="70" cy="50" rx="25" ry="6" style="fill:var(--b4)"/></g></svg>';
 
+// Le ruban sort de l'ouverture du pot : chaque bande part d'un point du bord, file dans le sens
+// où le pot penche, puis rejoint l'onde qui descend la page. Au premier dessin, la peinture « coule »
+// (css/coulure.css) ; ensuite, on change seulement les tracés pour ne pas relancer l'animation.
 function dessinerRuban() {
   const ruban = document.querySelector(".ruban-coulure");
   const contenu = document.querySelector(".contenu-principal");
@@ -377,17 +380,33 @@ function dessinerRuban() {
   const bande = 7, amplitude = 9, onde = 280, bas = H - 110;
   const x = function (y, i) { return 6 + bande * (i + 0.5) + amplitude * Math.sin(y * 2 * Math.PI / onde); };
   const prolonge = [40, 88, 18, 112, 58, 30];
-  let dessin = "";
+  // Ouverture du pot (pot de 100 px, tourné de -140°), en px du ruban : centre, axe du bord, sens de la coulée
+  const bouche = [24.8, -9], bord = [-0.766, -0.643], sens = [-0.64, 0.77];
+  const premiere = !ruban.querySelector("path");
   for (let i = 0; i < 6; i++) {
     const fin = bas + prolonge[i];
-    let d = "M" + x(0, i).toFixed(1) + " -6";
-    for (let y = 0; y <= fin; y += 6) {
+    const decalage = (2.5 - i) * bande;
+    const depart = [bouche[0] + bord[0] * decalage, bouche[1] + bord[1] * decalage];
+    let d = "M" + depart[0].toFixed(1) + " " + depart[1].toFixed(1)
+      + " C" + (depart[0] + sens[0] * 12).toFixed(1) + " " + (depart[1] + sens[1] * 12).toFixed(1)
+      + " " + x(10, i).toFixed(1) + " 10 " + x(28, i).toFixed(1) + " 28";
+    for (let y = 34; y <= fin; y += 6) {
       d += " L" + x(y, i).toFixed(1) + " " + y;
     }
-    dessin += `<path d="${d}" fill="none" stroke-width="${bande + 0.6}" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--b${i + 1})"/>`
-      + `<circle cx="${x(fin, i).toFixed(1)}" cy="${fin + 20 + (i % 3) * 7}" r="${3 + (i % 2) * 1.3}" style="fill:var(--b${i + 1})"/>`;
+    const goutte = [x(fin, i).toFixed(1), fin + 20 + (i % 3) * 7];
+    if (premiere) {
+      ruban.insertAdjacentHTML("beforeend",
+        `<path pathLength="1" d="${d}" fill="none" stroke-width="${bande + 0.6}" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--b${i + 1});--i:${i}"/>`
+        + `<circle cx="${goutte[0]}" cy="${goutte[1]}" r="${3 + (i % 2) * 1.3}" style="fill:var(--b${i + 1});--i:${i}"/>`);
+    } else {
+      ruban.querySelectorAll("path")[i].setAttribute("d", d);
+      ruban.querySelectorAll("circle")[i].setAttribute("cx", goutte[0]);
+      ruban.querySelectorAll("circle")[i].setAttribute("cy", goutte[1]);
+    }
   }
-  ruban.innerHTML = dessin;
+  if (premiere) {
+    ruban.classList.add("coule");
+  }
   document.querySelector(".pot-coulure").style.top = (haut - 70) + "px";
 }
 
