@@ -508,7 +508,7 @@ h3 { font-size: 1.1rem; line-height: 1.25; }
 }
 
 .surtitre {
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -618,7 +618,7 @@ h3 { font-size: 1.1rem; line-height: 1.25; }
   border-radius: var(--radius-btn);
   background: var(--color-soft);
   color: var(--color-text);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
@@ -1158,7 +1158,7 @@ h3 { font-size: 1.1rem; line-height: 1.25; }
 }
 
 .bloc-date span {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--color-text-muted);
 }
 
@@ -1173,7 +1173,7 @@ h3 { font-size: 1.1rem; line-height: 1.25; }
   padding: 2px 10px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-btn);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--color-text-muted);
 }
 
@@ -1395,7 +1395,7 @@ h3 { font-size: 1.1rem; line-height: 1.25; }
 /* Fiche du pays : les trois faits ILGA */
 .faits-pays dt {
   margin-top: var(--space-2);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   color: var(--color-text-muted);
 }
 

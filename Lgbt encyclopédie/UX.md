@@ -27,7 +27,7 @@ Les autres écarts (police, style Coulure) sont dans « Écarts avec la maquette
 
 | Critère | Preuve | Où l'ouvrir |
 | --- | --- | --- |
-| **Lisibilité** | Le texte courant fait **16 px** (`font-size: 16px` sur `body`, relevé dans les outils de développement, onglet Calculé). Les petites étiquettes violettes (« PRINT DU JOUR ») font 12,8 px : ce sont des repères, pas du texte courant | `site/css/style.css`, règle `body` ; page d'accueil |
+| **Lisibilité** | Le texte courant fait **16 px** (`font-size: 16px` sur `body`, relevé dans les outils de développement, onglet Calculé). Les petites étiquettes (« PRINT DU JOUR », badges, dates) font **14 px** (passées de 12,8 à 14 px le 15 décembre) | `site/css/style.css`, règle `body` ; page d'accueil |
 | **Navigation** | Le logo « Prisme » ramène à l'accueil depuis toutes les pages. Sur téléphone, la barre d'onglets en bas montre la page où on est (mot en violet, icône plus nette que les autres). Sur le détail d'un print, un fil d'Ariane « Prints · juin 2026 · 1 » permet de revenir. Chaque page intérieure a un bouton « ← Retour » en haut. Le bouton « Menu » (en haut à droite, avec le nom de la page courante à côté sur ordinateur) ouvre les 6 pages | Barre en bas (390 px) ; `pages/print.html` |
 | **Retour visuel** | Quatre micro-interactions, décrites par « Il dit : … » dans le README : boutons qui changent de couleur, cartes en fondu, erreur du formulaire dans `#erreurs`, menu éventail. Après « Ajouter à l'agenda », le bouton devient « Dans mon agenda ✓ ». États de chargement, d'erreur et de liste vide écrits | Section « Micro-interactions » du README ; page Manifs |
 | **Cohérence** | Un seul style de carte (`.carte-bloc` : fond blanc, coins arrondis, bord fin) sur l'accueil, Voyager et le Dico. Un seul style de titre : tous les `h1`, `h2` et `h3` utilisent la police `--font-titre` (Bricolage Grotesque). Un seul bouton principal (`.btn-primaire`, violet) sur toutes les pages | `site/css/style.css` (`.carte-bloc`, `.btn-primaire`) ; `index.html` et `pages/voyager.html` |
@@ -45,10 +45,10 @@ Les autres écarts (police, style Coulure) sont dans « Écarts avec la maquette
 
 ## 5. Ce qui reste faible
 
-**Le critère le plus faible pour Emilie : la lisibilité des petits textes.**
+**Le critère le plus faible pour Emilie : la lisibilité des tout petits textes.**
 
-- **Preuve :** le texte courant fait 16 px, mais les petites étiquettes en capitales (« PRINT DU JOUR », « MOIS DES FIERTÉS », « À VENIR PRÈS DE TOI ») font **12,8 px** (`.surtitre` dans `site/css/style.css`, relevé dans les outils de développement). Elles passent le contraste (5,64:1) mais sont petites sur un téléphone.
-- **Ce que je changerais avec une semaine de plus :** les passer à 14 px au moins, puis refaire le test de lecture avec une personne.
+- **Preuve :** les étiquettes font maintenant 14 px, mais quatre textes restent plus petits (relevé dans `site/css/style.css`) : les mots de la barre d'onglets en bas du téléphone (`.barre-onglets a`, 11,2 px), les numéros des jours du calendrier (`.jour .num`, 11,2 px), le pied de page (`.footer-site p`, 12 px) et la légende sous le print du jour (12 px). Ils passent le contraste, mais sont petits sur un écran de téléphone.
+- **Ce que je changerais avec une semaine de plus :** les passer à 13 ou 14 px, en vérifiant que les cinq onglets tiennent toujours côte à côte à 390 px.
 
 **Un ancien point faible, corrigé le 15 décembre :** Emilie demande « toujours un bouton retour pour ne jamais se perdre », et seul le détail d'un print en avait un. Chaque page intérieure a maintenant « ← Retour », et le nom de la page courante est écrit à côté du bouton « Menu ». Je l'ai vu moi-même en relisant le site ; il n'est pas venu d'un test.
 
