@@ -346,5 +346,7 @@ window.PRISME_TRADUCTIONS = {
  ": les autres pays.": ": vendet e tjera.",
  "(lois, juin 2026) ·": "(ligjet, qershor 2026) ·",
  "(attitudes, sondages 2017-2020)": "(qëndrimet, sondazhe 2017-2020)",
- "Menu": "Menyja"
+ "Menu": "Menyja",
+ "Relever le pot de peinture": "Ngri kutinë e bojës",
+ "Renverser le pot de peinture": "Përmbys kutinë e bojës"
 };

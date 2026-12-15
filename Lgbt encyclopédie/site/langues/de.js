@@ -346,5 +346,7 @@ window.PRISME_TRADUCTIONS = {
  ": les autres pays.": ": alle anderen Länder.",
  "(lois, juin 2026) ·": "(Gesetze, Juni 2026) ·",
  "(attitudes, sondages 2017-2020)": "(Einstellungen, Umfragen 2017–2020)",
- "Menu": "Menü"
+ "Menu": "Menü",
+ "Relever le pot de peinture": "Farbtopf aufrichten",
+ "Renverser le pot de peinture": "Farbtopf umkippen"
 };

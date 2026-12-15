@@ -346,5 +346,7 @@ window.PRISME_TRADUCTIONS = {
  ": les autres pays.": ": alle andere landen.",
  "(lois, juin 2026) ·": "(wetten, juni 2026) ·",
  "(attitudes, sondages 2017-2020)": "(houding, peilingen 2017-2020)",
- "Menu": "Menu"
+ "Menu": "Menu",
+ "Relever le pot de peinture": "Verfpot rechtzetten",
+ "Renverser le pot de peinture": "Verfpot omgooien"
 };

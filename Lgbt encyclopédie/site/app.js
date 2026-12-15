@@ -356,7 +356,7 @@ demarrerTraduction();
 ajouterMenuLangue();
 
 // ---------- Style « Coulure » (css/coulure.css) : pot renversé + ruban arc-en-ciel qui ondule jusqu'en bas ----------
-const POT_COULURE = '<svg class="pot-coulure" viewBox="0 0 140 140" aria-hidden="true"><defs><clipPath id="corps-pot"><rect x="40" y="50" width="60" height="66" rx="3"/></clipPath></defs>'
+const POT_COULURE = '<svg viewBox="0 0 140 140" aria-hidden="true" focusable="false"><defs><clipPath id="corps-pot"><rect x="40" y="50" width="60" height="66" rx="3"/></clipPath></defs>'
   + '<g class="pot-bascule" transform="rotate(-140 70 70)"><path d="M40 54C38 4 102 4 100 54" fill="none" stroke="#c9ccd8" stroke-width="2.5"/>'
   + '<rect x="40" y="50" width="60" height="66" rx="3" fill="#fbfbfd"/><g clip-path="url(#corps-pot)">'
   + [1, 2, 3, 4, 5, 6].map(function (i) { return `<rect x="40" y="${63 + i * 7}" width="60" height="7" style="fill:var(--b${i})"/>`; }).join("")
@@ -415,7 +415,30 @@ function decorerCoulure() {
   ruban.setAttribute("class", "ruban-coulure");
   ruban.setAttribute("aria-hidden", "true");
   document.body.append(ruban);
-  document.body.insertAdjacentHTML("beforeend", POT_COULURE);
+  // Le pot est un bouton : un clic le relève (la peinture finit de couler), un autre le renverse à nouveau
+  const pot = creerElement("button", "pot-coulure");
+  pot.type = "button";
+  pot.innerHTML = POT_COULURE;
+  document.body.append(pot);
+  function nommerPot() {
+    const nom = pot.classList.contains("releve") ? "Renverser le pot de peinture" : "Relever le pot de peinture";
+    pot.setAttribute("aria-label", nom);
+    pot.title = nom;
+  }
+  nommerPot();
+  pot.addEventListener("click", function () {
+    pot.classList.add("interactif"); // l'animation du chargement laisse la place aux transitions
+    if (pot.classList.toggle("releve")) {
+      ruban.classList.remove("coule");
+      ruban.classList.add("vide");
+    } else {
+      // La peinture recoule depuis le haut : on relance l'animation du chargement
+      ruban.classList.remove("vide", "coule");
+      ruban.getBoundingClientRect();
+      ruban.classList.add("coule");
+    }
+    nommerPot();
+  });
   dessinerRuban();
   // Le contenu change de hauteur (cartes chargées, filtres…) : le ruban suit
   new ResizeObserver(function () { requestAnimationFrame(dessinerRuban); })

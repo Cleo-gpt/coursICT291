@@ -346,5 +346,7 @@ window.PRISME_TRADUCTIONS = {
  ": les autres pays.": ": ils auters pajais.",
  "(lois, juin 2026) ·": "(leschas, zercladur 2026) ·",
  "(attitudes, sondages 2017-2020)": "(attitudas, enquistas 2017-2020)",
- "Menu": "Menu"
+ "Menu": "Menu",
+ "Relever le pot de peinture": "Drizzar la cuppa da colur",
+ "Renverser le pot de peinture": "Reversar la cuppa da colur"
 };
