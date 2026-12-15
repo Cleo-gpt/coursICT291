@@ -231,8 +231,8 @@ body {
     opacity 0.25s ease calc(0.12s + var(--i) * 55ms),
     background-color 0.15s ease, color 0.15s ease;
 }
-/* Le rond, comme sur le modèle : un cerne noir rempli de la couleur de la pilule,
-   et dedans un disque blanc un peu décalé vers la pilule (un croissant de couleur reste côté extérieur) */
+/* Le rond : un cerne noir rempli de la couleur de la pilule, et au centre un disque blanc
+   (un anneau de couleur régulier tout autour) */
 .eventail-rond {
   position: relative;
   display: grid;
@@ -250,13 +250,13 @@ body {
   content: "";
   position: absolute;
   top: 6px;
-  left: 3px;
+  left: 6px;
   width: 50px;
   height: 50px;
   border-radius: 50%;
   background: #ffffff;
 }
-.eventail-rond svg { position: relative; margin-right: 7px; }
+.eventail-rond svg { position: relative; }
 .eventail-rond svg { width: 24px; height: 24px; }
 
 .nav-site.nav-eventail .lien-nav:hover,
