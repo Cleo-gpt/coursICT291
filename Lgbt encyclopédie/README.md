@@ -1,6 +1,6 @@
 # Prisme
 
-Prisme est fait pour Emilie, 23 ans, lesbienne et très engagée : elle y trouve vite les manifs des fiertés les plus proches de chez elle, et apprend les mots des autres orientations dans le Dico.
+Prisme est fait pour Émilie, 23 ans, lesbienne et très engagée : elle y trouve vite les manifs des fiertés les plus proches de chez elle, et apprend les mots des autres orientations dans le Dico.
 
 Site : https://cleo-gpt.github.io/coursICT291/Lgbt%20encyclop%C3%A9die/site/
 
@@ -73,29 +73,29 @@ Sous la recherche de l'accueil, jusqu'à 5 titres ou villes sont proposés. ↓ 
 
 ## Ce que j'ai ajouté
 
-Le persona est Emilie (voir `design/persona.md`). Ses notes disent : « à voir si ça expose pas trop » et « toujours un bouton retour ».
+Le persona est Émilie (voir `design/persona.md`). Ses notes disent : « à voir si ça expose pas trop » et « toujours un bouton retour ».
 
 ### 1. Le bouton « Sortie rapide »
 
 - **Ce que c'est :** un bouton en bas de chaque page. Un clic déconnecte la personne, la ramène à l'accueil de Prisme et remplace la page quittée dans l'historique : le bouton « Retour » du navigateur ne rouvre pas la page où elle était.
-- **Pourquoi pour Emilie :** elle est très présente sur les réseaux et peut consulter Prisme dans un endroit où quelqu'un regarde son écran. Elle quitte en un geste, sans laisser de trace.
+- **Pourquoi pour Émilie :** elle est très présente sur les réseaux et peut consulter Prisme dans un endroit où quelqu'un regarde son écran. Elle quitte en un geste, sans laisser de trace.
 - **Où le voir :** en bas de chaque page (`site/index.html`, bouton `.sortie-rapide`) ; le code est la fonction `sortieRapide()` dans `site/app.js`.
 
 ### 2. La carte du monde de Voyager
 
 - **Ce que c'est :** une carte où chaque pays est colorié selon ses lois sur les personnes LGBTQIA+ (4 niveaux), avec une fiche par pays : lois, attitudes de la population, conseil de sécurité.
-- **Pourquoi pour Emilie :** ses notes demandent « information sur la communauté LGBT friendly dans le monde ». Les couleurs ne sont jamais seules : chaque pays a aussi sa fiche en texte, et la légende écrit les niveaux.
+- **Pourquoi pour Émilie :** ses notes demandent « information sur la communauté LGBT friendly dans le monde ». Les couleurs ne sont jamais seules : chaque pays a aussi sa fiche en texte, et la légende écrit les niveaux.
 - **Où le voir :** page Voyager (`site/pages/voyager.html`), données dans `site/pays.json`.
 
 ### 3. Un menu qui ne fait pas quitter la page
 
 - **Ce que c'est :** le menu éventail (voir « Style Coulure »). Il s'ouvre par-dessus la page, qui reste là, floue ; Échap ou un clic à côté le referme.
-- **Pourquoi pour Emilie :** son user flow note « rester sur la page mais avoir un effet de plongée / aspiration ». Le menu part du bouton « Menu » et garde le retour à un geste (Échap, clic à côté, bouton rond qui devient une croix).
+- **Pourquoi pour Émilie :** son user flow note « rester sur la page mais avoir un effet de plongée / aspiration ». Le menu part du bouton « Menu » et garde le retour à un geste (Échap, clic à côté, bouton rond qui devient une croix).
 - **Où le voir :** bouton « Menu » en haut de chaque page ; code : `ajouterMenuEventail()` dans `site/app.js`, styles à la fin de `site/css/coulure.css`.
 
 ### Alternative écartée
 
-Garder les polices Nunito servies par Google Fonts (une ligne dans le `<head>`, plus simple). Je l'ai écartée : Google voit l'adresse IP de chaque personne qui ouvre une page, ce qui va contre ce qu'Emilie craint (s'exposer). Les polices sont maintenant des fichiers dans `site/polices/`, et aucune page ne contacte un service extérieur.
+Garder les polices Nunito servies par Google Fonts (une ligne dans le `<head>`, plus simple). Je l'ai écartée : Google voit l'adresse IP de chaque personne qui ouvre une page, ce qui va contre ce qu'Émilie craint (s'exposer). Les polices sont maintenant des fichiers dans `site/polices/`, et aucune page ne contacte un service extérieur.
 
 ## Micro-interactions
 
@@ -205,10 +205,10 @@ La maquette est la piste D (`design/propositions/piste-d-violet-arc-en-ciel.png`
   **Pourquoi :** Nunito est ronde et se lit mieux sur un téléphone ; la police étroite de D était difficile à lire en petit (voir `design/critique.md`).
 - **Maquette :** « Print du jour · mar 16 juin », une date écrite en dur.
   **Code :** le print du jour suit la vraie date du jour.
-  **Pourquoi :** Emilie revient chaque jour ; une date figée affichait un jour faux dès le lendemain.
+  **Pourquoi :** Émilie revient chaque jour ; une date figée affichait un jour faux dès le lendemain.
 - **Maquette :** pas de barre de recherche, et pas de grille de cartes de manifs sur l'accueil.
   **Code :** une recherche (titre ou ville) et une grille limitée aux 6 prochaines manifs, avec un lien vers la liste complète.
-  **Pourquoi :** la recherche est demandée par la fiche s12 et sert la tâche d'Emilie (trouver une manif près de chez elle) ; avec les 37 fiches, l'accueil devenait beaucoup trop long sur téléphone.
+  **Pourquoi :** la recherche est demandée par la fiche s12 et sert la tâche d'Émilie (trouver une manif près de chez elle) ; avec les 37 fiches, l'accueil devenait beaucoup trop long sur téléphone.
 
 ## Journal IA
 

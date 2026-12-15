@@ -619,7 +619,7 @@ function ajouterMenuEventail() {
 ajouterMenuEventail();
 
 // ---------- « ← Retour » sur chaque page intérieure + nom de la page courante à côté de « Menu » ----------
-// Emilie veut « toujours un bouton retour pour ne jamais se perdre » (design/persona.md).
+// Émilie veut « toujours un bouton retour pour ne jamais se perdre » (design/persona.md).
 // Si elle vient d'une autre page de Prisme, « Retour » fait revenir en arrière ; sinon il mène à l'accueil.
 function ajouterRetourEtPageCourante() {
   const principal = document.querySelector(".contenu-principal");

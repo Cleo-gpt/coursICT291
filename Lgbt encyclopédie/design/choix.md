@@ -17,7 +17,7 @@ Elles diffèrent par les couleurs, la police et la forme : au moins trois levier
 
 **La piste D, avec les polices de la piste B (Nunito).**
 
-- **Pour Emilie :** on voit tout de suite que c'est un site LGBTQIA+, ce qui compte pour une personne très engagée.
+- **Pour Émilie :** on voit tout de suite que c'est un site LGBTQIA+, ce qui compte pour une personne très engagée.
 - **Contrastes :** tous bons (bouton 6,4:1, menu 12,6:1 dans [critique.md](critique.md)).
 - **Ce que je change :** la police étroite de D est dure à lire sur téléphone ; je la remplace par Nunito, qui est ronde (voir « Écarts avec la maquette » dans le README).
 - **Ce que je rejette :** A (police de journal, texte gris à 4,25:1), B (contrastes trop faibles : 4,33 et 3,89), C (bons contrastes mais rien ne dit « LGBTQIA+ »).

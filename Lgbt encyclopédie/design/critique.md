@@ -7,14 +7,14 @@ Regarde les 4 images dans `design/propositions/`, puis remplis les `[ ]`.
 
 ## Mon persona
 
-- **Qui :** Emilie, 23 ans, étudiante en cybersécurité. Lesbienne, en couple.
+- **Qui :** Émilie, 23 ans, étudiante en cybersécurité. Lesbienne, en couple.
 - **Caractère :** très engagée et très présente sur les réseaux sociaux.
 - **Ce qu'elle veut faire sur le site :**
   1. trouver les manifs les plus proches de chez elle ;
   2. en apprendre plus sur les autres orientations (Dico).
 - **Important pour elle :** toujours avoir un bouton retour pour ne jamais se perdre.
 
-> 💡 Pour chaque design, demande-toi : *« Est-ce qu'Emilie trouve vite une manif près de chez elle ? »*
+> 💡 Pour chaque design, demande-toi : *« Est-ce qu'Émilie trouve vite une manif près de chez elle ? »*
 
 ---
 
@@ -63,9 +63,9 @@ Regarde les 4 images dans `design/propositions/`, puis remplis les `[ ]`.
 
 Je choisis la **piste D**, en lui ajoutant **le fond beige de la piste A** et **la police de la piste B** (Nunito).
 
-**Pourquoi D :** Emilie est engagée, fière et très présente sur les réseaux. L'arc-en-ciel lui montre tout de suite que le site est fait pour elle, et le calendrier multicolore l'aide à repérer les jours de manifs. En plus, tous les contrastes sont bons (bouton « Ouvrir le print » à 6.39, menu à 12.6, minimum 4.5).
+**Pourquoi D :** Émilie est engagée, fière et très présente sur les réseaux. L'arc-en-ciel lui montre tout de suite que le site est fait pour elle, et le calendrier multicolore l'aide à repérer les jours de manifs. En plus, tous les contrastes sont bons (bouton « Ouvrir le print » à 6.39, menu à 12.6, minimum 4.5).
 
-**Pourquoi pas C, qui a la meilleure note (15/15) :** C est la plus lisible, mais son look noir et orange est dur et ne ressemble pas à un site LGBTQIA+. Emilie ne s'y sentirait pas chez elle.
+**Pourquoi pas C, qui a la meilleure note (15/15) :** C est la plus lisible, mais son look noir et orange est dur et ne ressemble pas à un site LGBTQIA+. Émilie ne s'y sentirait pas chez elle.
 
 **Ce que j'emprunte aux autres pistes :**
 - **Fond beige de A :** plus doux et moins chargé que le fond violet clair, ce qui rend l'arc-en-ciel moins fouillis. Les contrastes restent bons : texte à 15.06, petit texte gris à 5.58.

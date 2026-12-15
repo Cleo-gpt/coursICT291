@@ -9,7 +9,7 @@
 - **Date du test :** [ ]
 - **Testeur·euse :** [ ]
 - **Observateur·trice :** [ ]
-- **Persona :** Emilie, 23 ans, étudiante, engagée, cherche les manifs proches de chez elle.
+- **Persona :** Émilie, 23 ans, étudiante, engagée, cherche les manifs proches de chez elle.
 
 ## Scénario (1 phrase à lire au testeur)
 

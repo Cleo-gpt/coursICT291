@@ -1,10 +1,10 @@
 # User flow : trouver une manif près de chez soi
 
-**Tâche :** « Trouver la prochaine manif près de chez moi et l'ajouter à mon agenda » (Emilie, voir [persona.md](persona.md)).
+**Tâche :** « Trouver la prochaine manif près de chez moi et l'ajouter à mon agenda » (Émilie, voir [persona.md](persona.md)).
 
 ## Les 4 jalons
 
-| # | Jalon | Écran | Ce qu'Emilie fait | Ce que le site répond (retour visuel) |
+| # | Jalon | Écran | Ce qu'Émilie fait | Ce que le site répond (retour visuel) |
 | --- | --- | --- | --- | --- |
 | 1 | Entrée en scène | Accueil (`index.html`) | Arrive avec une intention claire : voir ce qui se passe près d'elle | Le print du jour, le calendrier et la recherche « Ex : Lausanne, Genève, marche… » sont visibles sans défiler |
 | 2 | Consultation / recherche | Accueil | Tape « Lausanne » dans la recherche | Jusqu'à 5 suggestions ; les cartes se réduisent en fondu aux manifs de Lausanne |
@@ -20,7 +20,7 @@
 
 ## Cas d'échec
 
-| Situation | Ce que voit Emilie |
+| Situation | Ce que voit Émilie |
 | --- | --- |
 | Recherche sans résultat (« zzzz ») | « Aucune manif ne correspond à ta recherche. » |
 | `data.json` introuvable | « Impossible de charger les manifestations. Recharge la page dans un moment. » |
