@@ -518,6 +518,8 @@ function ajouterMenuEventail() {
   let minuteur = null;
   function ouvrir(auClavier) {
     clearTimeout(minuteur);
+    nav.classList.remove("en-fermeture");
+    voile.classList.remove("en-fermeture");
     nav.hidden = false;
     placer();
     voile.hidden = false;
@@ -535,13 +537,19 @@ function ajouterMenuEventail() {
     if (nav.hidden) {
       return;
     }
+    // Sortie : l'inverse de l'entrée (pilules, puis traits, arc, halo et voile), voir « en-fermeture » dans coulure.css
+    clearTimeout(minuteur);
+    nav.classList.add("en-fermeture");
+    voile.classList.add("en-fermeture");
     nav.classList.remove("ouvert");
     voile.classList.remove("ouvert");
     bouton.setAttribute("aria-expanded", "false");
     minuteur = setTimeout(function () {
       nav.hidden = true;
       voile.hidden = true;
-    }, mouvementReduit.matches ? 0 : 260);
+      nav.classList.remove("en-fermeture");
+      voile.classList.remove("en-fermeture");
+    }, mouvementReduit.matches ? 0 : 720);
     if (rendreFocus) {
       bouton.focus();
     }

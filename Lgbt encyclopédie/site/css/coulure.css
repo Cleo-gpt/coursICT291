@@ -264,6 +264,20 @@ body {
 .nav-site.nav-eventail .lien-nav[aria-current="page"] { --fond: var(--color-primary); color: #ffffff; }
 .nav-site.nav-eventail .lien-nav:focus-visible { outline: 3px solid #1f1b3a; outline-offset: 2px; box-shadow: 0 0 0 7px #ffffff; }
 
+/* Fermeture : l'inverse de l'ouverture. Les pilules rentrent dans le bouton (la dernière d'abord),
+   puis les traits se rétractent, l'arc s'efface, le halo se referme et le voile s'en va */
+.nav-site.nav-eventail.en-fermeture .lien-nav {
+  transition:
+    transform 0.34s cubic-bezier(0.55, 0, 0.8, 0.2) calc((5 - var(--i)) * 40ms),
+    opacity 0.2s ease calc(0.14s + (5 - var(--i)) * 40ms),
+    background-color 0.15s ease, color 0.15s ease;
+}
+.nav-eventail.en-fermeture .eventail-traits .trait { transition: stroke-dashoffset 0.22s ease-in calc(0.18s + (5 - var(--i)) * 30ms); }
+.nav-eventail.en-fermeture .eventail-traits circle { transition: opacity 0.15s ease calc(0.3s + (5 - var(--i)) * 20ms); }
+.nav-eventail.en-fermeture .eventail-traits .arc { transition: stroke-dashoffset 0.25s ease-in 0.38s; }
+.nav-eventail.en-fermeture .eventail-centre { transition: transform 0.25s ease-in 0.45s, opacity 0.2s ease 0.5s; }
+.voile-menu.en-fermeture { transition: opacity 0.3s ease 0.4s; }
+
 /* Ouvert */
 .nav-eventail.ouvert .eventail-centre { transform: none; opacity: 1; }
 .nav-eventail.ouvert .eventail-traits path { stroke-dashoffset: 0; }
