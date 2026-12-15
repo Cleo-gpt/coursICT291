@@ -15,7 +15,7 @@
 
 ## Test de l'impasse
 
-- **Un écran sans retour ?** Non : le menu (bouton « Menu ») et le logo « Prisme » ramènent à l'accueil depuis toutes les pages ; sur téléphone, la barre d'onglets en bas reste visible.
+- **Un écran sans retour ?** Non : chaque page intérieure a un bouton « ← Retour » ; le logo « Prisme » ramène à l'accueil et le bouton « Menu » ouvre les 6 pages ; sur téléphone, la barre d'onglets en bas reste visible.
 - **Une action sans réponse visuelle ?** Non : recherche (cartes en fondu, message si rien), agenda (bouton qui change), formulaire (erreurs dans `#erreurs`).
 
 ## Cas d'échec

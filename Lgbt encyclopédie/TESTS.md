@@ -36,7 +36,7 @@ Corrections faites avant le test, pendant mes contrôles du 15 décembre (elles 
 
 | Problème | Gravité | Commit |
 | --- | --- | --- |
-| Le texte violet tombait à 4,14:1 sur le halo lilas du fond (minimum 4,5:1) ; halos rendus plus clairs, pire cas à 4,7:1 | moyenne | [761cf4b](https://github.com/Cleo-gpt/coursICT291/commit/761cf4b) (le commit de l'animation de la peinture, qui contient aussi cette correction) |
+| Le texte violet tombait à 4,14:1 sur le halo lilas du fond (minimum 4,5:1) ; halos rendus plus clairs, pire cas à 4,66:1 | moyenne | [761cf4b](https://github.com/Cleo-gpt/coursICT291/commit/761cf4b) (le commit de l'animation de la peinture, qui contient aussi cette correction) |
 
 ## 4. Nouveau test
 

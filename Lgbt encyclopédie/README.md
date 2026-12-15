@@ -117,7 +117,7 @@ Le site porte le style **Coulure** : un pot de peinture renversé en haut à gau
 Il part de la piste D (`design/critique.md`) et change ses couleurs, la police des titres (Bricolage Grotesque) et les arrondis dans `site/css/coulure.css` ; `app.js` dessine le pot et le ruban, qui suit la hauteur de la page. Au chargement, la peinture sort du pot, qui se renverse, puis coule jusqu'en bas (animation coupée quand l'appareil demande moins d'animations).
 Sur les écrans étroits, le contenu se décale un peu vers la droite pour laisser la place au ruban. Le texte garde un contraste d'au moins 4.5:1.
 
-La navigation est un **menu « éventail »** : le bouton « Menu », tout à gauche de l'en-tête, ouvre un éventail : un halo l'entoure et six pilules lilas (une icône dans un rond blanc + le nom de la page) descendent en quart d'ellipse, l'une après l'autre. Il se ferme avec Échap, un clic à côté ou en quittant le menu au clavier ; à la souris, il s'ouvre sans contour de focus, au clavier le focus va sur la page en cours ; les flèches passent d'une page à l'autre. Avec « réduire les animations », les pilules apparaissent sans bouger. Sans JavaScript, les liens restent affichés en ligne.
+La navigation est un **menu « éventail »** : le bouton « Menu », dans le coin en haut à droite de l'en-tête (avec le nom de la page courante à côté, sur ordinateur), ouvre un éventail : un halo l'entoure et six pilules lilas (le nom de la page + une icône dans un rond blanc, côté droit) descendent vers le bas et la gauche, l'une après l'autre. Chaque page intérieure a aussi un bouton « ← Retour » en haut : il revient à la page d'avant, ou à l'accueil si on arrive directement. Il se ferme avec Échap, un clic à côté ou en quittant le menu au clavier ; à la souris, il s'ouvre sans contour de focus, au clavier le focus va sur la page en cours ; les flèches passent d'une page à l'autre. Avec « réduire les animations », les pilules apparaissent sans bouger. Sans JavaScript, les liens restent affichés en ligne.
 
 Les autres pistes essayées (Étang, Affiche, Vitrail, Coulure nuit, Nuages dorés) restent en maquettes dans `design/propositions-artistiques/`.
 
@@ -156,7 +156,7 @@ Chaque icône est posée à côté d'un mot, donc `alt=""` : le lecteur d'écran
 
 | Fichier | Source | Licence / droits |
 | --- | --- | --- |
-| `site/images/prints/*.jpg` (les prints du calendrier) | [La lanterne de Yuna](https://www.instagram.com/la_lanterne_de_yuna/), illustratrice | © de l'artiste. Le crédit est écrit sous chaque print (page d'accueil et page Print). |
+| `site/images/prints/*.jpg` (les prints du calendrier) | [La lanterne de Yuna](https://www.instagram.com/la_lanterne_de_yuna/), illustratrice | © de l'artiste, utilisées avec son accord. Le crédit est écrit sous chaque print (page d'accueil et page Print). |
 | `site/images/carte-monde.svg` | Frontières [Natural Earth](https://www.naturalearthdata.com/) 1:110m, via le paquet `world-atlas` | Domaine public (Natural Earth) |
 | `site/pays.json` (lois, niveaux) | [ILGA World Database](https://database.ilga.org/), données de juin 2026 | Source citée sur la page Voyager |
 | `site/pays.json` (attitudes) | Williams Institute (UCLA), Global Acceptance Index 2017-2020 | Source citée sur la page Voyager |
@@ -192,7 +192,7 @@ Les 8 contrôles du rendu professionnel, passés le 15 décembre 2026 :
 4. **Aucun 404 : oui** (aucune réponse 4xx sur ces 10 pages).
 5. **Au plus deux fautes d'orthographe : à relire par moi.** Je n'en ai pas trouvé à l'écran, mais je ne l'ai pas relu mot à mot.
 6. **Les trois états se voient : oui.** Chargement (« Chargement des manifestations… »), erreur (`data.json` bloqué → « Impossible de charger les manifestations… »), liste vide (« zzzz » → « Aucune manif ne correspond à ta recherche. »).
-7. **Sources et licences des images et icônes : oui**, tableau « Sources des icônes » ci-dessus. Pour les prints, seul le crédit est écrit : je dois confirmer l'accord de l'artiste.
+7. **Sources et licences des images et icônes : oui**, tableau « Sources des icônes » ci-dessus.
 8. **Aucun fichier de brouillon : oui.** `.DS_Store` est dans `.gitignore`, aucun fichier « copie », « test » ou « ancien » dans le dépôt.
 
 ## Écarts avec la maquette

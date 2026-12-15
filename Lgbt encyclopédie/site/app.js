@@ -582,6 +582,37 @@ function ajouterMenuEventail() {
 
 ajouterMenuEventail();
 
+// ---------- « ← Retour » sur chaque page intérieure + nom de la page courante à côté de « Menu » ----------
+// Emilie veut « toujours un bouton retour pour ne jamais se perdre » (design/persona.md).
+// Si elle vient d'une autre page de Prisme, « Retour » fait revenir en arrière ; sinon il mène à l'accueil.
+function ajouterRetourEtPageCourante() {
+  const principal = document.querySelector(".contenu-principal");
+  const logo = document.querySelector("a.logo");
+  if (principal && logo && logo.getAttribute("href") === "../index.html") {
+    const retour = creerElement("a", "lien-retour");
+    retour.href = logo.href;
+    const fleche = creerElement("span", "", "←");
+    fleche.setAttribute("aria-hidden", "true");
+    retour.append(fleche, creerElement("span", "", "Retour"));
+    retour.addEventListener("click", function (evenement) {
+      let memeSite = false;
+      try { memeSite = document.referrer !== "" && new URL(document.referrer).origin === location.origin; } catch (e) { memeSite = false; }
+      if (memeSite && history.length > 1) {
+        evenement.preventDefault();
+        history.back();
+      }
+    });
+    principal.prepend(retour);
+  }
+  const texte = document.querySelector(".nav-eventail [aria-current='page'] .eventail-texte");
+  const boutonMenu = document.querySelector(".bouton-menu");
+  if (texte && boutonMenu) {
+    boutonMenu.append(creerElement("span", "bouton-menu-page", "· " + texte.textContent.trim()));
+  }
+}
+
+ajouterRetourEtPageCourante();
+
 // ---------- Comptes : serveur PHP + MySQL (dossier api/) ----------
 // Le site doit être ouvert par MAMP (http://localhost:8888), pas en double-cliquant le fichier.
 const API = adresse("api/compte.php");

@@ -1,23 +1,23 @@
 # Contrastes et parcours au clavier
 
-**Mesure :** formule de contraste WCAG (la même que WebAIM), calculée le 15 décembre 2026 sur les couleurs réelles du site (`site/css/style.css` et `site/css/coulure.css`). **À refaire par moi dans [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/)** pour confirmer chaque ligne avant le rendu.
+**Mesure :** [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/), le 15 décembre 2026, sur les couleurs réelles du site (`site/css/style.css` et `site/css/coulure.css`). J'ai d'abord calculé chaque ratio avec la formule WCAG, puis confirmé les 10 paires dans WebAIM (seules les couleurs ont été envoyées). WebAIM arrondit vers le bas, d'où 5,64 au lieu de 5,65.
 
 Minimum : 4,5:1 pour le texte, 3:1 pour les grands textes et les contours.
 
 | Élément | Texte | Fond | Ratio | OK ? |
 | --- | --- | --- | --- | --- |
 | Titres et texte courant | `#1f1b3a` | `#eef1f7` | **14,5:1** | oui |
-| Texte discret | `#4f4a68` | `#eef1f7` | **7,4:1** | oui |
-| Liens et étiquettes violettes | `#6b3fd4` | `#eef1f7` | **5,7:1** | oui |
-| Bouton principal « Ouvrir le print » | `#ffffff` | `#6b3fd4` | **6,4:1** | oui |
+| Texte discret | `#4f4a68` | `#eef1f7` | **7,38:1** | oui |
+| Liens et étiquettes violettes | `#6b3fd4` | `#eef1f7` | **5,64:1** | oui |
+| Bouton principal « Ouvrir le print » | `#ffffff` | `#6b3fd4` | **6,38:1** | oui |
 | Bouton « Se connecter » | `#1f1b3a` | `#f5d90a` | **11,6:1** | oui |
 | Menu et texte de l'en-tête | `#f6f3ff` | `#1f1b3a` | **15,0:1** | oui |
-| Texte discret de l'en-tête | `#c9c4e0` | `#1f1b3a` | **9,8:1** | oui |
-| Pilules du menu | `#1f1b3a` | `#c9a7ec` | **8,0:1** | oui |
-| Pilule de la page courante | `#ffffff` | `#6b3fd4` | **6,4:1** | oui |
-| Pire cas du fond céleste (violet sur le halo lilas) | `#6b3fd4` | `#e7e3fb` + halo à 15 % | **4,7:1** | oui |
+| Texte discret de l'en-tête | `#c9c4e0` | `#1f1b3a` | **9,76:1** | oui |
+| Pilules du menu | `#1f1b3a` | `#c9a7ec` | **8,01:1** | oui |
+| Pilule de la page courante | `#ffffff` | `#6b3fd4` | **6,38:1** | oui |
+| Pire cas du fond céleste (violet sur le halo lilas) | `#6b3fd4` | `#dfd8fa` (`#e7e3fb` + halo à 15 %) | **4,66:1** | oui |
 
-**Un défaut trouvé et corrigé le 15 décembre :** avec les halos du fond à 35 %, le texte violet tombait à **4,14:1** (sous 4,5). Les halos sont passés à 15 % et 20 % : le pire cas est maintenant 4,7:1.
+**Un défaut trouvé et corrigé le 15 décembre :** avec les halos du fond à 35 %, le texte violet tombait à **4,14:1** (sous 4,5). Les halos sont passés à 15 % et 20 % : le pire cas est maintenant 4,66:1.
 
 ## Ce qui ne passe pas par la couleur seule
 
