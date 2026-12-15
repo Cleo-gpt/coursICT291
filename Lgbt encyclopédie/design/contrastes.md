@@ -4,6 +4,26 @@
 
 Minimum : 4,5:1 pour le texte, 3:1 pour les grands textes et les contours.
 
+## Maquette finale (`maquette-finale.html`, piste D avec Nunito)
+
+Mesuré dans WebAIM le 15 décembre 2026, sur les couleurs de la piste D. Tout passe sans correction de couleur : la seule correction de la maquette est la police (Nunito à la place de la police à empattements et de la police étroite).
+
+| Élément | Texte | Fond | Ratio | OK ? |
+| --- | --- | --- | --- | --- |
+| Texte courant | `#2a1845` | `#f6f1fc` | **14,3:1** | oui |
+| Texte secondaire | `#54456d` | `#f6f1fc` | **7,71:1** | oui |
+| Texte discret | `#6b5e82` | `#f6f1fc` | **5,32:1** | oui |
+| Étiquettes violettes | `#5a32bd` | `#f6f1fc` | **7,20:1** | oui |
+| Étiquettes violettes sur bloc doux | `#5a32bd` | `#ece3fa` | **6,44:1** | oui |
+| Texte discret sur bloc doux | `#6b5e82` | `#ece3fa` | **4,77:1** | oui (le plus juste) |
+| Bouton principal | `#ffffff` | `#6b3fd4` | **6,38:1** | oui |
+| En-tête | `#fbf8ff` | `#3a1f6b` | **12,5:1** | oui |
+| Texte discret de l'en-tête | `#cbbde6` | `#3a1f6b` | **7,53:1** | oui |
+| Texte sur jaune | `#2a1845` | `#f5d90a` | **11,2:1** | oui |
+| Numéros du calendrier | `#2a1845` | `#fbe0df` | **12,7:1** | oui |
+
+## Site actuel (style Coulure)
+
 | Élément | Texte | Fond | Ratio | OK ? |
 | --- | --- | --- | --- | --- |
 | Titres et texte courant | `#1f1b3a` | `#eef1f7` | **14,5:1** | oui |

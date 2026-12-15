@@ -43,6 +43,7 @@ Lgbt encyclopédie/
 │   │                      03-detail-mobile.png (export e2-4, version grise)
 │   ├── README.md          Les 9 éléments du dossier design : où est quoi, ce qui reste à faire
 │   ├── persona.md, user-flow.md, brief.md, contrastes.md, choix.md
+│   ├── maquette-finale.html + .png  La piste D corrigée (Nunito), avec ses captures
 │   ├── tests-utilisateurs.md  Fiche du test utilisateur (e2-7), à remplir pendant le test
 │   ├── propositions/      Les 4 pistes graphiques (images + maquettes HTML)
 │   ├── critique.md        Critique des 4 pistes
