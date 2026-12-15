@@ -278,12 +278,37 @@ body {
 .nav-eventail.en-fermeture .eventail-centre { transition: transform 0.25s ease-in 0.45s, opacity 0.2s ease 0.5s; }
 .voile-menu.en-fermeture { transition: opacity 0.3s ease 0.4s; }
 
+/* Écran large (900 px et plus) : bouton au milieu de l'en-tête, demi-cercle du milieu vers les bords.
+   Les pilules de droite ont leur rond à gauche ; trois vagues : milieu, côtés, bords */
+@media (min-width: 900px) {
+  .header-site:has(.bouton-menu) { position: relative; }
+  .header-site .bouton-menu { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+}
+.nav-site.nav-eventail .lien-nav.a-droite { right: auto; left: calc(var(--x) - 33px); flex-direction: row; padding: 0 22px 0 0; }
+.nav-site.nav-eventail.en-milieu .lien-nav {
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.25) calc(0.15s + var(--i) * 120ms),
+    opacity 0.25s ease calc(0.15s + var(--i) * 120ms),
+    background-color 0.15s ease, color 0.15s ease;
+}
+.nav-eventail.en-milieu .eventail-traits .trait,
+.nav-eventail.en-milieu .eventail-traits circle { transition-delay: calc(0.2s + var(--i) * 120ms); }
+.nav-site.nav-eventail.en-milieu.en-fermeture .lien-nav {
+  transition:
+    transform 0.34s cubic-bezier(0.55, 0, 0.8, 0.2) calc((2 - var(--i)) * 70ms),
+    opacity 0.2s ease calc(0.14s + (2 - var(--i)) * 70ms),
+    background-color 0.15s ease, color 0.15s ease;
+}
+.nav-eventail.en-milieu.en-fermeture .eventail-traits .trait { transition: stroke-dashoffset 0.22s ease-in calc(0.18s + (2 - var(--i)) * 50ms); }
+.nav-eventail.en-milieu.en-fermeture .eventail-traits circle { transition: opacity 0.15s ease calc(0.3s + (2 - var(--i)) * 30ms); }
+
 /* Ouvert */
 .nav-eventail.ouvert .eventail-centre { transform: none; opacity: 1; }
 .nav-eventail.ouvert .eventail-traits path { stroke-dashoffset: 0; }
 .nav-eventail.ouvert .eventail-traits circle { opacity: 1; }
 .nav-site.nav-eventail.ouvert .lien-nav { transform: none; opacity: 1; }
 .nav-site.nav-eventail.ouvert .lien-nav:hover { transform: translateX(-6px); transition-delay: 0s; }
+.nav-site.nav-eventail.ouvert .lien-nav.a-droite:hover { transform: translateX(6px); }
 
 @media (prefers-reduced-motion: reduce) {
   .eventail-centre,

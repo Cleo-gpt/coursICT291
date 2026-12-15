@@ -475,34 +475,60 @@ function ajouterMenuEventail() {
   nav.prepend(centre, traits);
 
   // Place l'éventail sur le bouton : chaque pilule sur un quart d'ellipse qui descend du bouton
+  // Écran large : bouton au milieu de l'en-tête, demi-cercle qui s'ouvre du milieu vers les bords.
+  // Écran étroit : bouton dans le coin, quart d'ellipse qui descend vers la gauche.
+  const ecranLarge = matchMedia("(min-width: 900px)");
+
+  // Place l'éventail sur le bouton
   function placer() {
     const rond = bouton.querySelector(".bouton-menu-rond").getBoundingClientRect();
     const bx = rond.left + rond.width / 2, by = rond.top + rond.height / 2;
     nav.style.left = bx + "px";
     nav.style.top = by + "px";
+    const milieu = ecranLarge.matches;
+    nav.classList.toggle("en-milieu", milieu);
     const largeur = Math.max.apply(null, liens.map(function (lien) { return lien.offsetWidth; }));
-    const rayonX = Math.max(40, Math.min(360, bx - (largeur - 28) - 10));
-    // Écran bas (téléphone à l'horizontale) : les pilules se resserrent pour rester visibles
-    const pas = Math.max(52, Math.min(ecart, (innerHeight - by - 40 - premiere) / Math.max(1, liens.length - 1)));
-    const rayonY = premiere + pas * (liens.length - 1);
     let dessin = "";
-    const depart = [0.35, -0.94], arrivee = [0.5, 0.87]; // l'arc va de « en haut à droite » à « en bas à droite », par la gauche
-    dessin += `<path class="arc" pathLength="1" d="M${(rayonArc * depart[0]).toFixed(1)} ${(rayonArc * depart[1]).toFixed(1)} A${rayonArc} ${rayonArc} 0 1 0 ${(rayonArc * arrivee[0]).toFixed(1)} ${(rayonArc * arrivee[1]).toFixed(1)}"/>`;
-    liens.forEach(function (lien, i) {
-      const y = premiere + pas * i;
-      const x = -rayonX * Math.sqrt(Math.max(0, 1 - (y / rayonY) * (y / rayonY)));
-      lien.style.setProperty("--x", x.toFixed(1) + "px");
-      lien.style.setProperty("--y", y + "px");
-      lien.style.setProperty("--i", i);
-      // Les points sont répartis régulièrement sur l'arc (de 190° à 80°), chacun relié à sa pilule
-      const angle = (190 - (110 * i) / Math.max(1, liens.length - 1)) * Math.PI / 180;
-      const px = rayonArc * Math.cos(angle), py = rayonArc * Math.sin(angle);
-      const longueur = Math.hypot(x - px, y - py), ux = (x - px) / longueur, uy = (y - py) / longueur;
-      const x1 = px.toFixed(1), y1 = py.toFixed(1);
-      dessin += `<path class="trait" pathLength="1" style="--i:${i}" d="M${x1} ${y1}L${(x - ux * 33).toFixed(1)} ${(y - uy * 33).toFixed(1)}"/>`
-        + `<circle cx="${x1}" cy="${y1}" r="5" style="--i:${i}"/>`;
-    });
+    if (milieu) {
+      const rayonX = Math.max(80, Math.min(520, Math.min(bx, innerWidth - bx) - (largeur - 33) - 12));
+      const rayonY = Math.max(200, Math.min(330, innerHeight - by - 50));
+      dessin += `<path class="arc" pathLength="1" d="M${-rayonArc} 0 A${rayonArc} ${rayonArc} 0 0 0 ${rayonArc} 0"/>`;
+      liens.forEach(function (lien, i) {
+        const angle = (180 - (180 * (i + 0.5)) / liens.length) * Math.PI / 180;
+        // Ordre d'apparition : du milieu vers les bords (Dico et Manifs, puis Prints et Voyager, puis les extrémités)
+        const rang = Math.round(Math.abs(i - (liens.length - 1) / 2) - 0.5);
+        const x = rayonX * Math.cos(angle), y = rayonY * Math.sin(angle);
+        const px = rayonArc * Math.cos(angle), py = rayonArc * Math.sin(angle);
+        dessin += relier(lien, x, y, px, py, rang);
+      });
+    } else {
+      // Écran bas (téléphone à l'horizontale) : les pilules se resserrent pour rester visibles
+      const rayonX = Math.max(40, Math.min(360, bx - (largeur - 28) - 10));
+      const pas = Math.max(52, Math.min(ecart, (innerHeight - by - 40 - premiere) / Math.max(1, liens.length - 1)));
+      const rayonY = premiere + pas * (liens.length - 1);
+      const depart = [0.35, -0.94], arrivee = [0.5, 0.87]; // l'arc va de « en haut à droite » à « en bas à droite », par la gauche
+      dessin += `<path class="arc" pathLength="1" d="M${(rayonArc * depart[0]).toFixed(1)} ${(rayonArc * depart[1]).toFixed(1)} A${rayonArc} ${rayonArc} 0 1 0 ${(rayonArc * arrivee[0]).toFixed(1)} ${(rayonArc * arrivee[1]).toFixed(1)}"/>`;
+      liens.forEach(function (lien, i) {
+        const y = premiere + pas * i;
+        const x = -rayonX * Math.sqrt(Math.max(0, 1 - (y / rayonY) * (y / rayonY)));
+        // Les points sont répartis régulièrement sur l'arc (de 190° à 80°)
+        const angle = (190 - (110 * i) / Math.max(1, liens.length - 1)) * Math.PI / 180;
+        dessin += relier(lien, x, y, rayonArc * Math.cos(angle), rayonArc * Math.sin(angle), i);
+      });
+    }
     traits.innerHTML = dessin;
+  }
+
+  // Pose une pilule en (x, y) — son rond y est centré — et trace le trait depuis le point (px, py) de l'arc.
+  // « ordre » règle quand elle apparaît (--i dans coulure.css).
+  function relier(lien, x, y, px, py, ordre) {
+    lien.classList.toggle("a-droite", x > 0.5);
+    lien.style.setProperty("--x", x.toFixed(1) + "px");
+    lien.style.setProperty("--y", y.toFixed(1) + "px");
+    lien.style.setProperty("--i", ordre);
+    const longueur = Math.hypot(x - px, y - py), ux = (x - px) / longueur, uy = (y - py) / longueur;
+    return `<path class="trait" pathLength="1" style="--i:${ordre}" d="M${px.toFixed(1)} ${py.toFixed(1)}L${(x - ux * 33).toFixed(1)} ${(y - uy * 33).toFixed(1)}"/>`
+      + `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5" style="--i:${ordre}"/>`;
   }
 
   liens.forEach(function (lien) {
