@@ -89,7 +89,7 @@ Le persona est Emilie (voir `design/persona.md`). Ses notes disent : « à voir 
 ### 3. Un menu qui ne fait pas quitter la page
 
 - **Ce que c'est :** le menu éventail (voir « Style Coulure »). Il s'ouvre par-dessus la page, qui reste là, floue ; Échap ou un clic à côté le referme.
-- **Pourquoi pour Emilie :** son user flow note « rester sur la page mais avoir un effet de plongée / aspiration ». Le menu sort d'un cercle sur le bord de l'écran et garde le retour à un geste (Échap, clic à côté, bouton rond qui devient une croix).
+- **Pourquoi pour Emilie :** son user flow note « rester sur la page mais avoir un effet de plongée / aspiration ». Le menu part du bouton « Menu » et garde le retour à un geste (Échap, clic à côté, bouton rond qui devient une croix).
 - **Où le voir :** bouton « Menu » en haut de chaque page ; code : `ajouterMenuEventail()` dans `site/app.js`, styles à la fin de `site/css/coulure.css`.
 
 ### Alternative écartée
@@ -101,7 +101,7 @@ Garder les polices Nunito servies par Google Fonts (une ligne dans le `<head>`, 
 - **Boutons** — Il dit : « ceci se clique, je t'ai entendu·e ». Le bouton change de couleur en douceur au survol et au clic, avec un halo lavande (visible sur « Ouvrir le print », accueil).
 - **Cartes des manifs** — Il dit : « la liste a changé ». Les cartes apparaissent en fondu au chargement, à chaque recherche et à chaque filtre (accueil et page Manifs).
 - **Erreurs du formulaire** — Il dit : « regarde ici : il y a quelque chose à corriger ». Le message apparaît en fondu dans `#erreurs` (page Manifs, « Proposer une manif », en l'envoyant vide).
-- **Menu éventail** — Il dit : « voilà où tu peux aller, et tu n'as pas quitté la page ». Le bouton « Menu » (en haut de chaque page) ouvre un cercle, un arc et six pilules qui sortent l'une après l'autre ; la page derrière devient floue.
+- **Menu éventail** — Il dit : « voilà où tu peux aller, et tu n'as pas quitté la page ». Le bouton « Menu » (en haut de chaque page) ouvre un halo autour de lui, d'où six pilules descendent l'une après l'autre ; la page derrière devient floue.
 
 Les quatre sont coupés ou simplifiés quand l'appareil demande moins d'animations (`prefers-reduced-motion: reduce`, à la fin de `css/style.css` et de `css/coulure.css`).
 
@@ -117,7 +117,7 @@ Le site porte le style **Coulure** : un pot de peinture renversé en haut à gau
 Il part de la piste D (`design/critique.md`) et change ses couleurs, la police des titres (Bricolage Grotesque) et les arrondis dans `site/css/coulure.css` ; `app.js` dessine le pot et le ruban, qui suit la hauteur de la page. Au chargement, la peinture sort du pot, qui se renverse, puis coule jusqu'en bas (animation coupée quand l'appareil demande moins d'animations).
 Sur les écrans étroits, le contenu se décale un peu vers la droite pour laisser la place au ruban. Le texte garde un contraste d'au moins 4.5:1.
 
-La navigation est un **menu « éventail »** : le bouton rond « Menu » de l'en-tête ouvre un grand cercle d'où partent un arc et des traits vers six pilules lilas (une icône dans un rond blanc + le nom de la page), qui se déploient l'une après l'autre. Il se ferme avec Échap, un clic à côté ou en quittant le menu au clavier ; les flèches passent d'une page à l'autre. Avec « réduire les animations », les pilules apparaissent sans bouger. Sans JavaScript, les liens restent affichés en ligne.
+La navigation est un **menu « éventail »** : le bouton « Menu », tout à gauche de l'en-tête, ouvre un éventail : un halo l'entoure et six pilules lilas (une icône dans un rond blanc + le nom de la page) descendent en quart d'ellipse, l'une après l'autre. Il se ferme avec Échap, un clic à côté ou en quittant le menu au clavier ; à la souris, il s'ouvre sans contour de focus, au clavier le focus va sur la page en cours ; les flèches passent d'une page à l'autre. Avec « réduire les animations », les pilules apparaissent sans bouger. Sans JavaScript, les liens restent affichés en ligne.
 
 Les autres pistes essayées (Étang, Affiche, Vitrail, Coulure nuit, Nuages dorés) restent en maquettes dans `design/propositions-artistiques/`.
 
