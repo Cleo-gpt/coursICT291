@@ -4,7 +4,7 @@ Mesures faites le 15 décembre 2026 sur le site, à 390 px de large. Les sources
 
 ## 1. Pour qui, pour quoi
 
-- **Persona :** Emilie, 23 ans, étudiante en cybersécurité, lesbienne, très engagée. Aujourd'hui, elle doit chercher les manifs une par une, sur des sites différents. Voir [design/persona.md](design/persona.md).
+- **Persona :** Émilie, 23 ans, lausannoise, étudiante en cybersécurité, lesbienne, très engagée. Elle a peu de temps entre ses études et son engagement, et du mal à distinguer les sources fiables : les manifs sont éparpillées sur des sites et des réseaux différents. Voir [design/persona.md](design/persona.md).
 - **Tâche principale :** « Trouver la prochaine manif près de chez moi et l'ajouter à mon agenda. » Voir [design/user-flow.md](design/user-flow.md).
 
 Je fais cette tâche sur le site, de bout en bout : accueil → recherche « Lausanne » → « Voir le détail » → « Ajouter à l'agenda » → le bouton devient « Dans mon agenda ✓ ».

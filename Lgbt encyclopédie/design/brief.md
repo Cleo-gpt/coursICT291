@@ -8,7 +8,7 @@ Prisme est un site pour les personnes LGBTQIA+ qui veulent savoir ce qui se pass
 
 ## 2. Pour qui
 
-Emilie, 23 ans, étudiante en cybersécurité, lesbienne, très engagée ([persona.md](persona.md)).
+Émilie, 23 ans, lausannoise, étudiante en cybersécurité, lesbienne, très engagée ([persona.md](persona.md)).
 **Tâche principale :** trouver la prochaine manif près de chez elle et l'ajouter à son agenda ([user-flow.md](user-flow.md)).
 
 ## 3. Écrans
