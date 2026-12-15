@@ -405,9 +405,130 @@ function dessinerRuban() {
     }
   }
   if (premiere) {
-    ruban.classList.add("coule");
+    peindreRuban();
   }
   document.querySelector(".pot-coulure").style.top = (haut - 70) + "px";
+}
+
+// ---------- La peinture qui coule ----------
+// Chaque bande a des « filets » : un morceau de peinture qui va de « queue » à « tete », en fraction de la bande
+// (0 = sortie du pot, 1 = bout de la bande). Le filet attaché au pot s'allonge quand le pot est renversé ;
+// quand on relève le pot, il se détache : sa tête finit de descendre et sa queue la suit, depuis là où la
+// peinture en était. Les deux avancent en accélérant, comme avec la pesanteur.
+const filets = [[], [], [], [], [], []];
+const mouvementCalme = matchMedia("(prefers-reduced-motion: reduce)");
+let tempsPrecedent = null;
+let peintureAnimee = false;
+
+function vitessePeinture(position) {
+  return 0.12 + 1.1 * position; // fraction de bande par seconde : lente au départ, de plus en plus vite
+}
+
+// Dessine chaque bande avec ses filets (stroke-dasharray : morceaux de peinture séparés par des vides)
+function peindreRuban() {
+  const ruban = document.querySelector(".ruban-coulure");
+  if (!ruban) {
+    return;
+  }
+  const bandes = ruban.querySelectorAll("path"), gouttes = ruban.querySelectorAll("circle");
+  filets.forEach(function (liste, i) {
+    if (!bandes[i]) {
+      return;
+    }
+    const morceaux = liste.filter(function (f) { return f.tete - f.queue > 0.0005; })
+      .map(function (f) { return [f.queue, f.tete]; })
+      .sort(function (x, y) { return x[0] - y[0]; });
+    if (!morceaux.length) {
+      bandes[i].style.visibility = "hidden";
+    } else {
+      const motif = [];
+      let fin = morceaux[0][0];
+      morceaux.forEach(function ([debut, bout]) {
+        if (motif.length) {
+          motif.push(Math.max(0, debut - fin)); // le vide entre deux filets
+        }
+        motif.push(bout - Math.max(debut, fin));
+        fin = Math.max(fin, bout);
+      });
+      motif.push(3);
+      bandes[i].style.visibility = "";
+      bandes[i].style.strokeDasharray = motif.map(function (n) { return n.toFixed(4); }).join(" ");
+      bandes[i].style.strokeDashoffset = (-morceaux[0][0]).toFixed(4);
+    }
+    const goutte = gouttes[i];
+    if (goutte) {
+      // La goutte tombe quand un filet touche le bout de la bande, et part quand ce filet a fini de passer
+      const posee = liste.some(function (f) { return f.tete >= 0.999 && f.queue < 0.96; });
+      if (posee) {
+        goutte.classList.remove("partie");
+        goutte.classList.add("tombee");
+      } else if (goutte.classList.contains("tombee")) {
+        goutte.classList.replace("tombee", "partie");
+      } else if (goutte.classList.contains("partie") && liste.some(function (f) { return f.attache; })) {
+        // Nouvelle coulée : la goutte repart d'en haut, sans animation, pour pouvoir tomber à nouveau
+        goutte.style.transition = "none";
+        goutte.classList.remove("partie");
+        goutte.getBoundingClientRect();
+        goutte.style.transition = "";
+      }
+    }
+  });
+}
+
+function etapePeinture(maintenant) {
+  const dt = Math.min(0.05, (maintenant - tempsPrecedent) / 1000);
+  tempsPrecedent = maintenant;
+  let encore = false;
+  filets.forEach(function (liste, i) {
+    liste.forEach(function (f) {
+      if (f.attenteTete > 0) {
+        f.attenteTete -= dt;
+      } else {
+        f.tete = Math.min(1, f.tete + vitessePeinture(f.tete) * dt);
+      }
+      if (!f.attache) {
+        if (f.attenteQueue > 0) {
+          f.attenteQueue -= dt;
+        } else {
+          f.queue = Math.min(f.tete, f.queue + vitessePeinture(f.queue) * dt);
+        }
+      }
+      encore = encore || f.tete < 1 || !f.attache;
+    });
+    filets[i] = liste.filter(function (f) { return f.attache || f.queue < 0.999; });
+  });
+  peindreRuban();
+  if (encore) {
+    requestAnimationFrame(etapePeinture);
+  } else {
+    peintureAnimee = false;
+  }
+}
+
+// verse = true : le pot est renversé, la peinture sort ; false : il est relevé, la peinture finit de couler
+function animerPeinture(verse, retard) {
+  filets.forEach(function (liste, i) {
+    const decalage = retard + i * 0.07; // les bandes partent l'une après l'autre
+    if (verse) {
+      liste.push({ queue: 0, tete: 0, attache: true, attenteTete: decalage, attenteQueue: 0 });
+    } else {
+      liste.forEach(function (f) {
+        if (f.attache) {
+          f.attache = false;
+          f.attenteQueue = decalage;
+        }
+      });
+    }
+    if (mouvementCalme.matches) { // sans animation : la peinture est là, ou elle n'y est plus
+      filets[i] = verse ? [{ queue: 0, tete: 1, attache: true, attenteTete: 0, attenteQueue: 0 }] : [];
+    }
+  });
+  peindreRuban();
+  if (!peintureAnimee && !mouvementCalme.matches) {
+    peintureAnimee = true;
+    tempsPrecedent = performance.now();
+    requestAnimationFrame(etapePeinture);
+  }
 }
 
 function decorerCoulure() {
@@ -428,18 +549,14 @@ function decorerCoulure() {
   nommerPot();
   pot.addEventListener("click", function () {
     pot.classList.add("interactif"); // l'animation du chargement laisse la place aux transitions
-    if (pot.classList.toggle("releve")) {
-      ruban.classList.remove("coule");
-      ruban.classList.add("vide");
-    } else {
-      // La peinture recoule depuis le haut : on relance l'animation du chargement
-      ruban.classList.remove("vide", "coule");
-      ruban.getBoundingClientRect();
-      ruban.classList.add("coule");
-    }
+    const releve = pot.classList.toggle("releve");
+    // Relevé : la peinture s'arrête de sortir dès que le pot se redresse (0,15 s) ;
+    // renversé : elle ressort quand le pot a basculé (0,4 s)
+    animerPeinture(!releve, releve ? 0.15 : 0.4);
     nommerPot();
   });
   dessinerRuban();
+  animerPeinture(true, 0.55); // au chargement : le pot bascule, puis la peinture coule
   // Le contenu change de hauteur (cartes chargées, filtres…) : le ruban suit
   new ResizeObserver(function () { requestAnimationFrame(dessinerRuban); })
     .observe(document.querySelector(".contenu-principal") || document.body);

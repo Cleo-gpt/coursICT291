@@ -59,51 +59,26 @@ button.pot-coulure:not(:disabled):not(.lien-bouton):hover, .pot-coulure:focus, .
   .pot-coulure:hover svg { transform: rotate(-7deg); }
 }
 .pot-coulure:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
-/* Pot relevé : la peinture finit de s'écouler (la fin des bandes descend et disparaît), les gouttes s'en vont */
+/* Le pot bascule : au chargement (animation), puis à chaque clic (transition). La peinture elle-même
+   est animée par app.js (animerPeinture), pour que l'écoulement parte toujours de ce qui a déjà coulé */
 .pot-coulure.interactif .pot-bascule { animation: none; transform: rotate(-140deg); transform-origin: 70px 70px; transition: transform 0.7s cubic-bezier(0.3, 1.5, 0.5, 1); }
 .pot-coulure.interactif.releve .pot-bascule { transform: translate(6px, 26px) rotate(-8deg); }
-.ruban-coulure.vide path { stroke-dasharray: 1 1; animation: ecoule 1.9s cubic-bezier(0.5, 0, 0.85, 0.6) calc(0.25s + var(--i) * 70ms) both; }
-.ruban-coulure.vide circle { animation: goutte-part 0.5s ease-in calc(1.9s + var(--i) * 80ms) both; }
-@keyframes ecoule {
-  from { stroke-dashoffset: 0; }
-  to   { stroke-dashoffset: -1; }
-}
-@keyframes goutte-part {
-  from { transform: none; opacity: 1; }
-  to   { transform: translateY(30px); opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .pot-coulure.interactif .pot-bascule { transition: none; }
-  .ruban-coulure.vide path, .ruban-coulure.vide circle { animation: none; opacity: 0; }
-}
-/* La peinture sort du pot : le pot se renverse, les six bandes coulent jusqu'en bas, puis les gouttes tombent */
 @media (prefers-reduced-motion: no-preference) {
   .pot-coulure .pot-bascule {
     transform-origin: 70px 70px;
     animation: pot-bascule 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) both;
-  }
-  .ruban-coulure.coule path {
-    stroke-dasharray: 1 1;
-    animation: coulee 2.4s cubic-bezier(0.45, 0, 0.7, 1) both;
-    animation-delay: calc(0.55s + var(--i) * 70ms);
-  }
-  .ruban-coulure.coule circle {
-    animation: goutte 0.45s cubic-bezier(0.5, 0, 1, 1) both;
-    animation-delay: calc(2.9s + var(--i) * 110ms);
   }
 }
 @keyframes pot-bascule {
   from { transform: rotate(-60deg); }
   to   { transform: rotate(-140deg); }
 }
-@keyframes coulee {
-  from { stroke-dashoffset: 1; }
-  to   { stroke-dashoffset: 0; }
-}
-@keyframes goutte {
-  from { transform: translateY(-26px); opacity: 0; }
-  30%  { opacity: 1; }
-  to   { transform: none; opacity: 1; }
+/* Les gouttes : elles tombent quand la bande arrive en bas, et partent quand la bande a fini de s'écouler */
+.ruban-coulure circle { opacity: 0; transform: translateY(-26px); transition: transform 0.45s cubic-bezier(0.5, 0, 1, 1), opacity 0.3s ease; }
+.ruban-coulure circle.tombee { opacity: 1; transform: none; }
+.ruban-coulure circle.partie { opacity: 0; transform: translateY(30px); }
+@media (prefers-reduced-motion: reduce) {
+  .pot-coulure.interactif .pot-bascule, .ruban-coulure circle { transition: none; }
 }
 .btn-primaire { box-shadow: 0 5px 0 color-mix(in srgb, var(--color-primary) 70%, #000); }
 .print-du-jour { transform: rotate(-1deg); }
