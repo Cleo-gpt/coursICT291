@@ -2,7 +2,9 @@
 
 Prisme est fait pour Emilie, 23 ans, lesbienne et très engagée : elle y trouve vite les manifs des fiertés les plus proches de chez elle, et apprend les mots des autres orientations dans le Dico.
 
-**Site en ligne :** https://cleo-gpt.github.io/coursICT291/Lgbt%20encyclop%C3%A9die/site/
+Site : https://cleo-gpt.github.io/coursICT291/Lgbt%20encyclop%C3%A9die/site/
+
+Dossiers du rendu : [design/](design/) (note 1) · [UX.md](UX.md) · [TESTS.md](TESTS.md) · [fiche d'architecture](documents/fiche-architecture.md)
 
 Calendrier du mois des fiertés, prints, dico, manifs et conseils voyage (projet ICT 291).
 
@@ -33,16 +35,21 @@ Lgbt encyclopédie/
 ├── serveur/               Mise en place MySQL : GUIDE.md + schema.sql
 │   ├── traductions/       interface.tsv (FR → 9 langues) + generer.mjs qui refait site/langues/
 │   └── carte/             Scripts qui refont pays.json (ILGA World) et la carte de Voyager
+├── UX.md                  Recherche UX : persona, brief → site, 5 critères, point faible
+├── TESTS.md               Plan de test (6 cas), test croisé, corrections, nouveau test
 ├── design/
 │   ├── wireframes/        Wireframes (.dc.html + support.js, à garder ensemble)
 │   │                      + 01-accueil-mobile.png, 02-recherche-filtre.png,
 │   │                      03-detail-mobile.png (export e2-4, version grise)
+│   ├── README.md          Les 9 éléments du dossier design : où est quoi, ce qui reste à faire
+│   ├── persona.md, user-flow.md, brief.md, contrastes.md, choix.md
 │   ├── tests-utilisateurs.md  Fiche du test utilisateur (e2-7), à remplir pendant le test
 │   ├── propositions/      Les 4 pistes graphiques (images + maquettes HTML)
 │   ├── critique.md        Critique des 4 pistes
 │   └── audits/            Daltonisme, eCH-0059, WCAG avancé
 └── documents/
     ├── consignes/         Fiches du cours (PDF)
+    ├── fiche-architecture.md  Fiche d'entretien (note 3), à recopier sur papier
     └── idees/             Idée de départ, croquis, notes manuscrites
 ```
 
@@ -63,13 +70,40 @@ Les fiches ajoutées par le formulaire restent affichées jusqu'au rechargement 
 
 Sous la recherche de l'accueil, jusqu'à 5 titres ou villes sont proposés. ↓ et ↑ pour les parcourir, Entrée pour choisir, Échap pour fermer. La recherche attend 200 ms après la dernière lettre.
 
+## Ce que j'ai ajouté
+
+Le persona est Emilie (voir `design/persona.md`). Ses notes disent : « à voir si ça expose pas trop » et « toujours un bouton retour ».
+
+### 1. Le bouton « Sortie rapide »
+
+- **Ce que c'est :** un bouton en bas de chaque page. Un clic déconnecte la personne, la ramène à l'accueil de Prisme et remplace la page quittée dans l'historique : le bouton « Retour » du navigateur ne rouvre pas la page où elle était.
+- **Pourquoi pour Emilie :** elle est très présente sur les réseaux et peut consulter Prisme dans un endroit où quelqu'un regarde son écran. Elle quitte en un geste, sans laisser de trace.
+- **Où le voir :** en bas de chaque page (`site/index.html`, bouton `.sortie-rapide`) ; le code est la fonction `sortieRapide()` dans `site/app.js`.
+
+### 2. La carte du monde de Voyager
+
+- **Ce que c'est :** une carte où chaque pays est colorié selon ses lois sur les personnes LGBTQIA+ (4 niveaux), avec une fiche par pays : lois, attitudes de la population, conseil de sécurité.
+- **Pourquoi pour Emilie :** ses notes demandent « information sur la communauté LGBT friendly dans le monde ». Les couleurs ne sont jamais seules : chaque pays a aussi sa fiche en texte, et la légende écrit les niveaux.
+- **Où le voir :** page Voyager (`site/pages/voyager.html`), données dans `site/pays.json`.
+
+### 3. Un menu qui ne fait pas quitter la page
+
+- **Ce que c'est :** le menu éventail (voir « Style Coulure »). Il s'ouvre par-dessus la page, qui reste là, floue ; Échap ou un clic à côté le referme.
+- **Pourquoi pour Emilie :** son user flow note « rester sur la page mais avoir un effet de plongée / aspiration ». Le menu sort d'un cercle sur le bord de l'écran et garde le retour à un geste (Échap, clic à côté, bouton rond qui devient une croix).
+- **Où le voir :** bouton « Menu » en haut de chaque page ; code : `ajouterMenuEventail()` dans `site/app.js`, styles à la fin de `site/css/coulure.css`.
+
+### Alternative écartée
+
+Garder les polices Nunito servies par Google Fonts (une ligne dans le `<head>`, plus simple). Je l'ai écartée : Google voit l'adresse IP de chaque personne qui ouvre une page, ce qui va contre ce qu'Emilie craint (s'exposer). Les polices sont maintenant des fichiers dans `site/polices/`, et aucune page ne contacte un service extérieur.
+
 ## Micro-interactions
 
-- Les boutons changent de couleur en douceur au survol et au clic, avec un halo lavande. Ils disent : « ceci se clique, je t'ai entendu·e ».
-- Les cartes des manifs apparaissent en fondu, au chargement, à chaque recherche et à chaque filtre. Elles disent : « la liste a changé ».
-- Les erreurs du formulaire « Proposer une manif » apparaissent en fondu. Elles disent : « regarde ici : il y a quelque chose à corriger ».
+- **Boutons** — Il dit : « ceci se clique, je t'ai entendu·e ». Le bouton change de couleur en douceur au survol et au clic, avec un halo lavande (visible sur « Ouvrir le print », accueil).
+- **Cartes des manifs** — Il dit : « la liste a changé ». Les cartes apparaissent en fondu au chargement, à chaque recherche et à chaque filtre (accueil et page Manifs).
+- **Erreurs du formulaire** — Il dit : « regarde ici : il y a quelque chose à corriger ». Le message apparaît en fondu dans `#erreurs` (page Manifs, « Proposer une manif », en l'envoyant vide).
+- **Menu éventail** — Il dit : « voilà où tu peux aller, et tu n'as pas quitté la page ». Le bouton « Menu » (en haut de chaque page) ouvre un cercle, un arc et six pilules qui sortent l'une après l'autre ; la page derrière devient floue.
 
-Les trois sont coupés quand l'appareil demande moins d'animations (`prefers-reduced-motion: reduce`, à la fin de `css/style.css`).
+Les quatre sont coupés ou simplifiés quand l'appareil demande moins d'animations (`prefers-reduced-motion: reduce`, à la fin de `css/style.css` et de `css/coulure.css`).
 
 ## Vie privée
 
@@ -80,7 +114,7 @@ Les trois sont coupés quand l'appareil demande moins d'animations (`prefers-red
 ## Style Coulure
 
 Le site porte le style **Coulure** : un pot de peinture renversé en haut à gauche, dont le ruban arc-en-ciel ondule le long de la page, sur un fond de ciel pâle semé de petites étoiles or et lilas.
-Il part de la piste D (`design/critique.md`) et change ses couleurs, la police des titres (Bricolage Grotesque) et les arrondis dans `site/css/coulure.css` ; `app.js` dessine le pot et le ruban, qui suit la hauteur de la page.
+Il part de la piste D (`design/critique.md`) et change ses couleurs, la police des titres (Bricolage Grotesque) et les arrondis dans `site/css/coulure.css` ; `app.js` dessine le pot et le ruban, qui suit la hauteur de la page. Au chargement, la peinture sort du pot, qui se renverse, puis coule jusqu'en bas (animation coupée quand l'appareil demande moins d'animations).
 Sur les écrans étroits, le contenu se décale un peu vers la droite pour laisser la place au ruban. Le texte garde un contraste d'au moins 4.5:1.
 
 La navigation est un **menu « éventail »** : le bouton rond « Menu » de l'en-tête ouvre un grand cercle d'où partent un arc et des traits vers six pilules lilas (une icône dans un rond blanc + le nom de la page), qui se déploient l'une après l'autre. Il se ferme avec Échap, un clic à côté ou en quittant le menu au clavier ; les flèches passent d'une page à l'autre. Avec « réduire les animations », les pilules apparaissent sans bouger. Sans JavaScript, les liens restent affichés en ligne.
@@ -113,22 +147,53 @@ Modifications : `width`/`height` de 800 px retirés (la taille est donnée dans 
 
 Les drapeaux du menu de langue (`site/icones/drapeaux/`) sont dessinés pour Prisme en SVG, en version simplifiée : les drapeaux nationaux sont libres de droits. Le romanche n'a pas de drapeau propre : il a le drapeau suisse.
 
+Les six icônes du menu éventail (calendrier, image, livre, mégaphone, globe, cœur) sont dessinées pour Prisme, en SVG, dans `ajouterMenuEventail()` (`site/app.js`) : formes simples, pas de source extérieure, pas de licence à citer.
+Les favicons (`site/images/icones/`) sont faits par `serveur/favicon.mjs` à partir du rond arc-en-ciel du logo (dessiné pour Prisme).
+
 Chaque icône est posée à côté d'un mot, donc `alt=""` : le lecteur d'écran lit le mot, pas l'icône deux fois.
 
-## État du projet (semaine 14)
+### Images, carte, données et polices
 
-Vérifié le 8 décembre 2026 sur le site en ligne (fenêtre privée, largeur 390 px).
+| Fichier | Source | Licence / droits |
+| --- | --- | --- |
+| `site/images/prints/*.jpg` (les prints du calendrier) | [La lanterne de Yuna](https://www.instagram.com/la_lanterne_de_yuna/), illustratrice | © de l'artiste. Le crédit est écrit sous chaque print (page d'accueil et page Print). |
+| `site/images/carte-monde.svg` | Frontières [Natural Earth](https://www.naturalearthdata.com/) 1:110m, via le paquet `world-atlas` | Domaine public (Natural Earth) |
+| `site/pays.json` (lois, niveaux) | [ILGA World Database](https://database.ilga.org/), données de juin 2026 | Source citée sur la page Voyager |
+| `site/pays.json` (attitudes) | Williams Institute (UCLA), Global Acceptance Index 2017-2020 | Source citée sur la page Voyager |
+| `site/polices/nunito-*.woff2` | [Nunito](https://fonts.google.com/specimen/Nunito) (fichiers copiés, rien n'est chargé depuis Google) | SIL Open Font License 1.1 (`site/polices/OFL.txt`) |
+| `site/polices/bricolage-grotesque.woff2` | [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque) | SIL Open Font License 1.1 |
+| `site/icones/drapeaux/*.svg` | dessinés pour Prisme | libres (drapeaux nationaux simplifiés) |
+
+## État du projet
+
+Semaine 14, vérifié le 15 décembre 2026 sur le site (navigateur neuf, largeur 390 px).
 
 | Point | Où j'en suis | Ce qui manque | Semaine prévue |
 | --- | --- | --- | --- |
-| Recevabilité Pages | fait | — (le site s'ouvre en fenêtre privée) | — |
-| Recevabilité data.json fetch | fait | — (`data.json` chargé par `fetch`, statut 200) | — |
-| Recevabilité HTML-CSS-JS | fait | — (ni Bootstrap, ni React, ni `.scss` ; le PHP des comptes ne tourne pas sur Pages, un compte de démo le remplace) | — |
-| 1. Pages, data.json (30 fiches), fetch | fait | — (37 fiches, JSON valide d'après `controle-json.html` ; l'heure est vide pour quelques manifs pas encore annoncées) | — |
-| 2. Recherche ou filtre, formulaire #erreurs | fait | — (« Zurich » → 1 carte, « zzzz » → message ; formulaire vide → 3 erreurs dans `#erreurs`, sans `alert`) | — |
-| 3. 3 micro-interactions, responsive, SVG | fait | — (pas de débordement à 390 px, zones de tap ≥ 24 px, icônes SVG ajoutées cette semaine) | — |
-| 4. Commits réguliers et parlants | fait | — (commits chaque semaine, messages qui disent ce qui change) | — |
+| Recevabilité : site ouvert en navigation privée | à moitié | Il s'ouvre sur GitHub Pages ; l'adresse sur mediamatique.ch reste à publier | 14 |
+| Recevabilité : `data.json` chargé par `fetch` | fait | — (37 fiches, `fetch` dans `chargerTexte()`, statut 200) | — |
+| Recevabilité : HTML, CSS et JavaScript seuls | fait | — (ni Bootstrap, ni React, ni Sass ; `node_modules` n'est pas dans le dépôt) | — |
+| Recevabilité : `release/` et « Release finale » | à faire | À faire à la dernière séance, avec `RELEASE.md` | dernière séance |
+| 1. Site en ligne, `data.json` ≥ 20 fiches, `fetch` | fait | — | — |
+| 2. Recherche ou filtre, formulaire `#erreurs` | fait | — (« zzzz » → message ; formulaire vide → 3 erreurs dans `#erreurs`, sans `alert`) | — |
+| 3. Micro-interactions, responsive, SVG | fait | — (4 micro-interactions, aucun débordement à 390 px sur 10 pages, icônes SVG) | — |
+| 4. Commits réguliers et parlants | fait | — (des commits chaque semaine depuis le 16 septembre) | — |
 | 5. README et journal IA | à moitié | Écrire moi-même, dans le journal IA, ce qui était faux et ce que j'ai corrigé (3 entrées) | 14 |
+| 6. Tests (`TESTS.md`) | à moitié | Plan de 6 cas fait ; reste le test croisé avec un·e camarade, deux corrections avec leur commit, puis le nouveau test | 14 |
+| 7. Recherche UX (`UX.md`) | à moitié | Parties 1, 2, 3 et 5 écrites ; la partie 4 attend le test croisé | 14 |
+| 8. Créativité (« Ce que j'ai ajouté ») | fait | — (3 éléments et une alternative écartée) | — |
+| 9. Rendu professionnel (8 contrôles) | à moitié | 6 contrôles sur 8 passés ; le bouton « Connexion de test » est du texte provisoire visible, et l'orthographe reste à relire par moi (liste ci-dessous) | 14 |
+
+Les 8 contrôles du rendu professionnel, passés le 15 décembre 2026 :
+
+1. **Aucun texte provisoire visible : non.** Le bouton « Connexion de test » (et le pseudo « Compte test ») se voit en ligne, parce que le PHP des vrais comptes ne tourne pas sur GitHub Pages. À décider : le renommer en démo, ou le garder.
+2. **`<title>` propre et `lang="fr"` : oui** sur les 11 pages (« Dico — Prisme », etc.).
+3. **Console sans erreur rouge : oui** sur 10 pages ouvertes à 390 px, y compris pendant la recherche et le formulaire.
+4. **Aucun 404 : oui** (aucune réponse 4xx sur ces 10 pages).
+5. **Au plus deux fautes d'orthographe : à relire par moi.** Je n'en ai pas trouvé à l'écran, mais je ne l'ai pas relu mot à mot.
+6. **Les trois états se voient : oui.** Chargement (« Chargement des manifestations… »), erreur (`data.json` bloqué → « Impossible de charger les manifestations… »), liste vide (« zzzz » → « Aucune manif ne correspond à ta recherche. »).
+7. **Sources et licences des images et icônes : oui**, tableau « Sources des icônes » ci-dessus. Pour les prints, seul le crédit est écrit : je dois confirmer l'accord de l'artiste.
+8. **Aucun fichier de brouillon : oui.** `.DS_Store` est dans `.gitignore`, aucun fichier « copie », « test » ou « ancien » dans le dépôt.
 
 ## Écarts avec la maquette
 
