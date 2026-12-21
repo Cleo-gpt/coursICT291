@@ -7,6 +7,9 @@
 
 /* Police des titres (SIL OFL, servie par le site, rien n'est demandé à Google) */
 @font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; src: url("../polices/bricolage-grotesque.woff2") format("woff2"); }
+/* Police des grandes phrases (h1) : Darumadrop One, SIL OFL (polices/OFL-daruma-drop-one.txt), servie par le site.
+   Les lettres qu'elle n'a pas (polonais ą ę ł…) sont prises dans Bricolage Grotesque */
+@font-face { font-family: "Darumadrop One"; font-style: normal; font-weight: 400; font-display: swap; src: url("../polices/daruma-drop-one.woff2") format("woff2"); }
 
 :root {
   --color-bg: #eef1f7;
@@ -359,3 +362,6 @@ body {
 .note-pays, .print-du-jour figcaption, .vigilance, select.champ, .ecran-verrou) { color: var(--color-text); }
 /* Bandeau « En danger immédiat » : clair sur le ciel, texte foncé */
 .urgence { color: #1f1b3a; }
+
+/* Grandes phrases (titres de page) en Darumadrop One : une seule graisse, on ne la fait pas épaissir */
+h1 { font-family: "Darumadrop One", var(--font-titre); font-weight: 400; font-synthesis: none; letter-spacing: 0.01em; }
