@@ -17,7 +17,7 @@ Composant audité : le formulaire « Votre adresse courriel » fourni dans la fi
 |---|---|---|---|---|
 | 1 | Label gris clair `#94a3b8` sur `#f8fafc` | **2.45:1** | 4.5:1 | ❌ |
 | 2 | `outline:none` sur le champ | aucun contour au focus | contour ≥ 2px, contraste ≥ 3:1 | ❌ |
-| 3 | Bouton « Valider » trop petit | environ **56 × 22 px** | 24 × 24 px (idéal 48 × 48) | ❌ |
+| 3 | Bouton « Valider » trop petit | **52 × 22 px** (mesuré dans le navigateur) | 24 × 24 px (idéal 48 × 48) | ❌ |
 | 4 | Erreur signalée seulement en rouge | rouge `#ef4444` = **3.6:1**, aucune icône, aucune explication | texte ≥ 4.5:1 + pas que la couleur | ❌ |
 
 Autres défauts trouvés en plus :
@@ -62,6 +62,7 @@ Autres défauts trouvés en plus :
   .champ button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 </style>
 
+<main>
 <div class="champ">
   <label for="courriel">Votre adresse courriel</label>
   <input id="courriel" type="email" autocomplete="email"
@@ -71,6 +72,7 @@ Autres défauts trouvés en plus :
   </p>
   <button type="submit">Valider</button>
 </div>
+</main>
 ```
 
 Ce qui a changé :
@@ -80,8 +82,23 @@ Ce qui a changé :
 - **Erreur :** une icône ⚠️ + le mot « Erreur » + une explication. Elle ne repose plus sur la couleur seule.
 - **Label relié au champ** (`for="courriel"`), et `type="email"`.
 
-## Vérification
+## Vérification (faite le 21 décembre 2026)
 
-- [ ] **Contrastes vérifiés à la pipette** (DevTools → inspecter → cliquer sur la couleur).
-- [ ] **Test clavier :** avec Tab, on passe du champ au bouton et le contour est visible.
-- [ ] **Lighthouse lancé** (DevTools → Lighthouse → Accessibilité). Score noté : [ ] / 100
+- [x] **Contrastes :** calculés avec la formule WCAG (les couleurs du composant fautif et celles du code corrigé). Fautif : label 2,45:1, bordure 1,23:1, erreur 3,6:1, bouton 3,63:1. Corrigé : texte 13,98:1, bordure `#64748b` 4,76:1 sur blanc et 4,55:1 sur le fond, focus 7,9:1, erreur 6,18:1, bouton 7,9:1. Je n'ai pas utilisé la pipette des DevTools : ce sont des calculs.
+- [x] **Test clavier**, dans un navigateur : composant fautif, Tab sur le champ → `outline: none` (aucun contour), Tab sur le bouton → contour par défaut de 1 px. Composant corrigé : contour plein de 3 px sur le champ et sur le bouton.
+- [x] **Taille du bouton :** fautif 52 × 22 px, corrigé 48 px de haut au minimum.
+- [x] **Lighthouse (Accessibilité), lancé le 21 décembre 2026 :**
+
+| Page | Score | Défauts relevés |
+|---|---|---|
+| Composant fautif | **67 / 100** | contraste des couleurs, étiquette du champ, pas de zone `<main>` |
+| Composant corrigé (avec `<main>`) | **100 / 100** | aucun |
+| Prisme, accueil | **100 / 100** | aucun |
+| Prisme, page Manifs | **100 / 100** | aucun |
+| Prisme, page Dico | **100 / 100** | aucun |
+
+Lighthouse ne mesure pas tout (il ne teste ni la taille des cibles ni le parcours au clavier en entier) : les mesures manuelles ci-dessus restent nécessaires. La page Voyager n'a pas donné de score (le test n'a pas abouti, à refaire).
+
+## Et pour Prisme ?
+
+Le formulaire de Prisme (« Proposer une manif », page Manifs) suit les mêmes règles : erreurs écrites dans `#erreurs` avec le mot « Erreur : », contour de focus de 3 px, texte de 16 px. Les mesures sont dans [contrastes.md](contrastes.md).
