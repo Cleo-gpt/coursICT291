@@ -10,6 +10,11 @@
 /* Police des grandes phrases (h1) : Darumadrop One, SIL OFL (polices/OFL-daruma-drop-one.txt), servie par le site.
    Les lettres qu'elle n'a pas (polonais ą ę ł…) sont prises dans Bricolage Grotesque */
 @font-face { font-family: "Darumadrop One"; font-style: normal; font-weight: 400; font-display: swap; src: url("../polices/daruma-drop-one.woff2") format("woff2"); }
+/* Police du texte : Omnium Tagline (Garagefonts, police payante). Le site n'en fournit PAS le fichier
+   (pas de licence web) : elle s'affiche seulement sur les appareils où elle est installée, sinon Nunito. */
+@font-face { font-family: "Prisme Texte"; font-weight: 100 399; src: local("Omnium Tagline Light"), local("OmniumTagline-Light"); }
+@font-face { font-family: "Prisme Texte"; font-weight: 400 599; src: local("Omnium Tagline Medium"), local("OmniumTagline-Medium"); }
+@font-face { font-family: "Prisme Texte"; font-weight: 600 900; src: local("Omnium Tagline Bold"), local("OmniumTagline-Bold"); }
 
 :root {
   --color-bg: #eef1f7;
@@ -24,6 +29,7 @@
   /* les 6 bandes du ruban et du pot */
   --b1: #e8364f; --b2: #f3812b; --b3: #f7d23a; --b4: #39b56a; --b5: #2f6fd6; --b6: #8e44c2;
   --font-titre: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Prisme Texte", "Nunito", system-ui, -apple-system, sans-serif;
   --radius-card: 22px;
 }
 
