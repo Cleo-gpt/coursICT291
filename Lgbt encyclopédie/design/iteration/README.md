@@ -1,8 +1,6 @@
 # Itération avant / après
 
-Ce dossier attend deux captures **du même écran, à la même taille** :
+- `avant.png` : la maquette finale ([../maquette-finale.html](../maquette-finale.html)), accueil, 1280 × 800 : barre de navigation classique.
+- `apres.png` : le site actuel, même écran, même taille, menu éventail ouvert.
 
-- `avant.png` : l'état observé pendant le test ;
-- `apres.png` : l'état après le changement décidé dans [../observation.md](../observation.md).
-
-Elles n'existent pas encore : elles ne peuvent venir qu'après un vrai test.
+Voir [../observation.md](../observation.md) pour ce qui a été observé et pour l'origine réelle du changement.

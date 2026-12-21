@@ -26,5 +26,7 @@
 
 ## 1 changement que je ferai
 
-- **Avant :** « Les boutons trop classiques » (iteration/avant.png : à faire)
-- **Après (prévu) :** « Menu plus animé » (iteration/apres.png : à faire)
+- **Avant :** « Les boutons trop classiques » : la navigation de la maquette finale est une barre de liens en haut ([iteration/avant.png](iteration/avant.png), accueil, 1280 × 800).
+- **Après (prévu) :** « Menu plus animé » : un bouton rond qui ouvre un éventail de pilules, la page derrière devient floue ([iteration/apres.png](iteration/apres.png), même écran et même taille, menu ouvert).
+
+**À dire honnêtement à l'entretien :** ce changement a été fait *avant* le test du 21.12.2026, pour un autre motif (rester sur la page avec un effet de plongée, voir README, « Ce que j'ai ajouté », n° 3). Le test avec Zacharie a seulement mené à dire « les boutons trop classiques ». L'itération est donc un avant/après de la maquette finale au site actuel, pas une correction décidée à cause d'un fait observé. La fiche gardée n'a pas de fait mesuré (par exemple un temps ou une hésitation) qui l'aurait provoquée : Zacharie n'a pas hésité.
