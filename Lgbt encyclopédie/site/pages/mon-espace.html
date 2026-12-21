@@ -243,6 +243,8 @@
             <p class="petite-info">Adresse actuelle : <strong data-email></strong></p>
             <label for="nouvel-email">Nouvelle adresse</label>
             <input type="email" id="nouvel-email" class="champ" autocomplete="email" required>
+            <label for="email-mdp">Ton mot de passe</label>
+            <input type="password" id="email-mdp" class="champ" autocomplete="current-password" required>
             <p class="alerte-erreur" data-erreur hidden></p>
             <p class="message-statut" role="status"></p>
             <div class="rangee-boutons">
@@ -271,11 +273,16 @@
             <p class="message-statut" role="status"></p>
           </form>
 
-          <div class="zone-danger">
+          <form class="zone-danger formulaire" id="formulaire-supprimer" novalidate>
             <h3>Supprimer mon compte</h3>
             <p class="petite-info">Ton compte et toutes tes données (profil, favoris, pays, agenda) sont effacés définitivement.</p>
-            <button type="button" class="btn-danger" id="bouton-supprimer">Supprimer mon compte</button>
-          </div>
+            <label for="supprimer-mdp">Ton mot de passe</label>
+            <input type="password" id="supprimer-mdp" class="champ" autocomplete="current-password" required>
+            <p class="alerte-erreur" data-erreur hidden></p>
+            <div class="rangee-boutons">
+              <button type="submit" class="btn-danger" id="bouton-supprimer">Supprimer mon compte</button>
+            </div>
+          </form>
         </section>
 
         <section id="favoris" class="carte-bloc pile" aria-labelledby="titre-favoris">
@@ -299,21 +306,33 @@
       </div>
     </div>
 
-    <!-- Réglages de discrétion : sur cet appareil, avec ou sans compte -->
+    <!-- Réglages de discrétion : sur cet appareil, avec ou sans compte (gérés par app.js, gardés dans ce navigateur) -->
     <section class="carte-bloc reglages-discretion" id="discretion" aria-labelledby="titre-secu">
       <h2 id="titre-secu" class="surtitre">Discrétion sur cet appareil</h2>
         <div class="ligne-reglage">
-          <label for="mode-discret"><span>Mode discret</span><br><span class="petite-info">Icône et nom neutres sur l’écran d’accueil</span></label>
-          <input type="checkbox" id="mode-discret" class="interrupteur" checked>
+          <label for="mode-discret"><span>Mode discret</span><br><span class="petite-info">L’onglet s’appelle « Calendrier », avec une icône neutre.</span></label>
+          <input type="checkbox" id="mode-discret" class="interrupteur">
         </div>
         <div class="ligne-reglage">
-          <label for="verrouillage"><span>Verrouillage</span><br><span class="petite-info">Code ou biométrie à l’ouverture</span></label>
-          <input type="checkbox" id="verrouillage" class="interrupteur" checked>
+          <label for="verrouillage"><span>Code à l’ouverture</span><br><span class="petite-info">Un code de 4 à 8 chiffres est demandé à chaque nouvel onglet. Il cache l’écran, mais ne chiffre pas tes données.</span></label>
+          <input type="checkbox" id="verrouillage" class="interrupteur">
         </div>
+        <form id="formulaire-code" class="formulaire formulaire-code" novalidate hidden>
+          <label for="code-nouveau">Choisis ton code (4 à 8 chiffres)</label>
+          <input type="password" id="code-nouveau" class="champ" inputmode="numeric" autocomplete="off" maxlength="8" required>
+          <label for="code-confirmation">Confirme le code</label>
+          <input type="password" id="code-confirmation" class="champ" inputmode="numeric" autocomplete="off" maxlength="8" required>
+          <p class="alerte-erreur" data-erreur hidden></p>
+          <div class="rangee-boutons">
+            <button type="submit" class="btn-primaire">Enregistrer le code</button>
+            <button type="button" class="btn-secondaire" data-annuler-code>Annuler</button>
+          </div>
+        </form>
         <div class="ligne-reglage">
-          <label for="sortie"><span>Sortie rapide</span><br><span class="petite-info">Un geste ferme l’app et vide l’historique</span></label>
-          <input type="checkbox" id="sortie" class="interrupteur" checked>
+          <label for="sortie"><span>Sortie rapide vers la météo</span><br><span class="petite-info">Le bouton « Sortie rapide » ouvre MétéoSuisse au lieu de l’accueil de Prisme. Pense aussi à effacer l’historique du navigateur.</span></label>
+          <input type="checkbox" id="sortie" class="interrupteur">
         </div>
+        <p class="message-statut petite-info" id="statut-discretion" role="status"></p>
     </section>
   </main>
 

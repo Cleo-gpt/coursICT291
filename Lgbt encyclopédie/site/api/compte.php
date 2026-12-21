@@ -22,17 +22,52 @@ const TERMES = ['Agenre', 'Androgyne', 'Aromantique', 'Asexuel·le', 'Bigenre', 
     'Omnisexuel·le', 'Pangenre', 'Panromantique', 'Pansexuel·le', 'Polyamorie', 'Polysexuel·le',
     'Skoliosexuel·le', 'Transfem', 'Transmasc', 'Trigenre'];
 const DUREE_SESSION = '12 HOUR';
+// Empreinte d'un mot de passe qui n'existe pas : vérifiée quand l'identifiant est inconnu (même durée de réponse)
+const EMPREINTE_FACTICE = '$2y$12$6IAlPuHyE8ahvSa5cnwQ9uy1ybPNLEGPJE.UcdnMeGDr2OK30EFba';
 
 // ---------- Outils ----------
 
 function repondre(array $donnees, int $statut = 200)
 {
-    global $emailsDemo;
+    global $emailsDemo, $emailsAEnvoyer, $config;
     if (!empty($emailsDemo) && $statut === 200) {
         $donnees['emails_demo'] = $emailsDemo;
     }
+    $corps = json_encode($donnees, JSON_UNESCAPED_UNICODE);
     http_response_code($statut);
-    echo json_encode($donnees, JSON_UNESCAPED_UNICODE);
+    if (empty($emailsAEnvoyer) || $statut !== 200) {
+        echo $corps;
+        exit;
+    }
+    // Des e-mails à envoyer : la réponse part d'abord, l'envoi se fait ensuite.
+    // Ainsi la réponse met le même temps qu'il y ait un e-mail ou pas (sinon on devinerait qu'un compte existe),
+    // et une panne du serveur d'e-mails ne change pas la réponse.
+    ignore_user_abort(true);
+    header('Connection: close');
+    header('Content-Length: ' . strlen($corps));
+    echo $corps;
+    if (function_exists('fastcgi_finish_request')) {
+        fastcgi_finish_request();
+    } else {
+        while (ob_get_level() > 0) {
+            ob_end_flush();
+        }
+        flush();
+    }
+    foreach ($emailsAEnvoyer as [$destinataire, $sujet, $html]) {
+        try {
+            if ($config['mode_email'] === 'smtp') {
+                envoyerSmtp($config, $destinataire, $sujet, $html);
+            } else {
+                $entetes = "MIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\nFrom: " . $config['expediteur'];
+                if (!mail($destinataire, '=?UTF-8?B?' . base64_encode($sujet) . '?=', $html, $entetes)) {
+                    throw new RuntimeException('mail() a échoué');
+                }
+            }
+        } catch (Throwable $e) {
+            error_log('Prisme : e-mail non envoyé (' . $e->getMessage() . ')');
+        }
+    }
     exit;
 }
 
@@ -71,6 +106,12 @@ function erreur(string $message, int $statut = 400)
     repondre(['erreur' => $message], $statut);
 }
 
+// Mot de passe reçu : seulement une chaîne (un tableau JSON donnerait « Array »)
+function motDePasseRecu(array $entree, string $cle = 'mdp'): string
+{
+    return is_string($entree[$cle] ?? null) ? $entree[$cle] : '';
+}
+
 function texte(array $entree, string $cle, int $max): string
 {
     $valeur = $entree[$cle] ?? '';
@@ -93,7 +134,10 @@ function nouveauJeton(): string
 
 function emailValide(string $email): bool
 {
-    return strlen($email) <= 254 && filter_var($email, FILTER_VALIDATE_EMAIL) !== false;
+    // Pas de guillemets ni de caractère de contrôle : FILTER_VALIDATE_EMAIL accepte "a\<saut de ligne>b"@x.ch,
+    // qui casserait l'envoi SMTP
+    return strlen($email) <= 254 && !preg_match('/[\x00-\x1F\x7F"\\\\]/', $email)
+        && filter_var($email, FILTER_VALIDATE_EMAIL) !== false;
 }
 
 function verifierMotDePasse(string $motDePasse): void
@@ -102,14 +146,15 @@ function verifierMotDePasse(string $motDePasse): void
         erreur('Le mot de passe doit contenir au moins 8 caractères.');
     }
     if (strlen($motDePasse) > 72) {
-        erreur('Le mot de passe est trop long (72 caractères au maximum).');
+        erreur('Le mot de passe est trop long (72 caractères au maximum, moins avec des accents ou des emojis).');
     }
 }
 
-// Pas plus de $max essais en 15 minutes pour une même action depuis la même adresse
-function limiter(PDO $bd, string $action, int $max = 10): void
+// Pas plus de $max essais en 15 minutes pour une même action depuis la même adresse IP.
+// $sujet (facultatif) : compte la limite pour un compte ou un identifiant, quelle que soit l'IP.
+function limiter(PDO $bd, string $action, int $max = 10, ?string $sujet = null): void
 {
-    $cle = empreinte(($_SERVER['REMOTE_ADDR'] ?? '') . '|' . $action);
+    $cle = empreinte(($sujet === null ? ($_SERVER['REMOTE_ADDR'] ?? '') : 'sujet:' . $sujet) . '|' . $action);
     $bd->prepare('DELETE FROM tentatives WHERE moment < NOW() - INTERVAL 15 MINUTE')->execute();
     $requete = $bd->prepare('SELECT COUNT(*) FROM tentatives WHERE cle = ?');
     $requete->execute([$cle]);
@@ -124,25 +169,16 @@ function limiter(PDO $bd, string $action, int $max = 10): void
 //              'autre' => [phrase, texte du lien, lien], 'note' => petit texte gris]
 
 $emailsDemo = []; // mode « popup » : e-mails renvoyés au site au lieu d'être envoyés
+$emailsAEnvoyer = []; // modes « smtp » et « mail » : envoyés par repondre(), après la réponse
 
 function envoyerEmail(array $config, string $destinataire, string $sujet, array $email): void
 {
-    global $emailsDemo;
-    $mode = $config['mode_email'];
-
-    if ($mode === 'popup') {
+    global $emailsDemo, $emailsAEnvoyer;
+    if ($config['mode_email'] === 'popup') {
         $emailsDemo[] = ['a' => $destinataire, 'sujet' => $sujet] + $email;
         return;
     }
-    $html = emailEnHtml($email);
-    if ($mode === 'smtp') {
-        envoyerSmtp($config, $destinataire, $sujet, $html);
-        return;
-    }
-    $entetes = "MIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\nFrom: " . $config['expediteur'];
-    if (!mail($destinataire, '=?UTF-8?B?' . base64_encode($sujet) . '?=', $html, $entetes)) {
-        erreur('L\'e-mail n\'a pas pu être envoyé. Réessaie plus tard.', 502);
-    }
+    $emailsAEnvoyer[] = [$destinataire, $sujet, emailEnHtml($email)];
 }
 
 function emailEnHtml(array $email): string
@@ -175,7 +211,7 @@ function envoyerSmtp(array $config, string $destinataire, string $sujet, string 
     $prefixe = $config['smtp_securite'] === 'ssl' ? 'ssl://' : '';
     $connexion = @stream_socket_client($prefixe . $config['smtp_hote'] . ':' . $config['smtp_port'], $numero, $message, 15);
     if ($connexion === false) {
-        erreur('Le serveur d\'e-mails est injoignable. Réessaie plus tard.', 502);
+        throw new RuntimeException('serveur SMTP injoignable : ' . $message);
     }
     stream_set_timeout($connexion, 15);
 
@@ -190,7 +226,7 @@ function envoyerSmtp(array $config, string $destinataire, string $sujet, string 
         }
         if (strpos($reponse, $code) !== 0) {
             fclose($connexion);
-            erreur('L\'e-mail n\'a pas pu être envoyé. Vérifie les réglages SMTP.', 502);
+            throw new RuntimeException('réponse SMTP inattendue (attendu ' . $code . ') : ' . trim($reponse));
         }
     };
     $dire = function (string $commande, string $code) use ($connexion, $attendre) {
@@ -207,7 +243,11 @@ function envoyerSmtp(array $config, string $destinataire, string $sujet, string 
     $dire('EHLO ' . $machine, '250');
     if ($config['smtp_securite'] === 'tls') {
         $dire('STARTTLS', '220');
-        stream_socket_enable_crypto($connexion, true, STREAM_CRYPTO_METHOD_TLS_CLIENT);
+        // Si le chiffrement échoue, on s'arrête : sinon le mot de passe SMTP partirait en clair
+        if (stream_socket_enable_crypto($connexion, true, STREAM_CRYPTO_METHOD_TLS_CLIENT) !== true) {
+            fclose($connexion);
+            throw new RuntimeException('STARTTLS a échoué');
+        }
         $dire('EHLO ' . $machine, '250');
     }
     if ($config['smtp_utilisateur'] !== '') {
@@ -331,6 +371,10 @@ function trouverParEmail(PDO $bd, string $email): ?array
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     erreur('Méthode non autorisée.', 405);
 }
+// Seulement du JSON : un autre site ne peut pas envoyer ce type de demande sans l'accord du navigateur
+if (stripos($_SERVER['CONTENT_TYPE'] ?? '', 'application/json') !== 0) {
+    erreur('Demande invalide.', 415);
+}
 $entree = json_decode((string) file_get_contents('php://input'), true);
 if (!is_array($entree)) {
     erreur('Demande invalide.');
@@ -350,11 +394,20 @@ try {
 if (random_int(1, 50) === 1) {
     $bd->exec('DELETE FROM sessions WHERE expire_le < NOW()');
     $bd->exec('DELETE FROM jetons_email WHERE expire_le < NOW()');
+    // Inscriptions jamais confirmées : effacées après 2 jours (elles bloqueraient l'adresse et le pseudo)
+    $bd->exec('DELETE FROM utilisateurs WHERE email_confirme = 0 AND cree_le < NOW() - INTERVAL 2 DAY
+               AND NOT EXISTS (SELECT 1 FROM jetons_email j WHERE j.utilisateur_id = utilisateurs.id AND j.expire_le > NOW())');
 }
 
 // Mode « popup » : les liens s'affichent sur le site. Seulement en local, sinon
 // n'importe qui pourrait voir le lien « mot de passe oublié » d'une autre personne.
-if ($config['mode_email'] === 'popup' && !in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true)) {
+// Derrière un tunnel ou un proxy (ngrok, Cloudflare…), REMOTE_ADDR vaut aussi 127.0.0.1 : on vérifie donc
+// aussi le nom du site demandé et l'absence d'en-têtes de transfert.
+$enLocal = in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true)
+    && preg_match('/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/', $_SERVER['HTTP_HOST'] ?? '') === 1
+    && empty($_SERVER['HTTP_X_FORWARDED_FOR']) && empty($_SERVER['HTTP_FORWARDED'])
+    && empty($_SERVER['HTTP_X_REAL_IP']) && empty($_SERVER['HTTP_CF_CONNECTING_IP']);
+if ($config['mode_email'] === 'popup' && !$enLocal) {
     erreur('Mode « popup » interdit en ligne : mets mode_email à « smtp » ou « mail » dans api/config.php.', 500);
 }
 
@@ -362,15 +415,19 @@ $action = texte($entree, 'action', 30);
 
 // ---------- Actions ----------
 
+try {
 switch ($action) {
 
     case 'inscription':
         limiter($bd, 'inscription', 5);
         $pseudo = texte($entree, 'pseudo', 30);
         $email = mb_strtolower(texte($entree, 'email', 254));
-        $motDePasse = (string) ($entree['mdp'] ?? '');
+        $motDePasse = motDePasseRecu($entree);
         if (mb_strlen($pseudo) < 2) {
             erreur('Ton pseudo doit faire entre 2 et 30 caractères.');
+        }
+        if (str_contains($pseudo, '@')) {
+            erreur('Ton pseudo ne peut pas contenir « @ ».');
         }
         if (!emailValide($email)) {
             erreur('Cette adresse e-mail n\'est pas valide.');
@@ -404,10 +461,12 @@ switch ($action) {
         repondre(['message' => 'Si cette adresse est valide, tu vas recevoir un e-mail pour activer ton compte.']);
 
     case 'connexion':
-        limiter($bd, 'connexion', 10);
         // On peut se connecter avec son adresse e-mail ou son pseudo
         $identifiant = texte($entree, 'email', 254);
-        $motDePasse = (string) ($entree['mdp'] ?? '');
+        // 30 essais par IP (une classe entière partage parfois la même IP) et 10 par identifiant, toutes IP confondues
+        limiter($bd, 'connexion', 30);
+        limiter($bd, 'connexion', 10, mb_strtolower($identifiant));
+        $motDePasse = motDePasseRecu($entree);
         $utilisateur = null;
         if (str_contains($identifiant, '@')) {
             $candidat = trouverParEmail($bd, mb_strtolower($identifiant));
@@ -415,7 +474,7 @@ switch ($action) {
         } else {
             // Le pseudo n'est pas unique (sinon l'inscription révélerait qu'un pseudo est pris) :
             // on essaie le mot de passe sur chaque compte qui porte ce pseudo
-            $requete = $bd->prepare('SELECT * FROM utilisateurs WHERE pseudo = ? LIMIT 20');
+            $requete = $bd->prepare('SELECT * FROM utilisateurs WHERE pseudo = ? AND email_confirme = 1 ORDER BY id LIMIT 20');
             $requete->execute([$identifiant]);
             $candidats = $requete->fetchAll();
         }
@@ -424,6 +483,10 @@ switch ($action) {
                 $utilisateur = $candidat;
                 break;
             }
+        }
+        if ($candidats === []) {
+            // Même temps de calcul qu'avec un vrai compte : on ne doit pas deviner qu'une adresse est inscrite
+            password_verify($motDePasse, EMPREINTE_FACTICE);
         }
         if ($utilisateur === null) {
             erreur('Identifiant ou mot de passe incorrect.', 401);
@@ -449,6 +512,7 @@ switch ($action) {
 
     case 'profil':
         $utilisateur = utilisateurConnecte($bd, $entree);
+        limiter($bd, 'profil', 20, (string) $utilisateur['id']); // chaque changement d'orientation ou de ville envoie un e-mail
         $pseudo = texte($entree, 'pseudo', 30);
         $avatar = texte($entree, 'avatar', 20);
         $region = texte($entree, 'region', 20);
@@ -456,6 +520,9 @@ switch ($action) {
         $ville = texte($entree, 'ville', 80);
         if (mb_strlen($pseudo) < 2) {
             erreur('Ton pseudo doit faire entre 2 et 30 caractères.');
+        }
+        if (str_contains($pseudo, '@')) {
+            erreur('Ton pseudo ne peut pas contenir « @ ».');
         }
         if (!in_array($avatar, AVATARS, true)) {
             erreur('Avatar inconnu.');
@@ -490,6 +557,10 @@ switch ($action) {
     case 'changer_email':
         $utilisateur = utilisateurConnecte($bd, $entree);
         limiter($bd, 'changer_email', 5);
+        // Le mot de passe est demandé : une session volée ne suffit pas pour détourner le compte
+        if (!password_verify(motDePasseRecu($entree), $utilisateur['mot_de_passe'])) {
+            erreur('Mot de passe incorrect.', 403);
+        }
         $email = mb_strtolower(texte($entree, 'email', 254));
         if (!emailValide($email)) {
             erreur('Cette adresse e-mail n\'est pas valide.');
@@ -507,7 +578,8 @@ switch ($action) {
         }
         envoyerEmail($config, $utilisateur['email'], 'Changement d\'adresse demandé', [
             'message' => 'Une demande de changement d\'adresse e-mail a été faite sur ton compte. Si ce n\'est pas toi, '
-                . 'choisis vite un nouveau mot de passe avec « Mot de passe oublié » sur le site.',
+                . 'choisis vite un nouveau mot de passe avec « Mot de passe oublié » sur le site. '
+                . 'Si le changement est confirmé, tu recevras ici un lien pour l\'annuler.',
         ]);
         repondre(['message' => 'On a envoyé un lien de confirmation à ta nouvelle adresse. Ton ancienne adresse a été prévenue.']);
 
@@ -527,10 +599,20 @@ switch ($action) {
         $utilisateur = utilisateurConnecte($bd, $entree);
         limiter($bd, 'changer_mdp', 5);
         $code = texte($entree, 'code', 6);
-        $motDePasse = (string) ($entree['mdp'] ?? '');
+        $motDePasse = motDePasseRecu($entree);
         verifierMotDePasse($motDePasse);
         $ligne = lireJetonEmail($bd, empreinte($utilisateur['id'] . ':' . $code), 'code');
         if ($ligne === null) {
+            // 5 mauvais codes pour ce compte (toutes IP confondues) : le code est effacé, il faut en redemander un
+            $cleEchecs = empreinte('sujet:' . $utilisateur['id'] . '|code-faux');
+            $bd->prepare('INSERT INTO tentatives (cle) VALUES (?)')->execute([$cleEchecs]);
+            $requete = $bd->prepare('SELECT COUNT(*) FROM tentatives WHERE cle = ?');
+            $requete->execute([$cleEchecs]);
+            if ((int) $requete->fetchColumn() >= 5) {
+                $bd->prepare("DELETE FROM jetons_email WHERE utilisateur_id = ? AND type = 'code'")->execute([$utilisateur['id']]);
+                $bd->prepare('DELETE FROM tentatives WHERE cle = ?')->execute([$cleEchecs]);
+                erreur('Trop de codes faux : demande un nouveau code.');
+            }
             erreur('Le code est incorrect ou a expiré. Demande un nouveau code.');
         }
         $bd->prepare('UPDATE utilisateurs SET mot_de_passe = ? WHERE id = ?')
@@ -580,8 +662,28 @@ switch ($action) {
             if (trouverParEmail($bd, $donnees['email']) !== null) {
                 erreur('Cette adresse est déjà utilisée par un autre compte.');
             }
+            $requete = $bd->prepare('SELECT * FROM utilisateurs WHERE id = ?');
+            $requete->execute([$id]);
+            $avant = $requete->fetch();
             $bd->prepare('UPDATE utilisateurs SET email = ? WHERE id = ?')->execute([$donnees['email'], $id]);
             $supprimer->execute([$ligne['jeton_hash']]);
+            // Les liens « nouveau mot de passe » envoyés à l'ancienne adresse ne servent plus
+            $bd->prepare("DELETE FROM jetons_email WHERE utilisateur_id = ? AND type = 'reset'")->execute([$id]);
+            if (!empty($donnees['annulation'])) {
+                // Retour à l'ancienne adresse depuis l'e-mail « Ce n'est pas toi ? » : on coupe tout et on sécurise
+                $bd->prepare('DELETE FROM sessions WHERE utilisateur_id = ?')->execute([$id]);
+                $avant['email'] = $donnees['email'];
+                envoyerLienReset($bd, $config, $avant);
+                repondre(['message' => 'Ton adresse e-mail d\'avant est rétablie et tous les appareils ont été déconnectés. '
+                    . 'On t\'a envoyé un e-mail pour choisir un nouveau mot de passe.']);
+            }
+            // L'ancienne adresse reçoit un lien pour annuler, valable 7 jours
+            $retour = creerJetonEmail($bd, $id, 'email', '7 DAY', ['email' => $avant['email'], 'annulation' => true]);
+            envoyerEmail($config, $avant['email'], 'Ton adresse e-mail a été changée', [
+                'message' => 'L\'adresse e-mail de ton compte vient d\'être changée. Si c\'est toi, tu n\'as rien à faire.',
+                'autre' => ['Ce n\'est pas toi ?', 'Rétablis ton ancienne adresse', lienConfirmation($config, 'email', $retour, '&annulation=1')],
+                'note' => 'Ce lien expire dans 7 jours.',
+            ]);
             repondre(['message' => 'Ta nouvelle adresse e-mail est enregistrée.']);
         }
         if ($type === 'modif') {
@@ -600,7 +702,7 @@ switch ($action) {
             repondre(['message' => 'C\'est confirmé : la modification de ton profil est enregistrée.']);
         }
         // reset : nouveau mot de passe
-        $motDePasse = (string) ($entree['mdp'] ?? '');
+        $motDePasse = motDePasseRecu($entree);
         verifierMotDePasse($motDePasse);
         $bd->prepare('UPDATE utilisateurs SET mot_de_passe = ?, email_confirme = 1 WHERE id = ?')
             ->execute([password_hash($motDePasse, PASSWORD_DEFAULT), $id]);
@@ -625,7 +727,12 @@ switch ($action) {
         $retrait->execute([$utilisateur['id'], $valeur]);
         $actif = $retrait->rowCount() === 0;
         if ($actif) {
-            $bd->prepare("INSERT INTO $nomTable (utilisateur_id, $colonne) VALUES (?, ?)")->execute([$utilisateur['id'], $valeur]);
+            // INSERT IGNORE : deux clics simultanés ne provoquent pas d'erreur (clé déjà présente)
+            $bd->prepare("INSERT IGNORE INTO $nomTable (utilisateur_id, $colonne) VALUES (?, ?)")->execute([$utilisateur['id'], $valeur]);
+            if ($nomTable === 'agenda') {
+                // Le rappel par e-mail se coche soi-même dans Mon espace (pas d'e-mail non demandé)
+                $bd->prepare('UPDATE agenda SET rappel = 0 WHERE utilisateur_id = ? AND manif = ?')->execute([$utilisateur['id'], $valeur]);
+            }
         }
         repondre(['actif' => $actif]);
 
@@ -637,10 +744,19 @@ switch ($action) {
 
     case 'supprimer_compte':
         $utilisateur = utilisateurConnecte($bd, $entree);
+        limiter($bd, 'supprimer_compte', 5);
+        if (!password_verify(motDePasseRecu($entree), $utilisateur['mot_de_passe'])) {
+            erreur('Mot de passe incorrect.', 403);
+        }
         // ON DELETE CASCADE efface aussi sessions, favoris, pays, agenda et liens
         $bd->prepare('DELETE FROM utilisateurs WHERE id = ?')->execute([$utilisateur['id']]);
         repondre(['message' => 'Ton compte et toutes tes données ont été effacés.']);
 
     default:
         erreur('Action inconnue.');
+}
+} catch (PDOException $e) {
+    // Erreur de base de données imprévue : une réponse JSON claire plutôt qu'une page vide
+    error_log('Prisme : ' . $e->getMessage());
+    erreur('Erreur du serveur. Réessaie dans un moment.', 500);
 }

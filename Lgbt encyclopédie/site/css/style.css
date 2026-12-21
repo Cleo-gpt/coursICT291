@@ -2305,6 +2305,7 @@ button {
 /* ---------- Confidentialité (pages/confidentialite.html) ---------- */
 .page-texte {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* la colonne peut rétrécir : le tableau défile au lieu d'élargir la page */
   gap: var(--space-3);
   max-width: 820px;
 }
@@ -2608,3 +2609,30 @@ html.traduction-en-cours body {
 .lien-retour:hover { border-color: var(--color-primary); color: var(--color-primary); }
 .lien-retour:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
 
+
+/* ==========================================================================
+   Discrétion (Mon espace) : formulaire du code et écran de verrouillage (app.js)
+   ========================================================================== */
+.formulaire-code {
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.verrouille body { overflow: hidden; }
+/* Tant que le code n'est pas bon, rien d'autre n'est visible (les éléments sont aussi « inert ») */
+.verrouille body > :not(.ecran-verrou) { visibility: hidden; }
+.ecran-verrou {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: var(--space-3);
+  background: var(--color-bg, #f4f1fb);
+}
+.ecran-verrou form {
+  width: min(100%, 340px);
+  text-align: left;
+}
+.ecran-verrou h1 { font-size: 1.6rem; margin-bottom: var(--space-2); }
+.ecran-verrou .btn-primaire { width: 100%; margin-top: var(--space-2); }
+.ecran-verrou .lien-bouton { margin-top: var(--space-2); }

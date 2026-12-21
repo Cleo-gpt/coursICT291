@@ -60,7 +60,19 @@ Exigences : PHP 8.0 ou plus récent, MySQL 5.7+ ou MariaDB 10.3+ (presque tous l
   Le serveur fait aussi expirer les sessions après 12 heures.
 - Le site ne dit jamais si une adresse a un compte (inscription et « mot de passe oublié »
   répondent toujours pareil) : impossible de tester l'adresse de quelqu'un pour l'outer.
-- Limite d'essais : 10 connexions ratées / 15 minutes par adresse IP (IP gardée sous forme de hash).
+- Limite d'essais (15 minutes) : 30 connexions par adresse IP et 10 par identifiant, toutes IP confondues
+  (IP gardée sous forme de hash). Le code à 6 chiffres est effacé après 5 codes faux.
+- Les e-mails partent **après** la réponse : elle met le même temps qu'un compte existe ou non,
+  et une panne du serveur d'e-mails ne change rien à la réponse (l'erreur va dans le journal PHP).
+  Pour la même raison, une connexion avec un identifiant inconnu vérifie quand même un faux mot de passe.
+- Le mode `'popup'` est refusé dès que le site n'est pas ouvert directement sur ton Mac
+  (même derrière un tunnel ou un proxy comme ngrok ou Cloudflare).
+- Changer d'adresse e-mail et supprimer le compte demandent le mot de passe. L'ancienne adresse reçoit
+  un lien « Rétablis ton ancienne adresse » (7 jours), qui coupe aussi toutes les sessions.
+- Le serveur n'accepte que du JSON (`Content-Type: application/json`), et refuse les adresses avec
+  guillemets ou caractères de contrôle (ils casseraient l'envoi SMTP). En mode `'tls'`, l'envoi s'arrête
+  si le chiffrement échoue (le mot de passe SMTP ne part jamais en clair).
+- Inscriptions jamais confirmées : effacées après 2 jours.
 - Liens et codes par e-mail à usage unique, avec expiration (15 min à 24 h).
 - Orientation et ville : appliquées seulement après « Accepter » dans l'e-mail.
   « Ce n'est pas moi » annule, déconnecte tous les appareils et envoie un lien de nouveau mot de passe.
@@ -71,5 +83,5 @@ Exigences : PHP 8.0 ou plus récent, MySQL 5.7+ ou MariaDB 10.3+ (presque tous l
 - **Rappel la veille** et **alertes de la région** : les choix sont enregistrés (`agenda.rappel`,
   `utilisateurs.alertes_region`). Pour l'envoi, il faut un petit script lancé chaque jour par une
   tâche planifiée (*cron*) de l'hébergeur.
-- **Page de confidentialité** : à rédiger avant la mise en ligne (obligatoire avec la nLPD
-  pour des données comme l'orientation).
+- **Page de confidentialité** : faite (`pages/confidentialite.html`). Avant la mise en ligne, remplir
+  l'adresse de contact, la personne responsable et l'hébergeur (marqués « à compléter »).

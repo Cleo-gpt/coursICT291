@@ -56,7 +56,7 @@ CREATE TABLE pays_favoris (
 CREATE TABLE agenda (
   utilisateur_id INT UNSIGNED NOT NULL,
   manif VARCHAR(80) NOT NULL,
-  rappel TINYINT(1) NOT NULL DEFAULT 1,  -- rappel par e-mail la veille
+  rappel TINYINT(1) NOT NULL DEFAULT 0,  -- rappel par e-mail la veille (à cocher soi-même)
   ajoute_le DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (utilisateur_id, manif),
   FOREIGN KEY (utilisateur_id) REFERENCES utilisateurs (id) ON DELETE CASCADE

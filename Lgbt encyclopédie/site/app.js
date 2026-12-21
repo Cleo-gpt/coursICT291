@@ -71,7 +71,7 @@ const CLE_LANGUE = "prisme-langue";
 
 // Langue choisie dans le menu, sinon celle du navigateur si on l'a, sinon le français
 function choisirLangue() {
-  const enregistree = lireStockage(localStorage, CLE_LANGUE);
+  const enregistree = lireStockage("local", CLE_LANGUE);
   if (LANGUES[enregistree]) {
     return enregistree;
   }
@@ -302,7 +302,7 @@ function ajouterMenuLangue() {
         fermer(true);
         return;
       }
-      ecrireStockage(localStorage, CLE_LANGUE, code);
+      ecrireStockage("local", CLE_LANGUE, code);
       location.reload(); // la page repart du français, puis se traduit dans la nouvelle langue
     }
 
@@ -774,12 +774,15 @@ function ajouterRetour() {
     const fleche = creerElement("span", "", "←");
     fleche.setAttribute("aria-hidden", "true");
     retour.append(fleche, creerElement("span", "", "Retour"));
+    // Les ancres de la page (fiches du Dico, manifs…) ajoutent des pas dans l'historique :
+    // on les saute tous pour vraiment quitter la page
+    const longueurAuChargement = history.length;
     retour.addEventListener("click", function (evenement) {
       let memeSite = false;
       try { memeSite = document.referrer !== "" && new URL(document.referrer).origin === location.origin; } catch (e) { memeSite = false; }
       if (memeSite && history.length > 1) {
         evenement.preventDefault();
-        history.back();
+        history.go(-1 - Math.max(0, history.length - longueurAuChargement));
       }
     });
     principal.prepend(retour);
@@ -826,17 +829,24 @@ const etat = {
 };
 
 // ---------- Stockage (peut être bloqué en navigation privée) ----------
+// On passe "local" ou "session" : si le navigateur bloque le stockage (cookies bloqués), le simple fait
+// d'écrire « localStorage » lève une erreur. On le lit donc dans le try, sinon tout le script s'arrêterait.
 
-function lireStockage(stockage, cle) {
+function stockageDuNavigateur(nom) {
+  return nom === "session" ? window.sessionStorage : window.localStorage;
+}
+
+function lireStockage(nom, cle) {
   try {
-    return JSON.parse(stockage.getItem(cle));
+    return JSON.parse(stockageDuNavigateur(nom).getItem(cle));
   } catch (erreur) {
     return null;
   }
 }
 
-function ecrireStockage(stockage, cle, valeur) {
+function ecrireStockage(nom, cle, valeur) {
   try {
+    const stockage = stockageDuNavigateur(nom);
     if (valeur === null) {
       stockage.removeItem(cle);
     } else {
@@ -858,7 +868,7 @@ const SANS_SERVEUR = location.protocol === "file:" || location.hostname.endsWith
 const CLE_COMPTE_TEST = "prisme-compte-test";
 
 function compteTest() {
-  return lireStockage(localStorage, CLE_COMPTE_TEST) || {
+  return lireStockage("local", CLE_COMPTE_TEST) || {
     profil: {
       pseudo: "Compte test", email: "test@exemple.ch", avatar: "arc-en-ciel",
       orientation: "", ville: "", region: "", alertes_region: false
@@ -885,7 +895,7 @@ function apiSansServeur(action, corps) {
     } else {
       compte[corps.table] = actif ? liste.concat(corps.valeur) : liste.filter(function (v) { return v !== corps.valeur; });
     }
-    ecrireStockage(localStorage, CLE_COMPTE_TEST, compte);
+    ecrireStockage("local", CLE_COMPTE_TEST, compte);
     return { actif: actif };
   }
   if (action === "rappel") {
@@ -894,21 +904,21 @@ function apiSansServeur(action, corps) {
         ligne.rappel = Boolean(corps.rappel);
       }
     });
-    ecrireStockage(localStorage, CLE_COMPTE_TEST, compte);
+    ecrireStockage("local", CLE_COMPTE_TEST, compte);
     return { ok: true };
   }
   if (action === "profil") {
     for (const champ of ["pseudo", "avatar", "orientation", "ville", "region", "alertes_region"]) {
       compte.profil[champ] = corps[champ];
     }
-    ecrireStockage(localStorage, CLE_COMPTE_TEST, compte);
+    ecrireStockage("local", CLE_COMPTE_TEST, compte);
     return Object.assign({ attente: false }, compte);
   }
   if (action === "supprimer_compte") {
-    ecrireStockage(localStorage, CLE_COMPTE_TEST, null);
+    ecrireStockage("local", CLE_COMPTE_TEST, null);
     return { message: "Compte test effacé de ce navigateur." };
   }
-  throw new Error("Pas disponible sans serveur : utilise « Connexion de test », ou ouvre le site avec MAMP pour les vrais comptes.");
+  throw new Error("Version de démonstration : les vrais comptes ne marchent pas ici. Utilise « Connexion de test ».");
 }
 
 async function api(action, donnees = {}) {
@@ -928,7 +938,7 @@ async function api(action, donnees = {}) {
       body: JSON.stringify(corps)
     });
   } catch (erreur) {
-    throw new Error("Impossible de joindre le serveur. Ouvre le site avec MAMP (http://localhost:8888).");
+    throw new Error("Impossible de joindre le serveur. Vérifie ta connexion, puis réessaie.");
   }
 
   let resultat = null;
@@ -939,11 +949,15 @@ async function api(action, donnees = {}) {
   }
 
   if (!reponse.ok || resultat === null) {
-    if (reponse.status === 401 && etat.session) {
+    const probleme = new Error(resultat && resultat.erreur ? resultat.erreur : "Le serveur ne répond pas correctement. Réessaie dans un moment.");
+    probleme.statut = reponse.status;
+    if (reponse.status === 401 && etat.session && action !== "connexion") {
+      // Session expirée : on le dit dans la fenêtre de connexion (le formulaire d'où vient l'action va disparaître)
       oublierSession();
       afficherCompte();
+      sessionExpiree();
     }
-    throw new Error(resultat && resultat.erreur ? resultat.erreur : "Le serveur ne répond pas correctement. MAMP est-il démarré ?");
+    throw probleme;
   }
   if (resultat.emails_demo) {
     // Après le message de l'action, pour que la fenêtre de l'e-mail passe devant
@@ -1018,7 +1032,7 @@ function oublierSession() {
   etat.favoris.clear();
   etat.pays.clear();
   etat.agenda.clear();
-  ecrireStockage(sessionStorage, CLE_SESSION, null);
+  ecrireStockage("session", CLE_SESSION, null);
 }
 
 // ---------- Fenêtre de connexion ----------
@@ -1036,6 +1050,17 @@ function afficherVue(nom) {
   if (champ) {
     champ.focus();
   }
+}
+
+// En refermant la fenêtre, le navigateur rend le focus au bouton qui l'a ouverte… qui a pu être caché entre-temps
+fenetre.addEventListener("close", function () {
+  setTimeout(rattraperFocus, 0);
+});
+
+// Appelée par api() quand le serveur refuse la session (401) : on ouvre la connexion avec le message
+function sessionExpiree() {
+  ouvrirFenetre("connexion");
+  montrerErreur(document.querySelector("#formulaire-connexion"), "Ta session a expiré, reconnecte-toi.");
 }
 
 function ouvrirFenetre(nom) {
@@ -1056,6 +1081,10 @@ function montrerErreur(formulaire, message) {
   const zone = formulaire.querySelector("[data-erreur]");
   zone.textContent = message;
   zone.hidden = false;
+  const statut = formulaire.querySelector(".message-statut");
+  if (statut) {
+    statut.textContent = ""; // pas d'ancien « Enregistré ✓ » à côté d'une erreur
+  }
 }
 
 function montrerStatut(formulaire, message) {
@@ -1091,7 +1120,7 @@ document.querySelector("#formulaire-connexion").addEventListener("submit", funct
   pendantEnvoi(formulaire, async function () {
     const resultat = await api("connexion", { email: email, mdp: motDePasse });
     etat.session = resultat.jeton;
-    ecrireStockage(sessionStorage, CLE_SESSION, etat.session);
+    ecrireStockage("session", CLE_SESSION, etat.session);
     appliquerDonnees(resultat);
     formulaire.reset();
     fenetre.close();
@@ -1145,10 +1174,23 @@ document.querySelector("#formulaire-oubli").addEventListener("submit", function 
 
 // ---------- Favoris, pays, agenda ----------
 
+// Une seule demande à la fois par bouton : un double clic ne doit pas annuler le premier
+const enCours = new Set();
+
 async function basculer(table, valeur, ensemble) {
-  const resultat = await api("basculer", { table: table, valeur: valeur });
+  const cle = table + ":" + valeur;
+  if (enCours.has(cle)) {
+    return;
+  }
+  enCours.add(cle);
+  let resultat;
+  try {
+    resultat = await api("basculer", { table: table, valeur: valeur });
+  } finally {
+    enCours.delete(cle);
+  }
   if (resultat.actif) {
-    ensemble.set ? ensemble.set(valeur, true) : ensemble.add(valeur);
+    ensemble.set ? ensemble.set(valeur, false) : ensemble.add(valeur); // agenda : rappel à cocher soi-même
   } else {
     ensemble.delete(valeur);
   }
@@ -1235,13 +1277,33 @@ document.addEventListener("click", async function (evenement) {
       await basculer("pays", cible.dataset.pays, etat.pays);
     } else if (cible.dataset.agenda) {
       await basculer("agenda", cible.dataset.agenda, etat.agenda);
-    } else if (cible.dataset.retirerPays) {
-      await basculer("pays", cible.dataset.retirerPays, etat.pays);
-    } else if (cible.dataset.retirerAgenda) {
-      await basculer("agenda", cible.dataset.retirerAgenda, etat.agenda);
+    } else if (cible.dataset.retirerPays || cible.dataset.retirerAgenda) {
+      // La liste est reconstruite : le focus va au « Retirer » suivant (ou précédent), sinon au titre du bloc
+      const liste = cible.closest("ul");
+      const rang = Array.from(liste.querySelectorAll("button")).indexOf(cible);
+      if (cible.dataset.retirerPays) {
+        await basculer("pays", cible.dataset.retirerPays, etat.pays);
+      } else {
+        await basculer("agenda", cible.dataset.retirerAgenda, etat.agenda);
+      }
+      const restants = liste.querySelectorAll("button");
+      const suivant = restants[Math.min(rang, restants.length - 1)];
+      if (suivant) {
+        suivant.focus();
+      } else {
+        const titreBloc = liste.closest("section").querySelector("h2, h3");
+        titreBloc.tabIndex = -1;
+        titreBloc.focus();
+      }
+    }
+    // Le bouton cliqué a disparu (déconnexion, bandeau caché…) : le focus ne doit pas retomber en haut de page
+    if (!cible.isConnected || cible.closest("[hidden]")) {
+      rattraperFocus();
     }
   } catch (erreur) {
-    afficherMessage("Oups", erreur.message);
+    if (erreur.statut !== 401) { // session expirée : sessionExpiree() a déjà ouvert la connexion
+      afficherMessage("Oups", erreur.message);
+    }
   }
 });
 
@@ -1255,7 +1317,9 @@ document.addEventListener("change", async function (evenement) {
     etat.agenda.set(caseRappel.dataset.rappel, caseRappel.checked);
   } catch (erreur) {
     caseRappel.checked = !caseRappel.checked;
-    afficherMessage("Oups", erreur.message);
+    if (erreur.statut !== 401) { // session expirée : sessionExpiree() a déjà ouvert la connexion
+      afficherMessage("Oups", erreur.message);
+    }
   }
 });
 
@@ -1286,6 +1350,14 @@ function remplirAvatar(element, valeur, taille = "grand") {
   }
 }
 
+// Quand l'élément qui avait le focus disparaît : on le pose sur le bouton du compte (toujours visible)
+function rattraperFocus() {
+  if (document.activeElement === document.body || document.activeElement === null
+      || document.activeElement.closest("[hidden]")) {
+    document.querySelector("#bouton-compte").focus();
+  }
+}
+
 function afficherCompte() {
   const connecte = etat.session !== null && etat.profil !== null;
   const pseudo = connecte ? etat.profil.pseudo : "";
@@ -1300,8 +1372,10 @@ function afficherCompte() {
     boutonCompte.replaceChildren(avatar);
     boutonCompte.setAttribute("aria-label", "Mon espace (@" + pseudo + ")");
     boutonCompte.title = "@" + pseudo;
+    boutonCompte.removeAttribute("aria-haspopup"); // il mène à Mon espace, plus à la fenêtre de connexion
   } else {
     boutonCompte.textContent = "Se connecter";
+    boutonCompte.setAttribute("aria-haspopup", "dialog");
     boutonCompte.removeAttribute("aria-label");
     boutonCompte.removeAttribute("title");
   }
@@ -1463,6 +1537,7 @@ if (formulaireProfil) {
       });
       appliquerDonnees(resultat);
       afficherCompte();
+      remplirProfil(); // orientation et ville en attente reviennent aux valeurs enregistrées
       // Orientation et ville ne changent qu'après le clic dans l'e-mail
       montrerStatut(formulaireProfil, resultat.attente
         ? "Enregistré ✓ Pour ton orientation et ta ville, confirme le changement dans l'e-mail qu'on vient de t'envoyer."
@@ -1480,8 +1555,13 @@ if (formulaireEmail) {
       montrerErreur(formulaireEmail, "Cette adresse e-mail n'est pas valide.");
       return;
     }
+    const motDePasse = formulaireEmail.querySelector("#email-mdp").value;
+    if (motDePasse === "") {
+      montrerErreur(formulaireEmail, "Indique ton mot de passe.");
+      return;
+    }
     pendantEnvoi(formulaireEmail, async function () {
-      const resultat = await api("changer_email", { email: champ.value.trim() });
+      const resultat = await api("changer_email", { email: champ.value.trim(), mdp: motDePasse });
       formulaireEmail.reset();
       montrerStatut(formulaireEmail, resultat.message);
     });
@@ -1490,7 +1570,12 @@ if (formulaireEmail) {
 
 const formulaireMdp = document.querySelector("#formulaire-mdp");
 if (formulaireMdp) {
-  document.querySelector("#bouton-code").addEventListener("click", async function () {
+  const boutonCode = document.querySelector("#bouton-code");
+  boutonCode.addEventListener("click", async function () {
+    if (boutonCode.disabled) {
+      return;
+    }
+    boutonCode.disabled = true; // un deuxième clic enverrait un deuxième code et annulerait le premier
     try {
       const resultat = await api("demander_code");
       formulaireMdp.querySelector('[data-etape="code"]').hidden = true;
@@ -1499,6 +1584,8 @@ if (formulaireMdp) {
       formulaireMdp.querySelector("#mdp-code").focus();
     } catch (erreur) {
       montrerErreur(formulaireMdp, erreur.message);
+    } finally {
+      boutonCode.disabled = false;
     }
   });
 
@@ -1529,18 +1616,25 @@ if (formulaireMdp) {
     });
   });
 
-  document.querySelector("#bouton-supprimer").addEventListener("click", async function () {
+  // Supprimer le compte : le mot de passe est demandé (une session volée ne suffit pas)
+  const formulaireSupprimer = document.querySelector("#formulaire-supprimer");
+  formulaireSupprimer.addEventListener("submit", function (evenement) {
+    evenement.preventDefault();
+    const motDePasse = formulaireSupprimer.querySelector("#supprimer-mdp").value;
+    if (motDePasse === "") {
+      montrerErreur(formulaireSupprimer, "Indique ton mot de passe.");
+      return;
+    }
     if (!confirm(t("Supprimer définitivement ton compte et toutes tes données ? Cette action est irréversible."))) {
       return;
     }
-    try {
-      const resultat = await api("supprimer_compte");
+    pendantEnvoi(formulaireSupprimer, async function () {
+      const resultat = await api("supprimer_compte", { mdp: motDePasse });
+      formulaireSupprimer.reset();
       oublierSession();
       afficherCompte();
       afficherMessage("Compte supprimé", resultat.message);
-    } catch (erreur) {
-      afficherMessage("Oups", erreur.message);
-    }
+    });
   });
 }
 
@@ -1562,9 +1656,11 @@ if (pageConfirmation) {
     email: ["Confirme ta nouvelle adresse", "Touche le bouton pour utiliser cette adresse e-mail sur ton compte.", "Confirmer cette adresse"],
     modif: ["Confirmer une modification", "Tu t'apprêtes à changer un paramètre non obligatoire de ton profil. Est-ce bien toi ?", "Oui, c'est bien moi"],
     refus: ["Ce n'est pas toi ?", "On annule la modification, on déconnecte tous les appareils et on t'envoie un lien pour choisir un nouveau mot de passe.", "Annuler la modification"],
-    reset: ["Nouveau mot de passe", "Choisis ton nouveau mot de passe.", ""]
+    reset: ["Nouveau mot de passe", "Choisis ton nouveau mot de passe.", ""],
+    annulation: ["Rétablir ton ancienne adresse", "On remet ton ancienne adresse e-mail, on déconnecte tous les appareils et on t'envoie un lien pour choisir un nouveau mot de passe.", "Rétablir mon adresse"]
   };
-  const cle = type === "modif" && refus ? "refus" : type;
+  const cle = type === "modif" && refus ? "refus"
+    : type === "email" && parametres.get("annulation") === "1" ? "annulation" : type;
 
   function afficherTexte(titre, texte) {
     pageConfirmation.querySelector("[data-titre]").textContent = titre;
@@ -1581,10 +1677,20 @@ if (pageConfirmation) {
     proposerConnexion = type === "inscription" || type === "reset";
     boutonConfirmer.hidden = !proposerConnexion;
     boutonConfirmer.disabled = false;
-    boutonConfirmer.textContent = "Me connecter";
+    boutonConfirmer.textContent = dejaConnecte() ? "Aller à Mon espace" : "Me connecter";
     if (proposerConnexion) {
       boutonConfirmer.focus();
+    } else {
+      // Le bouton cliqué est caché : le focus va sur le titre, qu'un lecteur d'écran lit
+      const titre = pageConfirmation.querySelector("[data-titre]");
+      titre.tabIndex = -1;
+      titre.focus();
     }
+  }
+
+  // Déjà connecté·e dans cet onglet : « Me connecter » mènerait à une connexion inutile
+  function dejaConnecte() {
+    return Boolean(etat.session || lireStockage("session", CLE_SESSION));
   }
 
   if (!TEXTES[cle] || !lien) {
@@ -1601,7 +1707,11 @@ if (pageConfirmation) {
 
   boutonConfirmer.addEventListener("click", async function () {
     if (proposerConnexion) {
-      ouvrirFenetre("connexion");
+      if (dejaConnecte()) {
+        location.href = adresse("pages/mon-espace.html");
+      } else {
+        ouvrirFenetre("connexion");
+      }
       return;
     }
     boutonConfirmer.disabled = true;
@@ -1614,7 +1724,7 @@ if (pageConfirmation) {
       // Lien d'inscription déjà utilisé ou expiré : le compte est peut-être actif, on propose de se connecter
       if (type === "inscription") {
         proposerConnexion = true;
-        boutonConfirmer.textContent = "Me connecter";
+        boutonConfirmer.textContent = dejaConnecte() ? "Aller à Mon espace" : "Me connecter";
       }
     }
   });
@@ -1641,14 +1751,14 @@ if (pageConfirmation) {
 
 const casesChecklist = document.querySelectorAll("[data-checklist]");
 if (casesChecklist.length > 0) {
-  const cochees = lireStockage(localStorage, CLE_CHECKLIST) || [];
+  const cochees = lireStockage("local", CLE_CHECKLIST) || [];
   casesChecklist.forEach(function (caseACocher) {
     caseACocher.checked = cochees.includes(caseACocher.dataset.checklist);
     caseACocher.addEventListener("change", function () {
       const liste = Array.from(casesChecklist)
         .filter(function (c) { return c.checked; })
         .map(function (c) { return c.dataset.checklist; });
-      ecrireStockage(localStorage, CLE_CHECKLIST, liste);
+      ecrireStockage("local", CLE_CHECKLIST, liste);
     });
   });
 }
@@ -1709,7 +1819,9 @@ function brancherRecherche(idFormulaire, selecteurElements, aucun, options = {})
   const zoneMessage = formulaireListe.querySelector(".message-recherche");
   const elements = Array.from(document.querySelectorAll(selecteurElements));
   const boutonsTheme = document.querySelectorAll("[data-theme]");
-  let themeActif = "";
+  // Un thème a pu être choisi avant que la liste existe (Voyager attend pays.json) : on le reprend
+  const dejaChoisi = document.querySelector("[data-theme][aria-pressed='true']");
+  let themeActif = dejaChoisi ? dejaChoisi.dataset.theme : "";
 
   function filtrer() {
     const texte = simplifier(champ.value.trim());
@@ -1767,6 +1879,9 @@ function brancherRecherche(idFormulaire, selecteurElements, aucun, options = {})
       filtrer();
     });
   });
+  if (themeActif !== "") {
+    filtrer();
+  }
 }
 
 // Voyager : branchée plus bas, une fois la liste des pays fabriquée à partir de pays.json
@@ -2103,8 +2218,10 @@ function zoomerSurPays(code) {
   animerVue(carte, [x - largeur / 2, y - hauteur / 2, largeur, hauteur]);
 }
 
-document.querySelectorAll(".filtres-zones [data-theme]").forEach(function (bouton) {
+document.querySelectorAll(".filtres-zones [data-theme]").forEach(function (bouton, i, tous) {
   bouton.addEventListener("click", function () {
+    // aria-pressed tout de suite, même si la liste des pays n'est pas encore là (brancherRecherche le relira)
+    tous.forEach(function (autre) { autre.setAttribute("aria-pressed", autre === bouton ? "true" : "false"); });
     zoomerSur(bouton.dataset.theme || "monde");
   });
 });
@@ -2403,6 +2520,14 @@ function creerCarteAccueil(manif) {
 }
 
 // Vu dans : s11/1-phare-charge-ses-fiches (même fonction, adaptée aux cartes de Prisme)
+// Date du jour à l'heure de l'appareil, écrite comme dans data.json : "2026-12-01"
+// (toISOString donnerait la date en UTC : entre minuit et 1 h en Suisse, ce serait encore la veille)
+function dateDuJour() {
+  const maintenant = new Date();
+  return maintenant.getFullYear() + "-" + String(maintenant.getMonth() + 1).padStart(2, "0")
+    + "-" + String(maintenant.getDate()).padStart(2, "0");
+}
+
 // Montre une carte par manif de la liste qu'on lui donne.
 // Elle efface d'abord les cartes déjà affichées.
 // Accueil : seulement les prochaines manifs (pas celles déjà passées), la suite est sur manifs.html
@@ -2414,8 +2539,7 @@ function afficherLieux(liste) {
   const connecte = etat.session !== null && etat.profil !== null;
 
   if (accueil) {
-    const aujourdhui = new Date().toISOString().slice(0, 10); // "2026-12-01", comme dans data.json
-    const aVenir = liste.filter(function (manif) { return manif.date >= aujourdhui; });
+    const aVenir = liste; // les manifs passées sont déjà retirées au chargement
     for (const manif of aVenir.slice(0, MANIFS_ACCUEIL)) {
       conteneur.append(creerCarteAccueil(manif));
     }
@@ -2457,7 +2581,9 @@ if (conteneur && zoneEtat) {
   chargerJson("data.json")
     .then(function (donnees) {
       zoneEtat.textContent = "";
-      tousLesLieux = donnees;
+      // Seulement les manifs à venir (aujourd'hui compris) : les passées ne s'affichent ni ne s'ajoutent à l'agenda
+      const aujourdhui = dateDuJour();
+      tousLesLieux = donnees.filter(function (manif) { return manif.date >= aujourdhui; });
       if (tousLesLieux.length === 0) {
         zoneEtat.textContent = "Aucune manifestation annoncée pour le moment. Repasse bientôt !";
         return;
@@ -2466,8 +2592,8 @@ if (conteneur && zoneEtat) {
       tousLesLieux.sort(function (a, b) {
         return (a.date + a.heure).localeCompare(b.date + b.heure);
       });
-      indexerManifs(tousLesLieux);
-      afficherLieux(tousLesLieux);
+      indexerManifs(donnees);
+      appliquerFiltres(); // tient compte d'une région ou d'une recherche choisie pendant le chargement
     })
     .catch(function (erreur) {
       console.error(erreur);
@@ -2695,10 +2821,188 @@ if (formulaire) {
   });
 }
 
+// ---------- Discrétion sur cet appareil (réglages de Mon espace, valables sur toutes les pages) ----------
+// Gardés dans ce navigateur (localStorage), jamais envoyés au serveur :
+// - discret : l'onglet s'appelle « Calendrier », avec une icône neutre ;
+// - code : empreinte d'un code de 4 à 8 chiffres demandé à chaque nouvel onglet (écran de verrouillage).
+//   C'est un cache-écran : les données du navigateur ne sont pas chiffrées, et la page le dit ;
+// - sortieNeutre : la Sortie rapide ouvre la météo au lieu de l'accueil de Prisme.
+const CLE_DISCRETION = "prisme-discretion";
+const CLE_DEVERROUILLE = "prisme-deverrouille";
+const SITE_NEUTRE = "https://www.meteosuisse.admin.ch/";
+const ICONE_NEUTRE = "data:image/svg+xml," + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect x="3" y="6" width="26" height="23" rx="4" fill="#5f6b7a"/>'
+  + '<rect x="3" y="6" width="26" height="7" rx="3" fill="#3d4652"/><rect x="8" y="17" width="5" height="4" fill="#fff"/>'
+  + '<rect x="19" y="17" width="5" height="4" fill="#fff"/></svg>');
+
+function reglagesDiscretion() {
+  return Object.assign({ discret: false, code: null, sortieNeutre: true }, lireStockage("local", CLE_DISCRETION) || {});
+}
+
+function changerDiscretion(changements) {
+  ecrireStockage("local", CLE_DISCRETION, Object.assign(reglagesDiscretion(), changements));
+}
+
+// Empreinte du code (SHA-256 avec un sel), pour ne pas le garder tel quel
+async function empreinteCode(code, sel) {
+  const octets = new TextEncoder().encode(sel + ":" + code);
+  if (window.crypto && crypto.subtle) {
+    const hash = await crypto.subtle.digest("SHA-256", octets);
+    return Array.from(new Uint8Array(hash)).map(function (o) { return o.toString(16).padStart(2, "0"); }).join("");
+  }
+  let h = 5381; // secours (page ouverte sans https ni localhost)
+  octets.forEach(function (o) { h = (h * 33 + o) >>> 0; });
+  return "s" + h.toString(16);
+}
+
+const TITRE_ORIGINAL = document.title;
+const ICONES_ORIGINALES = Array.from(document.querySelectorAll('link[rel="icon"]')).map(function (lien) { return lien.href; });
+
+function appliquerModeDiscret() {
+  const discret = reglagesDiscretion().discret;
+  document.title = discret ? t("Calendrier") : TITRE_ORIGINAL;
+  document.querySelectorAll('link[rel="icon"]').forEach(function (lien, i) {
+    lien.href = discret ? ICONE_NEUTRE : ICONES_ORIGINALES[i];
+  });
+}
+
+// Écran de verrouillage : tout le reste de la page devient inerte et invisible tant que le code n'est pas bon
+function verrouillerSiBesoin() {
+  const reglages = reglagesDiscretion();
+  if (!reglages.code || lireStockage("session", CLE_DEVERROUILLE)) {
+    return;
+  }
+  document.documentElement.classList.add("verrouille");
+  const autres = Array.from(document.body.children);
+  autres.forEach(function (element) { element.inert = true; });
+
+  const ecran = creerElement("div", "ecran-verrou");
+  ecran.setAttribute("role", "dialog");
+  ecran.setAttribute("aria-modal", "true");
+  ecran.setAttribute("aria-labelledby", "titre-verrou");
+  const formulaire = creerElement("form", "formulaire carte-bloc");
+  formulaire.noValidate = true;
+  const titre = creerElement("h1", "", "Calendrier");
+  titre.id = "titre-verrou";
+  const etiquette = creerElement("label", "", "Entre ton code");
+  etiquette.htmlFor = "code-verrou";
+  const champ = creerElement("input", "champ");
+  Object.assign(champ, { type: "password", id: "code-verrou", inputMode: "numeric", autocomplete: "off", maxLength: 8 });
+  const erreur = creerElement("p", "alerte-erreur");
+  erreur.setAttribute("data-erreur", "");
+  erreur.hidden = true;
+  const ouvrir = creerElement("button", "btn-primaire", "Ouvrir");
+  ouvrir.type = "submit";
+  const oubli = creerElement("button", "lien-bouton", "Code oublié ?");
+  oubli.type = "button";
+  formulaire.append(titre, etiquette, champ, erreur, ouvrir, oubli);
+  ecran.append(formulaire);
+  document.body.append(ecran);
+  champ.focus();
+
+  formulaire.addEventListener("submit", async function (evenement) {
+    evenement.preventDefault();
+    if (await empreinteCode(champ.value, reglages.code.sel) !== reglages.code.empreinte) {
+      champ.value = "";
+      montrerErreur(formulaire, "Code incorrect.");
+      champ.focus();
+      return;
+    }
+    ecrireStockage("session", CLE_DEVERROUILLE, true);
+    ecran.remove();
+    autres.forEach(function (element) { element.inert = false; });
+    document.documentElement.classList.remove("verrouille");
+  });
+
+  // Sans le code, on ne peut que tout effacer : réglages, compte de test et session de cet appareil
+  oubli.addEventListener("click", function () {
+    if (!confirm(t("Effacer tous les réglages de ce site enregistrés sur cet appareil ? Tu seras aussi déconnecté·e."))) {
+      return;
+    }
+    [CLE_DISCRETION, CLE_COMPTE_TEST, CLE_CHECKLIST].forEach(function (cle) { ecrireStockage("local", cle, null); });
+    ecrireStockage("session", CLE_SESSION, null);
+    location.reload();
+  });
+}
+
+// Les trois interrupteurs de Mon espace
+const zoneDiscretion = document.getElementById("discretion");
+if (zoneDiscretion) {
+  const caseDiscret = document.getElementById("mode-discret");
+  const caseCode = document.getElementById("verrouillage");
+  const caseSortie = document.getElementById("sortie");
+  const formulaireCode = document.getElementById("formulaire-code");
+  const statutDiscretion = document.getElementById("statut-discretion");
+
+  function remplirDiscretion() {
+    const reglages = reglagesDiscretion();
+    caseDiscret.checked = reglages.discret;
+    caseCode.checked = reglages.code !== null;
+    caseSortie.checked = reglages.sortieNeutre;
+  }
+  remplirDiscretion();
+
+  caseDiscret.addEventListener("change", function () {
+    changerDiscretion({ discret: caseDiscret.checked });
+    appliquerModeDiscret();
+    statutDiscretion.textContent = caseDiscret.checked ? "Mode discret activé ✓" : "Mode discret désactivé";
+  });
+
+  caseSortie.addEventListener("change", function () {
+    changerDiscretion({ sortieNeutre: caseSortie.checked });
+    statutDiscretion.textContent = caseSortie.checked ? "La Sortie rapide ouvrira la météo ✓" : "La Sortie rapide reviendra à l'accueil";
+  });
+
+  caseCode.addEventListener("change", function () {
+    if (caseCode.checked) {
+      // Le code n'est enregistré qu'après le formulaire : jusque-là, l'interrupteur reste « en attente »
+      formulaireCode.hidden = false;
+      formulaireCode.querySelector("[data-erreur]").hidden = true;
+      formulaireCode.querySelector("#code-nouveau").focus();
+    } else {
+      formulaireCode.hidden = true;
+      changerDiscretion({ code: null });
+      statutDiscretion.textContent = "Code retiré";
+    }
+  });
+
+  formulaireCode.querySelector("[data-annuler-code]").addEventListener("click", function () {
+    formulaireCode.reset();
+    formulaireCode.hidden = true;
+    remplirDiscretion();
+    caseCode.focus();
+  });
+
+  formulaireCode.addEventListener("submit", async function (evenement) {
+    evenement.preventDefault();
+    const code = formulaireCode.querySelector("#code-nouveau").value;
+    if (!/^\d{4,8}$/.test(code)) {
+      montrerErreur(formulaireCode, "Le code doit faire 4 à 8 chiffres.");
+      return;
+    }
+    if (code !== formulaireCode.querySelector("#code-confirmation").value) {
+      montrerErreur(formulaireCode, "Les deux codes ne sont pas identiques.");
+      return;
+    }
+    const sel = Array.from(crypto.getRandomValues(new Uint8Array(8))).map(function (o) { return o.toString(16).padStart(2, "0"); }).join("");
+    changerDiscretion({ code: { sel: sel, empreinte: await empreinteCode(code, sel) } });
+    ecrireStockage("session", CLE_DEVERROUILLE, true); // pas besoin de le retaper dans cet onglet
+    formulaireCode.reset();
+    formulaireCode.hidden = true;
+    remplirDiscretion();
+    statutDiscretion.textContent = "Code enregistré ✓ Il sera demandé au prochain onglet.";
+    caseCode.focus();
+  });
+}
+
+appliquerModeDiscret();
+verrouillerSiBesoin();
+
 // ---------- Sortie rapide (bouton en bas de chaque page) ----------
 // 1. déconnexion (le jeton de session est effacé, le serveur est prévenu sans attendre la réponse) ;
-// 2. retour à l'accueil de Prisme. location.replace : la page quittée est remplacée dans l'historique,
-//    le bouton « Retour » du navigateur n'y ramène donc pas.
+// 2. départ vers la météo (réglage par défaut) ou vers l'accueil de Prisme. location.replace : la page quittée
+//    est remplacée dans l'historique, le bouton « Retour » du navigateur n'y ramène donc pas.
+//    Les autres pages déjà visitées restent dans l'historique : aucun site ne peut l'effacer.
 const PAGE_SORTIE = adresse("index.html");
 
 // La bulle « À bientôt » ne peut pas s'afficher ici : la page change tout de suite.
@@ -2706,8 +3010,8 @@ const PAGE_SORTIE = adresse("index.html");
 const CLE_ANNONCE = "prisme-annonce";
 
 function sortieRapide() {
-  if (etat.session) {
-    ecrireStockage(sessionStorage, CLE_ANNONCE, "deconnexion");
+  if (etat.session && !reglagesDiscretion().sortieNeutre) {
+    ecrireStockage("session", CLE_ANNONCE, "deconnexion");
   }
   if (etat.session && !SANS_SERVEUR) {
     fetch(API, {
@@ -2718,11 +3022,15 @@ function sortieRapide() {
     }).catch(function () {});
   }
   oublierSession();
-  location.replace(PAGE_SORTIE);
+  ecrireStockage("session", CLE_DEVERROUILLE, null);
+  location.replace(reglagesDiscretion().sortieNeutre ? SITE_NEUTRE : PAGE_SORTIE);
 }
 
 document.querySelectorAll(".sortie-rapide").forEach(function (bouton) {
   bouton.addEventListener("click", sortieRapide);
+  if (reglagesDiscretion().sortieNeutre) {
+    bouton.title = "Te déconnecte et ouvre la météo";
+  }
 });
 
 // ---------- Démarrage ----------
@@ -2737,7 +3045,7 @@ function ajouterBoutonTest() {
   bouton.addEventListener("click", async function () {
     const resultat = await api("connexion-test");
     etat.session = resultat.jeton;
-    ecrireStockage(sessionStorage, CLE_SESSION, etat.session);
+    ecrireStockage("session", CLE_SESSION, etat.session);
     appliquerDonnees(resultat);
     fenetre.close();
     afficherCompte();
@@ -2753,21 +3061,24 @@ if (SANS_SERVEUR) {
 }
 
 async function demarrer() {
-  etat.session = lireStockage(sessionStorage, CLE_SESSION);
+  etat.session = lireStockage("session", CLE_SESSION);
   if (etat.session) {
     try {
       appliquerDonnees(await api("moi"));
     } catch (erreur) {
-      oublierSession();
+      // Seule une session refusée par le serveur (401) est oubliée ; une coupure réseau ne déconnecte pas
+      if (erreur.statut === 401 || erreur.statut === 400) {
+        oublierSession();
+      }
     }
   }
   afficherCompte();
   remplirProfil();
 
   // Arrivée après la Sortie rapide : la bulle « À bientôt » s'affiche ici, une seule fois
-  const annonce = lireStockage(sessionStorage, CLE_ANNONCE);
+  const annonce = lireStockage("session", CLE_ANNONCE);
   if (annonce) {
-    ecrireStockage(sessionStorage, CLE_ANNONCE, null);
+    ecrireStockage("session", CLE_ANNONCE, null);
     annoncer(annonce);
   }
 }
