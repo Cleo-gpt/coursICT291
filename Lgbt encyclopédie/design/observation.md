@@ -1,39 +1,30 @@
 # Fiche d'observation — Prisme (e2-7)
 
-> Fiche vierge, au format du cours (« Fiche d'observation — e2-7 »). Elle se remplit **pendant un vrai test avec un·e camarade**.
-> Rien n'est rempli d'avance : chaque `[ ]` reste vide tant que le test n'a pas eu lieu.
-> Pendant le test : silence. On n'aide pas, on n'explique pas. C'est l'interface qu'on teste, pas la personne.
+> Remplie à partir de la fiche Word du test du 21.12.2026 (réponses recopiées telles quelles). Les champs restés vides pendant le test sont marqués « non noté » : ils n'ont pas été complétés après coup.
 > Le protocole détaillé (chrono, contraste, 2 correctifs) est dans [tests-utilisateurs.md](tests-utilisateurs.md).
 
-- **App testée :** Prisme, maquette finale ([maquette-finale.png](maquette-finale.png)) ou site en ligne
-- **Testeur·euse :** [ ]
-- **Observateur·trice :** [ ]
+- **App testée :** Prisme
+- **Testeur·euse :** Zacharie
+- **Observateur·trice :** Cléo
+- **Date :** 21.12.2026
 - **Tâche donnée :** « Tu habites à Lausanne. Trouve la prochaine manif près de chez toi et ajoute-la à ton agenda. »
 
 ## Test 5 secondes
 
-- **« C'est une appli pour… » (phrase du testeur) :** [ ]
-- **Écart avec l'intention** (l'intention : trouver les lieux, les manifs et les droits LGBT+ en un endroit sûr) : [ ]
+- **« C'est une appli pour… » (phrase du testeur) :** « C'est pour suivre le mois des fierté ou genre pour se tenir au courant de l'actualité queer j'imagine »
+- **Écart avec l'intention :** l'intention est de permettre de suivre le mois des fiertés, de mettre en valeur chaque orientation sexuelle avec une image et des mots, et d'aller en manifestation et en voyage en sécurité. Zacharie a compris le suivi des fiertés et l'actualité queer ; il n'a pas cité la sécurité en manifestation ni en voyage.
 
 ## Test de localisation (sur image, une tâche)
 
-- **Consigne dite :** « Montrez où vous tapoteriez pour : voir les manifs »
-- **Le doigt est allé au bon contrôle :** oui / non / à côté
-- **Hésitation :** [ ]
-- **Dit à voix haute :** [ ]
-- **J'ai aidé :** oui / non
+- **Consigne dite :** « Montre où tu taperais pour voir les manifs. »
+- **Le doigt est allé au bon contrôle :** non noté (cases non cochées sur la fiche)
+- **Hésitation :** non
+- **Dit à voix haute :** non noté
+- **J'ai aidé :** non noté (cases non cochées sur la fiche)
 
 *(La réussite d'un flow complet se teste en s16, sur l'app en ligne : voir [TESTS.md](../TESTS.md).)*
 
 ## 1 changement que je ferai
 
-- **Avant :** [ ] (le constat observé, avec la capture [iteration/avant.png](iteration/avant.png))
-- **Après (prévu) :** [ ] (le changement, avec la capture [iteration/apres.png](iteration/apres.png))
-
-## Pour l'itération avant / après
-
-1. Choisis **un seul** constat, celui qui est le plus clair dans ce que tu as vu ou entendu.
-2. Capture l'état actuel : `iteration/avant.png`.
-3. Fais le changement.
-4. Capture le même écran, à la même taille : `iteration/apres.png`.
-5. Note ici en une phrase pourquoi (lié à ce qui a été observé, pas à un goût).
+- **Avant :** « Les boutons trop classiques » (iteration/avant.png : à faire)
+- **Après (prévu) :** « Menu plus animé » (iteration/apres.png : à faire)
