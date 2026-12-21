@@ -5,7 +5,7 @@
 
 - **App testée :** Prisme
 - **Testeur·euse :** Zacharie
-- **Observateur·trice :** Cléo
+- **Observateur·trice :** non noté
 - **Date :** 21.12.2026
 - **Tâche donnée :** « Tu habites à Lausanne. Trouve la prochaine manif près de chez toi et ajoute-la à ton agenda. »
 
