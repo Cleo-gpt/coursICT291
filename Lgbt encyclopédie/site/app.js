@@ -372,7 +372,7 @@ function dessinerRuban() {
   if (!ruban || !contenu) {
     return;
   }
-  const haut = contenu.offsetTop + 34;
+  const haut = contenu.offsetTop + 46; // assez bas pour que le pot ne touche pas le logo
   // Le ruban (bandes + gouttes) s'arrête avant le bas du contenu, sinon il coule sur le pied de page
   const H = Math.max(170, contenu.offsetTop + contenu.offsetHeight - haut);
   ruban.style.top = haut + "px";
