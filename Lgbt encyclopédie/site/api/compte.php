@@ -82,6 +82,12 @@ function paysConnus(): array
 // calculés comme dans app.js : "2026-06-13" + "Lausanne" → "2026-06-13-lausanne"
 function manifsConnues(): array
 {
+    return array_keys(fichesManifs());
+}
+
+// Les fiches de data.json, rangées par identifiant d'agenda (utilisé aussi par rappels.php)
+function fichesManifs(): array
+{
     $fiches = json_decode((string) @file_get_contents(__DIR__ . '/../data.json'), true);
     if (!is_array($fiches)) {
         return [];
@@ -96,7 +102,7 @@ function manifsConnues(): array
         }
         $ville = strtr(mb_strtolower((string) $fiche['ville']), $accents);
         $ville = preg_replace('/[^a-z0-9]+/', '-', $ville);
-        $ids[] = $fiche['date'] . '-' . $ville;
+        $ids[$fiche['date'] . '-' . $ville] = $fiche;
     }
     return $ids;
 }
@@ -364,6 +370,11 @@ function trouverParEmail(PDO $bd, string $email): ?array
     $requete = $bd->prepare('SELECT * FROM utilisateurs WHERE email = ?');
     $requete->execute([$email]);
     return $requete->fetch() ?: null;
+}
+
+// Inclus par rappels.php (tâche planifiée) : on ne garde que les fonctions ci-dessus, pas de demande à lire
+if (defined('PRISME_TACHE')) {
+    return;
 }
 
 // ---------- Lecture de la demande ----------

@@ -1,6 +1,7 @@
 # Comptes Prisme : PHP + MySQL
 
-Tout tient dans `site/api/` (un fichier PHP, aucune bibliothèque) et une base MySQL de 7 tables.
+Tout tient dans `site/api/` (deux fichiers PHP, aucune bibliothèque) et une base MySQL de 8 tables :
+`compte.php` répond au site, `rappels.php` tourne une fois par jour (voir « Rappels : la tâche planifiée »).
 
 ## Sur ton Mac avec MAMP
 
@@ -9,7 +10,7 @@ Tout tient dans `site/api/` (un fichier PHP, aucune bibliothèque) et une base M
 2. **Démarrer** MAMP (*Start*). Par défaut : Apache sur le port `8888`, MySQL sur `8889`.
 3. **Créer la base** : ouvre phpMyAdmin (bouton *WebStart* → *Tools* → *phpMyAdmin*)
    → onglet **Importer** → choisis [`schema.sql`](schema.sql) → **Exécuter**.
-   Tu dois voir la base `prisme` avec 7 tables.
+   Tu dois voir la base `prisme` avec 8 tables.
 4. **Ouvrir le site** : http://localhost:8888
    (pas en double-cliquant `index.html`, sinon le PHP ne tourne pas).
 
@@ -78,10 +79,33 @@ Exigences : PHP 8.0 ou plus récent, MySQL 5.7+ ou MariaDB 10.3+ (presque tous l
   « Ce n'est pas moi » annule, déconnecte tous les appareils et envoie un lien de nouveau mot de passe.
 - Suppression du compte : efface aussi sessions, favoris, pays, agenda et liens (`ON DELETE CASCADE`).
 
+## Rappels : la tâche planifiée (cron)
+
+[`site/api/rappels.php`](../site/api/rappels.php) envoie le **rappel la veille** : un e-mail neutre (« Tu as noté
+un événement pour demain dans ton agenda », sans nom de manif ni ville) à chaque personne qui a coché
+« Rappel la veille » pour une manif du lendemain. Une seule fois par personne et par manif, même si le script
+tourne plusieurs fois. Si l'envoi échoue, le passage suivant réessaie. Il fait aussi le ménage
+(sessions et liens expirés, inscriptions jamais confirmées).
+
+- **Sur ton Mac, pour tester** (mode `'popup'` : les e-mails s'affichent dans le Terminal au lieu de partir).
+  `--date` fait comme si on était un autre jour, ici la veille de la manif d'Arosa :
+  ```
+  /Applications/MAMP/bin/php/php8.5.2/bin/php "site/api/rappels.php" --date=2027-01-15
+  ```
+- **Chez l'hébergeur** : panneau de l'hébergeur → *Tâches planifiées* (ou *Cron jobs*) → nouvelle tâche,
+  **tous les jours à 18 h**, avec la commande :
+  ```
+  php /chemin/vers/le/site/api/rappels.php
+  ```
+  (le chemin exact est indiqué par l'hébergeur ; le script doit tourner avec la même version de PHP que le site).
+  Tu peux aussi la lancer toutes les heures : rien n'est envoyé deux fois.
+- Le script ne s'ouvre pas depuis le navigateur : `.htaccess` le bloque, et il refuse de tourner
+  ailleurs qu'en ligne de commande.
+- La table `rappels_envoyes` est créée par le script lui-même la première fois : rien à importer.
+
 ## Pas encore fait
 
-- **Rappel la veille** et **alertes de la région** : les choix sont enregistrés (`agenda.rappel`,
-  `utilisateurs.alertes_region`). Pour l'envoi, il faut un petit script lancé chaque jour par une
-  tâche planifiée (*cron*) de l'hébergeur.
+- **Alertes de la région** : le choix est enregistré (`utilisateurs.alertes_region`), mais rien n'est encore
+  envoyé. Il faudra retenir quelles manifs ont déjà été annoncées, puis ajouter l'envoi à `rappels.php`.
 - **Page de confidentialité** : faite (`pages/confidentialite.html`). Avant la mise en ligne, remplir
   l'adresse de contact, la personne responsable et l'hébergeur (marqués « à compléter »).

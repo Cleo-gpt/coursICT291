@@ -62,6 +62,16 @@ CREATE TABLE agenda (
   FOREIGN KEY (utilisateur_id) REFERENCES utilisateurs (id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
+-- Rappels « la veille » déjà envoyés (site/api/rappels.php) : jamais deux fois le même rappel.
+-- rappels.php la crée aussi tout seul si elle manque.
+CREATE TABLE rappels_envoyes (
+  utilisateur_id INT UNSIGNED NOT NULL,
+  manif VARCHAR(80) NOT NULL,
+  jour DATE NOT NULL,                    -- date de la manif (effacé le surlendemain)
+  PRIMARY KEY (utilisateur_id, manif),
+  FOREIGN KEY (utilisateur_id) REFERENCES utilisateurs (id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
 -- Limite d'essais (connexion, inscription…) : l'adresse IP est gardée sous forme de hash
 CREATE TABLE tentatives (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
