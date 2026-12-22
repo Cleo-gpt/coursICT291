@@ -377,3 +377,17 @@ h1 { font-family: "Darumadrop One", var(--font-titre); font-weight: 400; font-sy
   .ruban-coulure { left: 14px; }
   .pot-coulure { left: -2px; }
 }
+
+/* Étoiles par-dessus le ciel : une couche de petits points, et une couche d'étoiles à 4 branches qui scintillent doucement */
+body::before, body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+}
+body::before { background: url("../images/etoiles-petites.svg") 0 0 / 520px 520px; }
+body::after { background: url("../images/etoiles-scintillantes.svg") 120px 60px / 760px 760px; }
+@media (prefers-reduced-motion: no-preference) {
+  body::after { animation: scintiller 4.5s ease-in-out infinite alternate; }
+}
+@keyframes scintiller {
+  from { opacity: 1; }
+  to   { opacity: 0.35; }
+}
