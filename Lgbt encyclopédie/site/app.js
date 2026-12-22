@@ -378,8 +378,9 @@ function dessinerRuban() {
   ruban.style.top = haut + "px";
   ruban.setAttribute("viewBox", "0 0 64 " + (H + 60));
   ruban.style.height = (H + 60) + "px";
-  const bande = 7, amplitude = 9, onde = 280, bas = H - 150;
-  const x = function (y, i) { return 6 + bande * (i + 0.5) + amplitude * Math.sin(y * 2 * Math.PI / onde); };
+  // Décalage de 10 px et onde de 6 px : un peu d’air des deux côtés, entre le bord de la page et le texte (62 px)
+  const bande = 7, amplitude = 6, onde = 280, bas = H - 150;
+  const x = function (y, i) { return 10 + bande * (i + 0.5) + amplitude * Math.sin(y * 2 * Math.PI / onde); };
   const prolonge = [40, 88, 18, 112, 58, 30];
   // Ouverture du pot (pot de 100 px, tourné de -140°), en px du ruban : centre, axe du bord, sens de la coulée
   const bouche = [24.8, -9], bord = [-0.766, -0.643], sens = [-0.64, 0.77];

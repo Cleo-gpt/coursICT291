@@ -371,3 +371,9 @@ body {
 
 /* Grandes phrases (titres de page) en Darumadrop One : une seule graisse, on ne la fait pas épaissir */
 h1 { font-family: "Darumadrop One", var(--font-titre); font-weight: 400; font-synthesis: none; letter-spacing: 0.01em; }
+
+/* Sur grand écran il y a de la place : le pot et le ruban s'éloignent du bord */
+@media (min-width: 1300px) {
+  .ruban-coulure { left: 14px; }
+  .pot-coulure { left: -2px; }
+}
