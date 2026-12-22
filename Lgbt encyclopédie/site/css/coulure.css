@@ -382,7 +382,7 @@ h1 { font-family: "Darumadrop One", var(--font-titre); font-weight: 400; font-sy
 body::before, body::after {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
 }
-body::before { background: url("../images/etoiles-petites.svg") 0 0 / 520px 520px; }
+body::before { background: url("../images/etoiles-moyennes.svg") 230px 140px / 690px 690px, url("../images/etoiles-petites.svg") 0 0 / 520px 520px; }
 body::after { background: url("../images/etoiles-scintillantes.svg") 120px 60px / 760px 760px; }
 @media (prefers-reduced-motion: no-preference) {
   body::after { animation: scintiller 4.5s ease-in-out infinite alternate; }
