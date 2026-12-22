@@ -391,3 +391,10 @@ body::after { background: url("../images/etoiles-scintillantes.svg") 120px 60px 
   from { opacity: 1; }
   to   { opacity: 0.35; }
 }
+
+/* Bouton « Se connecter » : dégradé rose → lilas, accordé au ciel de nuit (texte foncé : 9:1 et plus) */
+body:not(.connecte) .lien-compte {
+  border-color: transparent;
+  background: linear-gradient(135deg, #f7a8d8, #b9a2ff);
+  color: #1f1b3a;
+}
